@@ -1,6 +1,6 @@
 <template>
 	<view class="container">
-		<Header :isBack="false" titleColor="#fff" title="仓库"></Header>
+		<Header :isBack="false" titleColor="#fff" title="盒柜"></Header>
 		
 		
 		<view class="top1 f-c">

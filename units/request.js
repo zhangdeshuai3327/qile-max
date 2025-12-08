@@ -288,6 +288,7 @@ const request = async ({
 				uni.hideLoading();
 			}
 		}
+		console.log('$request:err', err)
 		setTimeout(() => {
 			_A.toast(NETWORK_ERROR_MSG)
 		}, 50)
