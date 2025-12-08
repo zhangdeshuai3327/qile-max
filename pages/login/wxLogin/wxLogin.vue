@@ -1,0 +1,249 @@
+<!--
+ * @Date: 2022-06-13 14:29:31
+ * @LastEditTime: 2025-11-21 16:14:30
+ * @Description: 登录
+-->
+<template>
+	<view class="page-wrap f-c-d">
+		<template v-if="showReg">
+			<view class="logo f-c-d">
+				<image class="logo_img" style="width: 280rpx;height: 280rpx;border-radius: 50%;" :src="$indexImg('img/logo.png')" />
+			</view>
+
+			<view class="argen f-c-c  mb30 w100">
+				<view class="is-show mr15" :class="{'is-showAct':show}" @tap="show = !show" />
+				<text @tap="show = !show">我已阅读并同意233</text>
+				<text class="text_1" @tap="$refs.wxtPopup.open('用户服务协议',2)">《用户服务协议》</text> 和
+				<text class="text_1" @tap="$refs.wxtPopup.open('隐私政策',1)">《隐私政策》</text>
+			</view>
+			<view class="f-c">
+				<view class="cancel f-c-c mr20" @click="_A.go('',5)">拒绝</view>
+				<button class="authorze relative" @tap="getPhone" open-type="getPhoneNumber"
+					@getphonenumber="getPhone" style="width: 400rpx;">
+					手机号授权登录
+					<view class="absolute wh100 z-9" v-if="show == false" style="top: 0;left: 0;"
+						@tap.stop="_A.toast('请阅读并同意《用户服务协议》和《隐私政策》')">
+				
+					</view>
+				</button>
+			</view>
+		</template>
+
+		<wxtPopup ref="wxtPopup"></wxtPopup>
+	</view>
+</template>
+
+<script>
+	export default {
+		data() {
+			return {
+				show: false, //用户服务协议
+				showReg: true,
+				params: {
+					loginCode: '',
+					nickname: '微信用户',
+					headimg: this.$indexImg('img/default_user.png'),
+					pid: 0 //上级id
+				},
+				title: '',
+				phoneObj: {
+					code: '',
+					encryptedData: '',
+					iv: ''
+				}
+			}
+		},
+
+		onLoad(options) {
+			
+			if(uni.getStorageSync('pid')){
+				this.params.pid = uni.getStorageSync('pid');
+			}
+			
+			if (options.title) {
+				this.title = options.title;
+				uni.setNavigationBarTitle({
+					title: options.title
+				})
+			}
+
+			// 获取code
+			this.init();
+		},
+		methods: {
+			/**
+				@desc: 获取code
+			*/
+			init() {
+				// #ifdef MP-WEIXIN
+				uni.login({
+					provider: 'weixin',
+					success: (res) => {
+						if (res.code) this.params.loginCode = res.code;
+					}
+				})
+				// #endif
+			},
+
+
+			/**
+				@desc: 获取手机加密信息
+			*/
+			getPhone(e) {
+				// #ifdef MP-WEIXIN
+				console.log(e);
+				if (e.type == "getphonenumber") {
+					let data = e.detail;
+					if (data.encryptedData && data.iv && data.code) {
+						Object.keys(this.phoneObj).forEach(key => {
+							this.phoneObj[key] = data[key]
+						})
+						this.$request({
+							url: 'wx_and_mobile',
+							token: true,
+							data: {
+								phoneCode: this.phoneObj.code,
+								...this.params,
+								token: uni.getStorageSync('token')
+							},
+							success: res => {
+								uni.setStorageSync('token',res.token)
+								console.log(res);
+								this._A.toast('登录成功', 'none', () => {
+									this._A.go('pages/strangeMe/strangeMe', 4)
+								})
+							}
+						})
+					}
+				}
+				// #endif
+			},
+
+
+			/**
+				@desc: 可以获取到个人的信息、加密偏移数据、加密用户信息
+			*/
+			getUserProfile(e) {
+				// #ifdef MP-WEIXIN
+				var that = this;
+				uni.getUserProfile({
+					desc: '用于用户购买', // 声明获取用户个人信息后的用途，后续会展示在弹窗中，请谨慎填写
+					lang: 'zh_CN',
+					success: (res) => {
+						if (res.userInfo) {
+							this.params.name = res.userInfo.nickName;
+							this.params.headimg = res.userInfo.avatarUrl;
+							// 登录
+							this.login();
+						}
+					},
+					fail: () => {
+						this._A.toast('取消授权')
+					}
+				})
+				// #endif
+			},
+
+
+			/**
+				@desc: 登录
+			*/
+			login() {
+				this.$request({
+					url: 'wx_and_mobile',
+					Loading: true,
+					data: this.params,
+					success: res => {
+						// 存储token
+						uni.setStorageSync('token', res.token);
+						// 存储用户信息
+						this._A.user(res => {
+							this._A.go('', 5)
+						});
+					}
+				})
+			}
+
+		}
+	}
+</script>
+
+<style lang="scss">
+	.page-wrap {
+		height: 100vh;
+
+		.logo {
+			width: 100%;
+			margin-bottom: 240rpx;
+
+			.app_name {
+				font-family: YouSheBiaoTiHei;
+				text-align: center;
+				font-size: 48rpx;
+				color: #000;
+				letter-spacing: 0;
+				text-shadow: 0px 1px 0px #999, 0px 2px 0px #888, 0px 3px 0px #777, 0px 4px 0px #666, 0px 5px 0px #555, 0px 6px 0px #444;
+			}
+		}
+
+		.tip {
+			width: 690rpx;
+			padding: 50rpx 50rpx 100rpx;
+
+			.title {
+				font-size: 28rpx;
+				color: #222;
+			}
+
+			.content {
+				margin-top: 30rpx;
+				font-size: 24rpx;
+				color: #999999;
+			}
+		}
+
+		.cancel {
+			width: 200rpx;
+			height: 88rpx;
+			background: #eee;
+			font-size: 28rpx;
+			color: #000;
+			border-radius: 88rpx;
+		}
+
+		.authorze {
+			width: 280rpx;
+			height: 88rpx;
+			border-radius: 999px;
+			margin: 0 auto;
+			background: #FF6927;
+			border-radius: 1076rpx 1076rpx 1076rpx 1076rpx;
+			border: 2rpx solid #965538;
+			font-size: 28rpx;
+			color: #ffffff;
+			line-height: 88rpx;
+		}
+
+		.argen {
+			font-size: 24rpx;
+			font-weight: 400;
+			color: #fff;
+
+			.is-show {
+				width: 32rpx;
+				height: 32rpx;
+				border-radius: 50%;
+				background: url($indexImg + 'img/k30.png') no-repeat 0 0 / 100% 100%;
+			}
+
+			.is-showAct {
+				background: url($indexImg + 'img/k31.png') no-repeat 0 0 / 100% 100%;
+			}
+
+			.text_1 {
+				font-size: 24rpx;
+				color: #F67429;
+			}
+		}
+	}
+</style>

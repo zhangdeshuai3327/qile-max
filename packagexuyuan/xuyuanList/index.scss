@@ -1,0 +1,100 @@
+.container{
+	.top2{
+		width: 690rpx;
+		margin: 30rpx auto;
+		.tab1{
+			color: #D9D9D9;
+			
+			
+			.act{
+				color: #FF8E5B;
+				position: relative;
+			}
+			
+			.act::after{
+				content: '';
+				width: 46rpx;
+				height: 8rpx;
+				background: #FF8E5B;
+				border-radius: 838rpx 838rpx 838rpx 838rpx;
+				position: absolute;
+				bottom: -10rpx;
+				left: 50%;
+				transform: translate(-50%);
+			}
+		}
+	}
+	
+	.shop-list{
+		
+		width: 690rpx;
+		margin: 0 auto;
+		column-count: 2;           /* 一行显示2列 */
+		column-gap: 20rpx;          /* 列间距 */
+		
+		.shop-item{
+			width: 336rpx;
+			padding-bottom: 20rpx;
+			background: #F0EBE4;
+			border-radius: 16rpx 16rpx 16rpx 16rpx;
+			border: 2rpx solid #965538;
+			break-inside: avoid;       /* 避免项目被断开（如图片、文字被割裂） */
+			margin-bottom: 20rpx;      /* 项目之间的间距 */
+			display: inline-block;     /* 防止内容撑开整列 */
+			
+			.shop-item-img{
+				width: 320rpx;
+				height: 320rpx;
+				margin: 8rpx auto;
+				border-radius: 16rpx 16rpx 16rpx 16rpx;
+				overflow: hidden;
+			}
+			
+			.shop-item-title{
+				width: 310rpx;
+				margin: 0 auto;
+				font-family: Source Han Sans CN, Source Han Sans CN;
+				font-weight: 400;
+				font-size: 26rpx;
+				color: #35302D;
+				line-height: 40rpx;
+				text-align: left;
+				font-style: normal;
+				text-transform: none;
+			}
+			
+			.shop-item-type{
+				width: 90rpx;
+				height: 40rpx;
+				background: #FF6927;
+				border-radius: 8rpx 8rpx 8rpx 8rpx;
+				border: 1rpx solid #965538;
+				margin-right: 10rpx;
+				
+				font-family: Source Han Sans CN, Source Han Sans CN;
+				font-weight: 400;
+				font-size: 22rpx;
+				color: #FFFFFF;
+				padding-bottom: 2rpx;
+			}
+			
+			.shop-item-price{
+				width: 310rpx;
+				margin: 13rpx auto 0;
+				font-family: Source Han Sans CN, Source Han Sans CN;
+				font-size: 32rpx;
+				color: #FF6927;
+				text-align: left;
+				font-style: normal;
+				text-transform: none;
+				display: flex;
+				align-items: end;
+				
+				text{
+					// font-weight: 600;
+					font-size: 28rpx;
+				}
+			}
+		}
+	}
+}

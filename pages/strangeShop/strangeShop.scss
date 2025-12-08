@@ -1,0 +1,149 @@
+.container{
+	background:url($img1 + 'img/k1_2.png') no-repeat 0 0 / 100% auto,#2F2013;
+	background-attachment: fixed;
+	min-height: 100vh;
+	//导航栏
+	.tab1{
+		width: 730rpx;
+		margin-left: 20rpx;
+		margin-top: 20rpx;
+		overflow-x: auto; /* 推荐明确写 overflow-x */
+		white-space: nowrap; /* 防止换行，让子元素排成一行 */
+		/* 隐藏滚动条（可选） */
+		-webkit-overflow-scrolling: touch; /* 流畅滚动 */
+		color: rgba(255, 255, 255, 0.8);
+		font-size: 30rpx;
+		
+		.tab1-1{
+			display: inline-flex; /* 改为 inline-flex 或 inline-block */
+			flex-flow: column;
+			width: 120rpx;
+			margin-right: 25rpx;
+			position: relative;
+			padding: 5rpx 10rpx;
+			
+			.title{
+				width: 100rpx;
+				text-align: center;
+			}
+			
+			
+			.img{
+				width: 75rpx;
+				height: 75rpx;
+				position: relative;
+				
+				
+				image{
+					width: 70rpx;
+					height: 70rpx;
+					margin-top: 8rpx;
+					
+					border-radius: 45px;
+				}
+			}
+			
+			.img::after{
+				content: '';
+				width: 80rpx;
+				height: 80rpx;
+				background: url($indexImg + 'img/k18.png') no-repeat 0 0 / 100% 100%;
+				position: absolute;
+				top: 5rpx;
+				left: 50%;
+				transform: translate(-50%);
+				border-radius: 45px;
+				z-index: -1;
+			}
+		}
+		
+		.act{
+			.img::after{
+				content: '';
+				width: 80rpx;
+				height: 80rpx;
+				background: url($indexImg + 'img/k17.png') no-repeat 0 0 / 100% 100%;
+				position: absolute;
+				top: 5rpx;
+				left: 50%;
+				transform: translate(-50%);
+				border-radius: 45px;
+				z-index: -1;
+			}
+			color: #FF8E5B;
+		}
+	}
+	
+	.tab2-right{
+		color: #fff;
+		
+		.tab2-right1-img{
+			width: 34rpx;
+			height: 36rpx;
+		}
+	}
+	
+	.shop-list{
+		
+		width: 690rpx;
+		margin: 0 auto;
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		.shop-item{
+			width: 336rpx;
+			padding-bottom: 20rpx;
+			background: #F0EBE4;
+			border-radius: 16rpx 16rpx 16rpx 16rpx;
+			border: 2rpx solid #965538;
+			break-inside: avoid;       /* 避免项目被断开（如图片、文字被割裂） */
+			margin-bottom: 20rpx;      /* 项目之间的间距 */
+			display: inline-block;     /* 防止内容撑开整列 */
+			
+			.shop-item-img{
+				width: 320rpx;
+				height: 320rpx;
+				margin: 8rpx auto;
+				border-radius: 16rpx 16rpx 16rpx 16rpx;
+				overflow: hidden;
+			}
+			
+			.shop-item-title{
+				width: 310rpx;
+				margin: 0 auto;
+				font-family: Source Han Sans CN, Source Han Sans CN;
+				font-weight: 400;
+				font-size: 26rpx;
+				color: #35302D;
+				line-height: 40rpx;
+				text-align: left;
+				font-style: normal;
+				text-transform: none;
+			}
+			
+			.shop-item-type{
+				width: 86rpx;
+				height: 38rpx;
+				margin-left: 10rpx;
+			}
+			
+			.shop-item-price{
+				width: 310rpx;
+				margin: 13rpx auto 0;
+				font-family: Source Han Sans CN, Source Han Sans CN;
+				font-size: 32rpx;
+				color: #FF6927;
+				text-align: left;
+				font-style: normal;
+				text-transform: none;
+				display: flex;
+				align-items: end;
+				
+				text{
+					// font-weight: 600;
+					font-size: 28rpx;
+				}
+			}
+		}
+	}
+}

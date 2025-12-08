@@ -1,0 +1,537 @@
+.container{
+	background:url($indexImg + 'img/k1_3.png') no-repeat 0 0 / 100% auto,#F0EBE4;
+	min-height: 100vh;
+	padding-bottom: 200rpx;
+	
+	.share-btn
+	 {
+	  width: 140rpx;
+	  height: 68rpx;
+	  position: absolute;
+	  right: 0;
+	  top: -17rpx;
+	  background: url($indexImg + 'img/k58.png') no-repeat center / 100% 100%;
+	  border: none;
+	  padding: 0;
+	  background-color: transparent;
+	}
+	
+	.share-btn::after
+	 {
+	  display: none; /* 去除点击遮罩 */
+	}
+	
+	.box-daojs {
+		width: 380rpx;
+		padding: 15rpx 0;
+		margin: 0 auto 30rpx;
+		font-weight: 600;
+		font-size: 28rpx;
+		color: #000;
+		background: #FFF4E4;
+		border-radius: 22rpx 22rpx 22rpx 22rpx;
+		border: 2rpx solid #D9AA88;
+	}
+	
+	.lineUp-box1 {
+		width: 690rpx;
+		height: 78rpx;
+		margin: 0 auto 30rpx;
+		padding-left: 30rpx;
+		background: #FFF4E4;
+		border-radius: 22rpx 22rpx 22rpx 22rpx;
+		border: 2rpx solid #D9AA88;
+	
+		.paidui-ren-0 {
+			font-weight: 600;
+			font-size: 28rpx;
+			color: #1F1F1F;
+		}
+	
+		.user_list {
+			transform: translateX(30rpx);
+			// margin-left: auto;
+	
+			.user_item {
+				width: 44rpx;
+				height: 44rpx;
+				border-radius: 50%;
+				border: 1px solid #fff;
+	
+				.avatar {
+					border-radius: 50%;
+				}
+			}
+		}
+	
+		.btn-lj-pai {
+			top: 7rpx;
+			right: 7rpx;
+			width: 144rpx;
+			height: 60rpx;
+			background: #FFDB92;
+			box-shadow: inset 0rpx 12rpx 0rpx 0rpx rgba(255,255,255,0.3);
+			border-radius: 288rpx 288rpx 288rpx 288rpx;
+			border: 4rpx solid #EDB453;
+			font-family: Source Han Sans CN, Source Han Sans CN;
+			font-weight: 500;
+			font-size: 24rpx;
+			color: #862F10;
+			line-height: 52rpx;
+			text-align: center;
+			font-style: normal;
+			text-transform: none;
+		}
+	}
+	
+	.obtain{
+		width: 690rpx;
+		margin: 0 auto;
+		display: flex;
+		flex-flow: column;
+		align-items: center;
+		
+		.img-80{
+			width: 616rpx;
+			height: 268rpx;
+		}
+		
+		.obtain1{
+			width: 690rpx;
+			height: 782rpx;
+			background: #F0EBE4;
+			border-radius: 40rpx 40rpx 40rpx 40rpx;
+			border: 4rpx solid #965538;
+			padding: 30rpx 0;
+			.obtain-1{
+				width: 690rpx;
+				height: 722rpx;
+				display: flex;
+				flex-wrap: wrap;
+				justify-content: space-around;
+				
+				.item{
+					width: 180rpx;
+					
+					.image1{
+						z-index: 1;
+						top: -20rpx;
+						left: 50%;
+						transform: translate(-50%);
+						height: 48rpx;
+					}
+					.image2{
+						width: 180rpx;
+						height: 180rpx;
+					}
+				}
+			}
+			
+		}
+		
+		.obtain-bto{
+			font-family: Source Han Sans CN, Source Han Sans CN;
+			font-weight: 500;
+			font-size: 28rpx;
+			color: #894B32;
+			line-height: 42rpx;
+			text-align: left;
+			font-style: normal;
+			text-transform: none;
+			width: 500rpx;
+			view{
+				width: 232rpx;
+				height: 72rpx;
+				background: #FFE5A7;
+				border-radius: 1076rpx 1076rpx 1076rpx 1076rpx;
+				border: 4rpx solid #965538;
+			}
+		}
+	}
+	
+	.preview1{
+		padding: 0 30rpx;
+		width: 630rpx;
+		height: 722rpx;
+		background: #F0EBE4;
+		border-radius: 40rpx 40rpx 40rpx 40rpx;
+		border: 4rpx solid #965538;
+		
+		image{
+			width: 382rpx;
+			height: 382rpx;
+			border-radius: 20rpx;
+		}
+		
+		.tex1{
+			font-family: Source Han Sans CN, Source Han Sans CN;
+			font-weight: 500;
+			font-size: 32rpx;
+			color: #333333;
+			line-height: 48rpx;
+			text-align: left;
+			font-style: normal;
+			text-transform: none;
+		}
+		
+		.tex2{
+			font-family: Source Han Sans CN, Source Han Sans CN;
+			font-weight: 400;
+			font-size: 26rpx;
+			color: #888888;
+			line-height: 40rpx;
+			text-align: left;
+			font-style: normal;
+			text-transform: none;
+		}
+		
+		.preview1-1{
+			position: absolute;top: -25rpx;left: 50%;transform: translate(-50%);
+			width: 302rpx;
+			height: 60rpx;
+			background: url($indexImg + 'img/k79.png') no-repeat 0 0 / 100% 100%;
+		}
+	}
+	
+	.box1{
+		width: 690rpx;
+		margin: 0 auto;
+		height: 240rpx;
+		background: rgba(240,235,228,0.5);
+		border-radius: 16rpx 16rpx 16rpx 16rpx;
+		border: 4rpx solid rgba(150,85,56,0.6);
+		padding: 0 20rpx;
+		
+		.box1-1{
+			height: 180rpx;
+			display: flex;
+			flex-flow: column;
+			justify-content: space-between;
+			
+			.image3{
+				width: 80rpx;
+				height: 80rpx;
+			}
+		}
+		
+		.box-img{
+			width: 180rpx;
+			height: 180rpx;
+			
+			image{
+				width: 180rpx;
+				height: 180rpx;
+			}
+		}
+		
+		.price{
+			font-family: PingFang SC, PingFang SC;
+			font-weight: 600;
+			font-size: 30rpx;
+			color: #FF6927;
+			line-height: 37rpx;
+			text-align: left;
+			font-style: normal;
+			text-transform: none;
+		}
+	}
+	
+	.box2{
+		width: 690rpx;
+		margin: 50rpx auto;
+		
+		image{
+			width: 166rpx;
+			height: 70rpx;
+		}
+		
+		.quanyi1_progress{
+			width: 290rpx;
+			margin: 0 auto;
+			height: 16rpx;
+			background: rgba(0, 0, 0, 0.2);
+			border-radius: 16rpx;
+			
+			view {
+				max-width: 100%;
+				height: 16rpx;
+				background: linear-gradient( 133deg, #FF3389 0%, #FF82C0 99%);
+				border-radius: 16rpx 16rpx 16rpx 16rpx;
+				
+			}
+		}
+	}
+	
+	.box3{
+		padding: 0 20rpx;
+		width: 690rpx;
+		height: 86rpx;
+		margin: 0 auto;
+		background: #FFF4E4;
+		border-radius: 22rpx 22rpx 22rpx 22rpx;
+		border: 2rpx solid #D9AA88;
+		
+		.btn{
+			width: 144rpx;
+			height: 60rpx;
+			background: #FFDB92;
+			box-shadow: inset 0rpx 12rpx 0rpx 0rpx rgba(255,255,255,0.3);
+			border-radius: 288rpx 288rpx 288rpx 288rpx;
+			border: 4rpx solid #EDB453;
+			font-family: Source Han Sans CN, Source Han Sans CN;
+			font-weight: 500;
+			font-size: 24rpx;
+			color: #862F10;
+			line-height: 52rpx;
+			text-align: center;
+			font-style: normal;
+			text-transform: none;
+		}
+	}
+	
+	.tab{
+		margin: 60rpx 0 10rpx;
+		
+		.title{
+			font-family:'光良酒-干杯体, 光良酒-干杯体';
+			font-weight: 400;
+			font-size: 38rpx;
+			color: #965538;
+			line-height: 40rpx;
+			text-stroke: 0px #965538;
+			text-align: center;
+			font-style: normal;
+			text-transform: none;
+			-webkit-text-stroke: 0px #965538;
+			opacity: 0.6;
+		}
+		
+		
+		.tab-1{
+			position: relative;
+		}
+		
+		.tab-1-1{
+			
+			.title{
+				font-weight: 600;
+				opacity: 1;
+			}
+			
+		}
+		
+		.tab-1-1::before{
+			content: '';
+			position: absolute;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			bottom: -20rpx;
+			background: url($indexImg + 'img/k45_1.png') no-repeat 0 0 / 100% 100%;
+		}
+	}
+	
+	
+	
+	.list{
+		width: 750rpx;
+		display: flex;
+		justify-content: space-evenly;
+		align-items: center;
+		flex-wrap: wrap;
+		.item{
+			width: 230rpx;
+			height: 316rpx;
+			background: #F0EBE4;
+			border-radius: 16rpx 16rpx 16rpx 16rpx;
+			border: 2rpx solid #965538;
+			display: flex;
+			flex-flow: column;
+			align-items: center;
+			padding: 6rpx 0;
+			.item1{
+				
+				image{
+					width: 214rpx;
+					height: 214rpx;
+				}
+				
+				.image3{
+					width: 115rpx;
+					height: 44rpx;
+					left: 0;
+					top: 0rpx;
+				}
+				
+				.back{
+					font-size: 22rpx;
+					text-align: center;
+					color: #fff;
+					top: 175rpx;
+					line-height: 40rpx;
+					width: 214rpx;
+					background: rgba(35, 35, 35, 0.68);
+				}
+			}
+			.price{
+				width: 200rpx;
+				font-family: Source Han Sans CN, Source Han Sans CN;
+				font-weight: 400;
+				font-size: 26rpx;
+				color: #FF6927;
+				line-height: 36rpx;
+				text-align: center;
+				font-style: normal;
+				text-transform: none;
+			}
+			
+		}
+	}
+	
+	.log-list{
+		.log-item {
+		    width: 686rpx;          /* 比原来小 4rpx */
+		    height: 164rpx;         /* 比原来小 4rpx */
+		    /* 白色内容背景 */
+		    border-radius: 20rpx;
+		    position: relative;
+		    margin: 20rpx auto;
+		    display: flex;
+		    align-items: center;
+		    padding: 0 20rpx;
+		    box-sizing: border-box;
+		    z-index: 1; /* 确保内容在上层 */
+			background: linear-gradient(270deg,
+			    rgba(245, 72, 155, 1), 
+			    rgba(255, 160, 82, 1)
+			);
+			
+			.image3{
+				width: 102rpx;
+				height: 40rpx;
+				top: 0;
+				left: 0;
+				z-index: 9;
+			}
+			
+			.time{
+				font-weight: 400;
+				font-size: 24rpx;
+				color: #D5AE82;
+			}
+			
+			.title{
+				font-weight: 500;
+				font-size: 28rpx;
+				color: #965538;
+			}
+			
+			.name{
+				font-weight: 400;
+				font-size: 24rpx;
+				color: #B5825D;
+			}
+			
+			.avatar{
+				width: 90rpx;
+				height: 90rpx;
+				position: relative;
+				
+				image{
+					width: 80rpx;
+					height: 80rpx;
+					border-radius: 45px;
+				}
+			}
+			
+			.avatar::before{
+				content: '';
+				position: absolute;
+				width: 120rpx;
+				height: 120rpx;
+				top: 50%;
+				left: 50%;
+				transform: translate(-50%,-50%);
+				z-index: 9;
+				background: url($indexImg + 'img/avatar.png') no-repeat 0 0 / 100% 100%;
+			}
+			
+			.imgurl{
+				width: 120rpx;
+				height: 120rpx;
+				
+				image{
+					width: 120rpx;
+					height: 120rpx;
+				}
+			}
+		}
+		
+		/* 实现渐变描边：用 ::before 做一个更大的渐变背景 */
+		.log-item::before {
+		    content: '';
+		    position: absolute;
+		    width: 682rpx;  /* 比 .log-item 大 4rpx */
+		    height: 160rpx; /* 比 .log-item 大 4rpx */
+		    left: 50%;
+		    top: 50%;
+		    transform: translate(-50%, -50%);
+		    background: #FFF4E4;   
+		    border-radius: 22rpx; /* 稍大一点，匹配外框 */
+		    z-index: -1; /* 放在 .log-item 下面 */
+		}
+	}
+	.bottomFixed{
+		border-radius: 30rpx 30rpx 0 0;
+		bottom: 0;
+		width: 750rpx;
+		height: 162rpx;
+		background: #FFDFF0;
+		border: 2rpx solid #311C12;
+		display: flex;
+		justify-content: space-evenly;
+		align-items: center;
+		text-align: center;
+		z-index: 99;
+		
+		.title1{
+			padding: 5rpx 0 15rpx;
+			width: 164rpx;
+			height: fit-content;
+			background: url($indexImg + 'img/k41_1.png') no-repeat 0 0 / 100% 100%;
+			color: #A20808;
+			
+		}
+		.title2{
+			padding: 5rpx 0 15rpx;
+			width: 164rpx;
+			height: fit-content;
+			background: url($indexImg + 'img/k42_1.png') no-repeat 0 0 / 100% 100%;
+			color: #985000;
+		}
+		.title3{
+			padding: 5rpx 0 15rpx;
+			width: 164rpx;
+			height: fit-content;
+			background: url($indexImg + 'img/k43_1.png') no-repeat 0 0 / 100% 100%;
+			color: #AF1B97;
+		}
+		.title4{
+			padding: 5rpx 0 15rpx;
+			width: 164rpx;
+			height: fit-content;
+			background: url($indexImg + 'img/k44_1.png') no-repeat 0 0 / 100% 100%;
+			color: #005C96;
+		}
+		
+		.title{
+			font-size: 30rpx;
+			font-weight: 600;
+		}
+		
+		.price{
+			font-size: 25rpx;
+			font-weight: 600;
+		}
+	}
+}

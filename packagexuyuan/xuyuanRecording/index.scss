@@ -1,0 +1,50 @@
+
+.container{
+	background:url($img1 + 'img/k1_1.png') no-repeat 0 0 / 100% auto,#2F2013;
+	background-attachment: fixed;
+	min-height: 100vh;
+}
+
+.itemback{
+	width: 124rpx;
+	height: 124rpx;
+	background: #FFFFFF;
+	border-radius: 12rpx 12rpx 12rpx 12rpx;
+	border: 2rpx solid #E2CCC1;
+}
+
+.item {
+		width: 694rpx;
+		padding: 20rpx 28rpx;
+		margin: 28rpx auto 0;
+		background: #FFFCF8;
+		border-radius: 16rpx 16rpx 16rpx 16rpx;
+		border: 2rpx solid #965538;
+
+		.item_date {
+			font-weight: 400;
+			font-size: 24rpx;
+			color: #AE7154;
+			padding-bottom: 20rpx;
+			border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+		}
+
+		.item_img {
+			width: 110rpx;
+			height: 110rpx;
+			border-radius: 10rpx;
+		}
+
+		.item_title {
+			width: 120rpx;
+			font-weight: 400;
+			font-size: 24rpx;
+			color: #AE7154;
+		}
+
+		.item_arrow {
+			width: 42rpx;
+			height: 42rpx;
+			flex-shrink: 0;
+		}
+	}

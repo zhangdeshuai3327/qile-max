@@ -1,0 +1,173 @@
+.container{
+	background:url($img1 + 'img/k1_1.png') no-repeat 0 0 / 100% auto,#2F2013;
+	background-attachment: fixed;
+	min-height: 100vh;
+	
+	.search{
+		padding: 0 5rpx;
+		width: 690rpx;
+		margin: 0 auto;
+		height: 76rpx;
+		background: rgba(255,252,248,0.9);
+		border-radius: 1452rpx 1452rpx 1452rpx 1452rpx;
+		border: 2rpx solid #965538;
+		
+		.btn{
+			width: 146rpx;
+			height: 68rpx;
+			background: #FF6927;
+			border-radius: 1452rpx 1452rpx 1452rpx 1452rpx;
+			
+			font-family: Source Han Sans CN, Source Han Sans CN;
+			font-weight: 400;
+			font-size: 30rpx;
+			color: #FFFFFF;
+		}
+	}
+	
+	.title{
+		width: 690rpx;
+		margin: 30rpx auto;
+		font-family: Source Han Sans CN, Source Han Sans CN;
+		font-weight: 400;
+		font-size: 28rpx;
+		color: #D9D9D9;
+		
+		text{
+			color: #FF8E5B;
+		}
+	}
+	
+	.cang-list{
+		width: 690rpx;
+		margin: 40rpx auto;
+		display: flex;
+		justify-content: space-between;
+		flex-wrap: wrap;
+		
+		.cang-item{
+			width: 218rpx;
+			height: 360rpx;
+			background: #F0EBE4;
+			font-size: 30rpx;
+			border-radius: 16rpx 16rpx 16rpx 16rpx;
+			border: 2rpx solid #965538;
+			position: relative;
+			
+			.image4{
+				width: 100rpx;
+				height: 40rpx;
+				position: absolute;
+				top: 0rpx;
+				left:0rpx;
+				z-index: 3;
+				border-radius: 0;
+			}
+			.image5{
+				width: 90rpx;
+				height: 40rpx;
+				position: absolute;
+				top: 0rpx;
+				left:0rpx;
+				z-index: 3;
+				border-radius: 0;
+			}
+			
+			.back{
+				padding: 2rpx 30rpx;
+				background: rgba(0, 0, 0, 0.6);
+				border-radius: 14rpx 0rpx 0rpx 0rpx;
+				bottom: 10rpx;
+				right: 0;
+				font-family: Source Han Sans, Source Han Sans;
+				font-weight: 400;
+				font-size: 20rpx;
+				color: #FFFFFF;
+				z-index: 3;
+			}
+			.image3{
+				width: 70rpx;
+				height: 40rpx;
+				position: absolute;
+				top: 0rpx;
+				left:0rpx;
+				z-index: 3;
+				border-radius: 0;
+			}
+			
+			.suo{
+				width: 45rpx;
+				height: 45rpx;
+				top: 5rpx;
+				right: 5rpx;
+			}
+			
+			image{
+				width: 214rpx;
+				height: 214rpx;
+				border-radius: 16rpx 16rpx 0 0;
+			}
+			
+			.price{
+				font-family: Source Han Sans CN, Source Han Sans CN;
+				font-weight: 500;
+				font-size: 30rpx;
+				color: #FF6927;
+				line-height: 34rpx;
+				text-align: left;
+				font-style: normal;
+				text-transform: none;
+			}
+			
+			.bottom-box{
+				width: 180rpx;
+				padding: 6rpx;
+				left: 50%;
+				bottom:-20rpx;
+				transform: translate(-50%);
+				background: url($indexImg + 'img/k20.png') no-repeat 0 0 / 100% 100%;
+				
+				font-family: Source Han Sans CN, Source Han Sans CN;
+				font-weight: 500;
+				font-size: 26rpx;
+				color: #FF8E5B;
+				line-height: 40rpx;
+				text-align: left;
+				font-style: normal;
+				text-transform: none;
+				
+				image{
+					width: 45rpx;
+					height: 45rpx;
+				}
+			}
+		}
+	}
+	
+	.indexBottom{
+		padding: 0 30rpx;
+		width: 750rpx;
+		height: 144rpx;
+		background: #F0EBE4;
+		border-radius: 32rpx 32rpx 0rpx 0rpx;
+		bottom: 0;
+		z-index: 7;
+		
+		.btn{
+			width: 300rpx;
+			height: 92rpx;
+			margin: -30rpx 0;
+			background: #FF6927;
+			border-radius: 1076rpx 1076rpx 1076rpx 1076rpx;
+			border: 2rpx solid #965538;
+			font-family: Source Han Sans CN, Source Han Sans CN;
+			font-weight: 500;
+			font-size: 36rpx;
+			color: #FFFFFF;
+			line-height: 54rpx;
+			text-align: left;
+			font-style: normal;
+			text-transform: none;
+		}
+	}
+}

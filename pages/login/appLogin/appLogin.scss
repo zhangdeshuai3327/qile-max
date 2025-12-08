@@ -1,0 +1,140 @@
+.container{
+	background:url($img1 + 'img/k1_1.png') no-repeat 0 0 / 100% auto,#2F2013;
+	background-attachment: fixed;
+	min-height: 100vh;
+	display: flex;
+	flex-flow: column;
+	align-items: center;
+	
+	.header-title {
+		padding: 0 30rpx;
+		font-family: ZhenyanGB, ZhenyanGB;
+		font-weight: 400;
+		font-size: 40rpx;
+		color: #222222;
+		
+		image{
+			width: 45rpx;
+			height: 45rpx;
+		}
+		
+		
+	}
+	
+	.logo{
+		width: 248rpx;
+		height: 248rpx;
+	}
+	
+	.input_1 {
+		color: #fff;
+		margin-top: 180rpx !important;
+		
+		image{
+			width: 35rpx;
+			height: 35rpx;
+			margin-top: 2rpx;
+		}
+		}
+	
+	.view_input {
+		margin: 24rpx auto;
+		position: relative;
+		display: flex;
+		align-items: center;
+	
+		width: 690rpx;
+		height: 90rpx;
+		background: #6D6259;
+		border-radius: 20rpx 20rpx 20rpx 20rpx;
+		padding: 0 0rpx 0 30rpx;
+		//border: 1px solid #E9F0FE;
+		
+		/deep/.input-placeholder{
+		  color: #ffffff;
+		}
+	}
+	
+	.input_3_btn{
+		border: none;
+		text-align: center;
+		line-height: 88rpx;
+		color: #fff;
+		width: 202rpx;
+		height: 88rpx;
+		background: #FF6927;
+		border-radius: 20rpx 20rpx 20rpx 20rpx;
+	}
+	
+	.input_3{
+		color: #fff;
+	}
+	
+	.input_3_btn_1{
+		border: none;
+		text-align: center;
+		line-height: 88rpx;
+		color: #fff;
+		width: 202rpx;
+		height: 88rpx;
+		background: #99918A;
+		border-radius: 20rpx 20rpx 20rpx 20rpx;
+	}
+	
+	.btn_5 {
+		width: 750rpx;
+		font-size: 26rpx;
+		font-weight: 400;
+		color: #fff;
+		padding: 0 42rpx;
+	}
+	
+	.btn_5 text {
+		color: #F67429;
+	}
+	
+	.btn_5 image {
+		width: 32rpx;
+		height: 32rpx;
+		margin-right: 10rpx;
+	}
+	
+	.btn_1{
+		width: 650rpx;
+		height: 92rpx;
+		background: #FF6927;
+		border-radius: 1076rpx 1076rpx 1076rpx 1076rpx;
+		border: 2rpx solid #965538;
+		font-family: Source Han Sans CN, Source Han Sans CN;
+		font-weight: 500;
+		font-size: 36rpx;
+		color: #FFFFFF;
+		line-height: 54rpx;
+		text-align: center;
+		font-style: normal;
+		text-transform: none;
+	}
+	
+	.btn_1_1{
+		font-family: Source Han Sans CN, Source Han Sans CN;
+		font-weight: 600;
+		font-size: 28rpx;
+		color: #978F89;
+		line-height: 36rpx;
+		text-align: center;
+		font-style: normal;
+		text-transform: none;
+	}
+	
+	.wxqq{
+		width: 600rpx;
+		position: absolute;
+		bottom: 100rpx;
+		display: flex;
+		justify-content: space-evenly;
+		image{
+			width: 70rpx;
+			height: 70rpx;
+		}
+	}
+}

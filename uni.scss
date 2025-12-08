@@ -1,0 +1,5 @@
+$url:'https://qilemax.oss-cn-shanghai.aliyuncs.com'; //图片域名
+// $url:''; //图片域名
+$img1: $url+'/static/';
+$indexImg: $url+'/static/';
+@import '@/uni_modules/uview-ui/theme.scss';

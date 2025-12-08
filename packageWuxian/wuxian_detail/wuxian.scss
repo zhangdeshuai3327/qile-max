@@ -1,0 +1,987 @@
+
+.container{
+	min-height: 100vh;
+	padding-bottom: 200rpx;
+	
+	.prize_swiper {
+		width: 720rpx;
+		height: 50rpx;
+		pointer-events: none;
+		position: relative;
+		left: 50%;
+		transform: translate(-50%);
+	
+		.prize_item {
+			width: 320rpx;
+			height: 50rpx;
+			padding: 0 22rpx 0 12rpx;
+			background: rgba(#000, .5);
+			border-radius: 50rpx;
+	
+			.prize_item_txt {
+				font-size: 24rpx;
+				color: #fff;
+			}
+	
+			.prize_item_cate {
+				font-size: 24rpx;
+				color: #fff;
+				// font-family: ZhenyanGB;
+				// font-weight: 700;
+				// font-size: 24rpx;
+			}
+	
+			.prize_item_goods {
+				width: 40rpx;
+				height: 40rpx;
+				border-radius: 20rpx;
+			}
+		}
+	}
+	
+	.lingzhupop{
+		width: 750rpx;
+		height: 858rpx;
+		background: #F0EBE4;
+		border-radius: 40rpx 40rpx 0rpx 0rpx;
+		border: 4rpx solid #965538;
+		
+		.top1{
+			width: 700rpx;
+			height: 144rpx;
+			position: absolute;
+			top: 0;
+			left: 50%;
+			transform: translate(-50%);
+			background: url($indexImg + 'img/k48.png') no-repeat 0 0 / 100% 100%;
+		}
+		
+		.lingzhupop1{
+			
+			.title{
+				
+				width: 160rpx;
+				height: 50rpx;
+			}
+			
+			.close{
+				width: 100rpx;
+				height: 100rpx;
+				
+				image{
+					width: 50rpx;
+					height: 50rpx;
+				}
+			}
+		}
+		
+		.lingzhupop2{
+			text-align: center;
+			display: flex;
+			justify-content: space-evenly;
+			
+			.tex1{
+				font-family: DIN, DIN;
+				font-weight: 700;
+				font-size: 48rpx;
+				color: #3D3D3D;
+				line-height: 58rpx;
+				text-align: center;
+				font-style: normal;
+				text-transform: none;
+			}
+			
+			.tex2{
+				font-family: Source Han Sans CN, Source Han Sans CN;
+				font-weight: 400;
+				font-size: 24rpx;
+				color: #888888;
+				line-height: 36rpx;
+				text-align: center;
+				font-style: normal;
+				text-transform: none;
+				image{
+					width: 25rpx;
+					height: 25rpx;
+					margin-top: 2rpx;
+					margin-left: 3rpx;
+				}
+			}
+		}
+		
+		.lingzhupop3{
+			.item{
+				padding: 0 15rpx;
+				width: 690rpx;
+				margin: 0rpx auto 30rpx;
+				height: 112rpx;
+				background: #FFE5A0;
+				border-radius: 22rpx 22rpx 22rpx 22rpx;
+				border: 4rpx solid #D9AA88;
+				font-size: 30rpx;
+				text{
+					color: #FF555B;
+					font-size: 30rpx;
+					font-weight: 600;
+				}
+				
+				.item1{
+					.item1-avatar{
+						
+						image{
+							width: 60rpx;
+							height: 60rpx;
+							border-radius: 45px;
+						}
+					}
+					
+					.tex1{
+						
+					}
+					
+					.tex2{
+						color: #D5AE82;
+						font-size: 28rpx;
+					}
+				}
+			}
+		}
+	}
+	
+	.fanpai{
+		width: 100%;
+		
+		.img-188{
+			width: 386rpx;
+			margin: 0rpx 180rpx 60rpx;
+			height: 60rpx;
+		}
+		
+		.fanpai-list{
+			width: 690rpx;
+			margin: 0 auto;
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: space-around;
+			
+			.fanpai-item{
+				width: 210rpx;
+				height: 210rpx;
+				margin-bottom: 60rpx;
+				erspective: 1000px; 
+			}
+			
+			.card {
+			  width: 100%;
+			  height: 100%;
+			  position: relative;
+			  /* preserve-3d 确保子元素在 3D 空间中渲染 */
+			  transform-style: preserve-3d;
+			  /* 添加 transition 实现翻转动画 */
+			  transition: transform 0.6s ease-in-out;
+			  cursor: pointer;
+			  border-radius: 10px;
+			  /* 可选：添加阴影 */
+			  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+			}
+			
+			/* 当 flippedCards[index] 为 true 时，给 .card 添加 flipped 类，触发翻转 */
+			.card.flipped {
+			  transform: rotateY(180deg);
+			}
+			
+			.front, .back {
+			  width: 100%;
+			  height: 100%;
+			  position: absolute;
+			  /* 关键：隐藏背面 */
+			  backface-visibility: hidden;
+			  /* 居中内容 */
+			  display: flex;
+			  align-items: center;
+			  justify-content: center;
+			  border-radius: 10px;
+			  font-size: 16px;
+			  font-weight: bold;
+			  /* 可选：添加内边距 */
+			  padding: 10px;
+			  box-sizing: border-box;
+			}
+			
+			/* 正面样式 */
+			.front {
+			  background: url($indexImg + 'img/k189.png') no-repeat 0 0 / 100% 100%;
+			  color: white;
+			  /* 正面初始状态无需 transform */
+			}
+			
+			/* 背面需要初始时旋转 180 度，这样当 card 翻转时它正好转到正面 */
+			.back {
+			  background: url($indexImg + 'img/k195.png') no-repeat 0 0 / 100% 100%;
+			  color: white;
+			  /* 初始时背面是朝后的 */
+			  transform: rotateY(180deg);
+			  
+			  .back-back{
+				  font-weight: 500;
+				  font-size: 20rpx;
+				  color: #FFFFFF;
+				  text-align: center;
+				  top: 0;
+				  right: 0;
+				  width: 58.33rpx;
+				  height: 66.11rpx;
+				 background: url($indexImg + 'img/k190.png') no-repeat 0 0 / 100% 100%;
+			  }
+			}
+		}
+	}
+	
+	.obtain{
+		width: 690rpx;
+		margin: 0 auto;
+		display: flex;
+		flex-flow: column;
+		align-items: center;
+		
+		.img-80{
+			width: 616rpx;
+			height: 268rpx;
+			margin-top: -120rpx;
+		}
+		
+		.obtain1{
+			width: 690rpx;
+			min-height: 782rpx;
+			background: #F0EBE4;
+			border-radius: 40rpx 40rpx 40rpx 40rpx;
+			border: 4rpx solid #965538;
+			padding: 30rpx 0;
+			// margin-top: -60rpx;
+			
+			.back{
+				z-index: 9;
+				bottom: 80rpx;
+				left: 0;
+				width: 140rpx;
+				height: 140rpx;
+				padding-left: 60rpx;
+				padding-top: 65rpx;
+				background: url($indexImg + 'img/k197.png') no-repeat 0 0 / 100% 100%;
+				view{
+					width: 80rpx;
+					font-family: AZPPT_1_1436212_19, AZPPT_1_1436212_19;
+					font-weight: 400;
+					font-size: 20rpx;
+					color: #FF6927;
+				}
+			}
+			
+			.obtain-1{
+				width: 690rpx;
+				display: flex;
+				flex-wrap: wrap;
+				justify-content: space-around;
+				
+				
+				
+				
+				.item{
+					width: 200rpx;
+					padding: 0 8rpx;
+					padding-bottom: 12rpx;
+					
+					.image1{
+						z-index: 1;
+						top: -20rpx;
+						left: 50%;
+						transform: translate(-50%);
+						height: 48rpx;
+					}
+					.image2{
+						width: 180rpx;
+						height: 180rpx;
+						margin-top: 10rpx;
+					}
+					
+					.back-back{
+						font-weight: 500;
+						 font-size: 20rpx;
+						 color: #FFFFFF;
+						 text-align: center;
+						 top: 0;
+						 right: 0;
+						 width: 58.33rpx;
+						 height: 66.11rpx;
+						background: url($indexImg + 'img/k190.png') no-repeat 0 0 / 100% 100%;
+						z-index: 9;
+					}
+				}
+			}
+			
+		}
+		
+		.obtain2{
+			width: 690rpx;
+			min-height: 782rpx;
+			background: #F0EBE4;
+			border-radius: 40rpx 40rpx 40rpx 40rpx;
+			border: 4rpx solid #965538;
+			padding: 30rpx 0;
+			// margin-top: -60rpx;
+			
+			.back{
+				z-index: 9;
+				bottom: 80rpx;
+				left: 0;
+				width: 140rpx;
+				height: 140rpx;
+				padding-left: 60rpx;
+				padding-top: 65rpx;
+				background: url($indexImg + 'img/k197.png') no-repeat 0 0 / 100% 100%;
+				view{
+					width: 80rpx;
+					font-family: AZPPT_1_1436212_19, AZPPT_1_1436212_19;
+					font-weight: 400;
+					font-size: 20rpx;
+					color: #FF6927;
+				}
+			}
+			
+			.obtain-1{
+				width: 690rpx;
+				display: flex;
+				flex-wrap: wrap;
+				justify-content: space-around;
+				
+				.item{
+					width: 300rpx;
+					// height: 300rpx;
+					padding: 0 8rpx;
+					padding-bottom: 12rpx;
+					
+					.image1{
+						z-index: 1;
+						top: -20rpx;
+						left: 50%;
+						transform: translate(-50%);
+						height: 48rpx;
+					}
+					.image2{
+						width: 280rpx;
+						height: 280rpx;
+						margin-top: 10rpx;
+					}
+					
+					.back-back{
+						font-weight: 500;
+						 font-size: 20rpx;
+						 color: #FFFFFF;
+						 text-align: center;
+						 top: 0;
+						 right: 0;
+						 width: 58.33rpx;
+						 height: 66.11rpx;
+						background: url($indexImg + 'img/k190.png') no-repeat 0 0 / 100% 100%;
+						z-index: 9;
+					}
+				}
+			}
+			
+		}
+		
+		.obtain-bto{
+			font-family: Source Han Sans CN, Source Han Sans CN;
+			font-weight: 500;
+			font-size: 28rpx;
+			color: #894B32;
+			line-height: 42rpx;
+			text-align: left;
+			font-style: normal;
+			text-transform: none;
+			width: 500rpx;
+			view{
+				width: 232rpx;
+				height: 72rpx;
+				background: #FFE5A7;
+				border-radius: 1076rpx 1076rpx 1076rpx 1076rpx;
+				border: 4rpx solid #965538;
+			}
+		}
+		
+		.obtain-bto1{
+			font-weight: 500;
+			font-size: 28rpx;
+			color: #FFFFFF;
+			width: 500rpx;
+			.btn{
+				width: 260rpx;
+				height: 72rpx;
+				background: #FF6927;
+				border-radius: 1076rpx 1076rpx 1076rpx 1076rpx;
+				border: 4rpx solid #965538;
+			}
+		}
+	}
+	
+	.preview1{
+		padding: 0 30rpx;
+		width: 630rpx;
+		height: 722rpx;
+		background: #F0EBE4;
+		border-radius: 40rpx 40rpx 40rpx 40rpx;
+		border: 4rpx solid #965538;
+		
+		image{
+			width: 382rpx;
+			height: 382rpx;
+			border-radius: 20rpx;
+		}
+		
+		.tex1{
+			font-family: Source Han Sans CN, Source Han Sans CN;
+			font-weight: 500;
+			font-size: 32rpx;
+			color: #333333;
+			line-height: 48rpx;
+			text-align: left;
+			font-style: normal;
+			text-transform: none;
+		}
+		
+		.tex2{
+			font-family: Source Han Sans CN, Source Han Sans CN;
+			font-weight: 400;
+			font-size: 26rpx;
+			color: #888888;
+			line-height: 40rpx;
+			text-align: left;
+			font-style: normal;
+			text-transform: none;
+		}
+		
+		.preview1-1{
+			position: absolute;top: -25rpx;left: 50%;transform: translate(-50%);
+			width: 302rpx;
+			height: 60rpx;
+			background: url($indexImg + 'img/k79.png') no-repeat 0 0 / 100% 100%;
+		}
+	}
+	
+	.lingzhu{
+		width: 690rpx;
+		margin: 30rpx auto 0;
+		height: 220rpx;
+		background: url($indexImg + 'img/k52.png') no-repeat 0 0 / 100% 100%;
+		
+		.quanyi1_progress{
+			width: 640rpx;
+			margin: 0 auto;
+			height: 16rpx;
+			background: rgba(#FF605A, 0.2);
+			border-radius: 16rpx;
+			
+			view {
+				max-width: 100%;
+				height: 16rpx;
+				background: #FF6927;
+				border-radius: 16rpx 16rpx 16rpx 16rpx;
+				
+			}
+		}
+		
+		.wanfa{
+			top: 0;
+			right: 0;
+			display: flex;
+			flex-flow: column;
+			
+			image{
+				width: 110rpx;
+				height: 40rpx;
+				margin-top: 25rpx;
+			}
+		}
+		
+		.tex1{
+			font-family: Source Han Sans CN, Source Han Sans CN;
+			font-weight: 500;
+			font-size: 28rpx;
+			color: #965538;
+		}
+		
+		.tex2{
+			font-family: Source Han Sans CN, Source Han Sans CN;
+			font-weight: 400;
+			font-size: 24rpx;
+			color: #B5825D;
+			
+			image{
+				width: 40rpx;
+				height: 40rpx;
+			}
+			
+			text{
+				color: #FA5151;
+			}
+		}
+	}
+	
+	//视频
+	.ani-pop {
+	  position: fixed;
+	  top: 0;
+	  left: 0;
+	  width: 100vw;
+	  height: 100vh;
+	  z-index: 100;
+	
+	  .video {
+	    width: 100%;
+	    height: 100%;
+	    pointer-events: none;
+	  }
+	
+	  /deep/ .uni-video-video {
+	    width: 100%;
+	    height: 100%;
+	    object-position: inherit;
+	  }
+	
+	  .controll {
+	    width: 184rpx;
+	    height: 68rpx;
+	    position: absolute;
+	    left: 50%;
+	    bottom: 200rpx;
+	    z-index: 1000;
+	    transform: translateX(-50%);
+	
+	    .btn-bg {
+	      width: 100%;
+	      height: 100%;
+	    }
+	
+	    .btn-view {
+	      width: fit-content;
+	      position: absolute;
+	      left: 50%;
+	      top: 50%;
+	      transform: translate(-50%, -50%);
+	      z-index: 1;
+	
+	      // font-family: YouSheBiaoTiHei;
+	      font-weight: 400;
+	      font-size: 26rpx;
+	      color: #ffffff;
+	    }
+	  }
+	}
+	
+	.swiper-item2{
+		background: url($indexImg + 'img/k40.png') no-repeat 0 0 / 100% 100%;
+		padding: 20rpx 0;
+		.title{
+			font-family: PingFang SC, PingFang SC;
+			font-weight: 400;
+			font-size: 28rpx;
+			color: #422900;
+			line-height: 37rpx;
+			text-align: center;
+			font-style: normal;
+			text-transform: none;
+		}
+		
+		.price{
+			font-family: PingFang SC, PingFang SC;
+			font-weight: 600;
+			font-size: 28rpx;
+			color: #FF6927;
+			line-height: 37rpx;
+			text-align: center;
+			font-style: normal;
+			text-transform: none;
+		}
+	}
+	
+	//轮播
+	.swiper-box1 {
+		width: 750rpx;
+		height: 532rpx;
+		border-radius: 30rpx 30rpx 30rpx 30rpx;
+		// border: 4rpx solid #FFFFFF;
+		margin: 20rpx auto 20rpx;
+		overflow: hidden;
+		position: relative;
+	
+		.swiper-item {
+			width: 352rpx;
+			margin: 0 auto;
+			height: 352rpx;
+			
+			border-radius: 20rpx;
+		}
+		
+		.swiper-item1{
+			width: 362rpx;
+			margin: 20rpx auto;
+			
+			.image1{
+				width: 92rpx;
+				height: 43rpx;
+			}
+			
+			.image2{
+				width: 92rpx;
+				height: 65rpx;
+			}
+		}
+		
+		.image3{
+			width: 158rpx;
+			margin: 0 auto;
+			height: 56rpx;
+		}
+		
+		.dot-box{
+			position: absolute;
+			right: 10rpx;
+			bottom: 10rpx;
+			display: flex;
+			
+			.dot{
+				background: #FFFFFF;
+				border: 2rpx solid #A1958E;
+				width: 18rpx;
+				height: 18rpx;
+				margin: 0 10rpx;
+				border-radius: 45px;
+			}
+			
+			.act{
+				background: #FF8E5B;
+				border: 2rpx solid #965538;
+			}
+		}
+	}
+	
+	.banner1{
+		top: 90rpx;
+		left: 20rpx;
+		
+		.img1{
+			width: 70rpx;
+			height: 70rpx;
+			margin-left: 10rpx;
+		}
+		.img2{
+			width: 100rpx;
+			height: 100rpx;
+		}
+		.img3{
+			width: 100rpx;
+			height: 100rpx;
+		}
+	}
+	
+	.banner2{
+		top: 90rpx;
+		right: 20rpx;
+		text-align: center;
+		font-size: 26rpx;
+		font-weight: 600;
+		
+		.img1{
+			width: 70rpx;
+			height: 70rpx;
+			margin-left: 15rpx;
+		}
+		
+		.img2{
+			width: 100rpx;
+			height: 100rpx;
+		}
+		.img3{
+			width: 100rpx;
+			height: 100rpx;
+		}
+	}
+	
+	.givbox{
+		padding: 0 30rpx;
+		width: 690rpx;
+		margin: 0 auto;
+		height: 128rpx;
+		background: #FFF4E4;
+		border-radius: 22rpx 22rpx 22rpx 22rpx;
+		border: 2rpx solid #D9AA88;
+		
+		.title{
+			text-align: center;
+			font-family: PingFang SC, PingFang SC;
+			font-weight: 400;
+			font-size: 24rpx;
+			color: #965538;
+			line-height: 34rpx;
+			font-style: normal;
+			text-transform: none;
+		}
+		
+		.giv{
+			text-align: center;
+			font-family: PingFang SC, PingFang SC;
+			font-weight: 400;
+			font-size: 28rpx;
+			color: #FF6927;
+			line-height: 40rpx;
+			font-style: normal;
+			text-transform: none;
+		}
+	}
+	.tab{
+		margin: 30rpx 0 10rpx;
+		
+		.title{
+			font-family:'光良酒-干杯体, 光良酒-干杯体';
+			font-weight: 400;
+			font-size: 38rpx;
+			color: #965538;
+			line-height: 40rpx;
+			text-stroke: 0px #965538;
+			text-align: center;
+			font-style: normal;
+			text-transform: none;
+			-webkit-text-stroke: 0px #965538;
+			opacity: 0.6;
+		}
+		
+		
+		.tab-1{
+			position: relative;
+		}
+		
+		.tab-1-1{
+			
+			.title{
+				font-weight: 600;
+				opacity: 1;
+			}
+			
+		}
+		
+		.tab-1-1::before{
+			content: '';
+			position: absolute;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			bottom: -20rpx;
+			background: url($indexImg + 'img/k45.png') no-repeat 0 0 / 100% 100%;
+		}
+	}
+	
+	
+	
+	.list{
+		width: 750rpx;
+		display: flex;
+		// justify-content: space-evenly;
+		align-items: center;
+		flex-wrap: wrap;
+		.item{
+			width: 168rpx;
+			height: 168rpx;
+			background: rgba(255,255,255,0.001);
+			box-shadow: inset 0rpx 0rpx 10rpx 0rpx #F54993;
+			border-radius: 16rpx 16rpx 16rpx 16rpx;
+			padding: 10rpx;
+			
+			.image1{
+				width: 115rpx;
+				height: 44rpx;
+				left: 50%;
+				transform: translate(-50%);
+				bottom: -18rpx;
+			}
+		}
+	}
+	
+	.log-list{
+		
+		.sub{
+			width: 690rpx;
+			margin: 0 auto;
+			display: flex;
+			.sub_item{
+				margin-right: 30rpx;
+				width: 120rpx;
+				height: 56rpx;
+				background: #FFFCF8;
+				border-radius: 12rpx 12rpx 12rpx 12rpx;
+				border: 2rpx solid #965538;
+				font-weight: 500;
+				font-size: 28rpx;
+				color: #965538;
+				
+				.act{
+					font-weight: 500;
+					font-size: 28rpx;
+					color: #FFFFFF;
+					width: 112rpx;
+					height: 48rpx;
+					background: linear-gradient( 133deg, #FFA052 2%, #FD5656 46%, #F4479B 100%);
+					border-radius: 10rpx 10rpx 10rpx 10rpx;
+				}
+			}
+		}
+		
+		.log-item {
+		    width: 686rpx;          /* 比原来小 4rpx */
+		    height: 164rpx;         /* 比原来小 4rpx */
+		    /* 白色内容背景 */
+		    border-radius: 20rpx;
+		    position: relative;
+		    margin: 20rpx auto 0;
+		    display: flex;
+		    align-items: center;
+		    padding: 0 20rpx;
+		    box-sizing: border-box;
+		    z-index: 1; /* 确保内容在上层 */
+			background: linear-gradient(270deg,
+			    rgba(245, 72, 155, 1), 
+			    rgba(255, 160, 82, 1)
+			);
+			
+			.image1{
+				z-index: 1;
+				top: 0rpx;
+				left:0rpx;
+				width: 104rpx;
+				height: 40rpx;
+			}
+			
+			.time{
+				font-weight: 400;
+				font-size: 24rpx;
+				color: #D5AE82;
+			}
+			
+			.title{
+				font-weight: 500;
+				font-size: 28rpx;
+				color: #965538;
+			}
+			
+			.name{
+				font-weight: 400;
+				font-size: 24rpx;
+				color: #B5825D;
+			}
+			
+			.avatar{
+				width: 120rpx;
+				height: 120rpx;
+				position: relative;
+				
+				image{
+					width: 80rpx;
+					height: 80rpx;
+					border-radius: 45px;
+				}
+			}
+			
+			.imgurl{
+				width: 120rpx;
+				height: 120rpx;
+				
+				image{
+					width: 120rpx;
+					height: 120rpx;
+				}
+			}
+		}
+		
+		/* 实现渐变描边：用 ::before 做一个更大的渐变背景 */
+		.log-item::before {
+		    content: '';
+		    position: absolute;
+		    width: 682rpx;  /* 比 .log-item 大 4rpx */
+		    height: 160rpx; /* 比 .log-item 大 4rpx */
+		    left:2rpx;
+		    top: 2rpx;
+		    background: #FFF4E4;   
+		    border-radius: 22rpx; /* 稍大一点，匹配外框 */
+		    z-index: -1; /* 放在 .log-item 下面 */
+		}
+	}
+	
+	.bottomFixed{
+		border-radius: 30rpx 30rpx 0 0;
+		bottom: 0;
+		width: 750rpx;
+		height: 162rpx;
+		background: #5E2E04;
+		border: 2rpx solid #311C12;
+		display: flex;
+		justify-content: space-evenly;
+		align-items: center;
+		text-align: center;
+		z-index: 9;
+		
+		.title1{
+			padding: 5rpx 0 15rpx;
+			width: 174rpx;
+			height: fit-content;
+			background: url($indexImg + 'img/k41.png') no-repeat 0 0 / 100% 100%;
+			color: #fff;
+		}
+		.title2{
+			padding: 5rpx 0 15rpx;
+			width: 174rpx;
+			height: fit-content;
+			background: url($indexImg + 'img/k42.png') no-repeat 0 0 / 100% 100%;
+			color: #932949;
+		}
+		.title3{
+			padding: 5rpx 0 15rpx;
+			width: 174rpx;
+			height: fit-content;
+			background: url($indexImg + 'img/k43.png') no-repeat 0 0 / 100% 100%;
+			color: #83590E;
+		}
+		.title4{
+			padding: 5rpx 0 15rpx;
+			width: 174rpx;
+			height: fit-content;
+			background: url($indexImg + 'img/k44.png') no-repeat 0 0 / 100% 100%;
+			color: #005C96;
+		}
+		
+		.title{
+			font-size: 30rpx;
+			font-weight: 600;
+		}
+		
+		.price{
+			font-size: 25rpx;
+			font-weight: 600;
+		}
+	}
+	
+	.timefixed{
+		padding-left: 15rpx;
+		padding-top: 10rpx;
+		width: 108rpx;
+		height: 120rpx;
+		top: 600rpx;
+		left: 20rpx;
+		z-index: 99;
+		background: url($indexImg + 'img/k196.png') no-repeat 0 0 / 100% 100%;
+		color: #fff;
+		font-family: YouSheBiaoTiHei, YouSheBiaoTiHei;
+		font-weight: 400;
+		font-size: 28rpx;
+		color: #F0F2F5;
+	}
+	
+}

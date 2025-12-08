@@ -1,0 +1,40 @@
+.top1{
+		width: 700rpx;
+		height: 144rpx;
+		position: absolute;
+		top: 0;
+		left: 50%;
+		transform: translate(-50%);
+		background: url($indexImg + 'img/k48.png') no-repeat 0 0 / 100% 100%;
+	}
+	
+	.pay1{
+		width: 750rpx;
+		.title{
+			
+			width: 160rpx;
+			height: 50rpx;
+		}
+		
+		.close{
+			width: 100rpx;
+			height: 100rpx;
+			
+			image{
+				width: 50rpx;
+				height: 50rpx;
+			}
+		}
+	}
+	.peng_num{
+		width: 96rpx;
+		height: 40rpx;
+		background: #FF555B;
+		border-radius: 12rpx 4rpx 18rpx 4rpx;
+		bottom: 0;
+		right: 0;
+		font-family: Source Han Sans CN, Source Han Sans CN;
+		font-weight: 500;
+		font-size: 20rpx;
+		color: #FFFFFF;
+	}

@@ -1,0 +1,79 @@
+.container{
+	
+	
+	.tab{
+		width: 690rpx;
+		margin: 0 auto;
+		display: flex;
+		justify-content: space-between;
+		
+		.tab-1{
+			width: 226rpx;
+			height: 72rpx;
+			background: #FFFCF8;
+			border-radius: 12rpx 12rpx 12rpx 12rpx;
+			border: 2rpx solid #965538;
+			font-family: Source Han Sans CN, Source Han Sans CN;
+			font-weight: 500;
+			font-size: 28rpx;
+			color: #965538;
+			line-height: 36rpx;
+			text-align: center;
+			font-style: normal;
+			text-transform: none;
+		}
+		
+		.act{
+			background: #FFCD6A;
+			box-shadow: inset 0rpx -4rpx 0rpx 0rpx #F2A66A;
+			border-radius: 10rpx 10rpx 10rpx 10rpx;
+			color: #FFFFFF;
+		}
+	}
+	
+	.list{
+		.item{
+			width: 690rpx;
+			margin: 20rpx auto;
+			height: 218rpx;
+			background:#FFE5A0;
+			border-radius: 22rpx 22rpx 22rpx 22rpx;
+			border: 4rpx solid #D9AA88;
+			
+			font-family: Source Han Sans CN, Source Han Sans CN;
+			
+			line-height: 42rpx;
+			text-align: left;
+			font-style: normal;
+			text-transform: none;
+			
+			.tex1{
+				font-weight: 500;
+				font-size: 28rpx;
+				color: #965538;
+			}
+			
+			.tex2{
+				font-weight: 600;
+				font-size: 28rpx;
+				color: #FF6927;
+			}
+			
+			.tex3{
+				font-weight: 400;
+				font-size: 24rpx;
+				color: #B5825D;
+			}
+			
+			.tex4{
+				font-weight: 400;
+				font-size: 24rpx;
+				color: #B5825D;
+				
+				text{
+					color: #FF6927;
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,214 @@
+.container{
+	background:url($img1 + 'img/k1_1.png') no-repeat 0 0 / 100% auto,#2F2013;
+	background-attachment: fixed;
+	min-height: 100vh;
+	
+	.info-box{
+		width: 690rpx;
+		margin: 0 auto;
+		
+		.avatar{
+			width: 138rpx;
+			height: 138rpx;
+			background:url($img1 + 'img/k18.png') no-repeat 0 0 / 100% 100%;
+			border-radius: 45px;
+			
+			image{
+				width: 118rpx;
+				height: 118rpx;
+				border-radius: 45px;
+			}
+		}
+		
+		.info{
+			color: #fff;
+		}
+		
+		.right{
+			width: 58rpx;
+			height: 58rpx;
+		}
+	}
+	
+	.quanyi{
+		width: 690rpx;
+		margin: 20rpx auto 0;
+		height: 148rpx;
+		padding: 10rpx 20rpx 10rpx;
+		background:url($img1 + 'img/k25.png') no-repeat 0 0 / 100% 100%;
+		
+		.quanyi1{
+			font-family: Source Han Sans CN, Source Han Sans CN;
+			font-weight: 700;
+			font-size: 35rpx;
+			color: #231F1C;
+			line-height: 48rpx;
+			text-align: left;
+			font-style: normal;
+			text-transform: none;
+		}
+		
+		.quanyi1_progress{
+			width: 406rpx;
+			height: 16rpx;
+			background: rgba(#FF605A, 0.2);
+			border-radius: 16rpx;
+			border: 2rpx solid #211C1B;
+			
+			view {
+				max-width: 100%;
+				height: 16rpx;
+				background: #FF6927;
+				border-radius: 16rpx 16rpx 16rpx 16rpx;
+				
+			}
+		}
+	}
+	
+	.jin{
+		width: 690rpx;
+		margin: 30rpx auto 30rpx;
+		
+		.text1{
+			font-family: Helvetica, Helvetica;
+			font-weight: normal;
+			font-weight: 600;
+			font-size: 32rpx;
+			color: #965538;
+			line-height: 44rpx;
+			text-align: left;
+			font-style: normal;
+			text-transform: none;
+		}
+		
+		.text2{
+			font-family: Source Han Sans CN, Source Han Sans CN;
+			font-weight: 400;
+			font-size: 24rpx;
+			color: #965538;
+			line-height: 36rpx;
+			text-align: left;
+			font-style: normal;
+			text-transform: none;
+		}
+		
+		.jin1{
+			width: 336rpx;
+			height: 150rpx;
+			background: #FFEFD4;
+			border-radius: 16rpx 16rpx 16rpx 16rpx;
+			border: 2rpx solid #965538;
+			padding: 0 20rpx;
+			
+			.chongzhi{
+				width: 124rpx;
+				height: 52rpx;
+				background: #FF6927;
+				border-radius: 2058rpx 2058rpx 2058rpx 2058rpx;
+				border: 2rpx solid #965538;
+				font-family: Source Han Sans CN, Source Han Sans CN;
+				font-weight: 400;
+				font-size: 24rpx;
+				color: #FFFFFF;
+				line-height: 46rpx;
+				text-align: left;
+				font-style: normal;
+				text-transform: none;
+				text-align: center;
+			}
+		}
+		
+		.jin2{
+			padding: 0 20rpx;
+			width: 336rpx;
+			height: 150rpx;
+			background: url($indexImg + 'img/k28.png') no-repeat 0 0 / 100% 100%;
+		}
+	}
+	
+	.bottom1{
+		width: 690rpx;
+		margin: 0 auto;
+		background: #FFFCF8;
+		border-radius: 16rpx 16rpx 16rpx 16rpx;
+		border: 2rpx solid #965538;
+		
+		.title{
+			font-family: Source Han Sans CN, Source Han Sans CN;
+			font-weight: 700;
+			font-size: 32rpx;
+			color: #965538;
+			line-height: 48rpx;
+			text-align: left;
+			font-style: normal;
+			text-transform: none;
+		}
+	}
+	
+	.btn{
+		width: 400rpx;
+		margin: 80rpx auto;
+		height: 82rpx;
+		background: #FF6927;
+		border-radius: 1076rpx 1076rpx 1076rpx 1076rpx;
+		border: 2rpx solid #965538;
+		font-family: Source Han Sans CN, Source Han Sans CN;
+		font-weight: 500;
+		font-size: 32rpx;
+		color: #FFFFFF;
+		line-height: 54rpx;
+		text-align: center;
+		font-style: normal;
+		text-transform: none;
+	}
+	
+	.bottom2{
+		margin: 30rpx auto;
+		width: 690rpx;
+		background: #FFFCF8;
+		border-radius: 16rpx 16rpx 16rpx 16rpx;
+		border: 2rpx solid #965538;
+		
+		.title{
+			font-family: Source Han Sans CN, Source Han Sans CN;
+			font-weight: 700;
+			font-size: 32rpx;
+			color: #965538;
+			line-height: 48rpx;
+			text-align: left;
+			font-style: normal;
+			text-transform: none;
+		}
+	}
+	
+	.bottom-nav{
+		display: flex;
+		width: 690rpx;
+		flex-wrap: wrap;
+		margin: 0rpx auto;
+		
+		.bottom-nav-1{
+			width: calc(100% / 4);
+			display: flex;
+			flex-flow: column;
+			align-items: center;
+			margin: 25rpx 0;
+		}
+		
+		image{
+			width: 70rpx;
+			height: 70rpx;
+		}
+		
+		.title1{
+			font-family: Source Han Sans CN, Source Han Sans CN;
+			font-weight: 400;
+			font-size: 26rpx;
+			color: #965538;
+			line-height: 40rpx;
+			text-align: center;
+			font-style: normal;
+			text-transform: none;
+		}
+	}
+}

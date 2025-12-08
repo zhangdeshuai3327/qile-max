@@ -1,0 +1,382 @@
+{
+	"easycom": {
+		"^u-(.*)": "@/uni_modules/uview-ui/components/u-$1/u-$1.vue"
+	},
+
+	"pages": [ //pages数组中第一项表示应用启动页，参考：https://uniapp.dcloud.io/collocation/pages
+		{
+			"path": "pages/strangeHome/strangeHome",
+			"style": {}
+		},
+		{
+			"path" : "pages/strangeShop/strangeShop",
+			"style" :{}
+		},
+		{
+			"path" : "pages/strangeWarehouse/strangeWarehouse",
+			"style" :{}
+		},
+		{
+			"path" : "pages/strangeMe/strangeMe",
+			"style" : {}
+		},
+		{
+			"path" : "pages/strangeHome/homeSearch/homeSearch",
+			"style" :{}
+		},
+		{
+			"path" : "pages/login/appLogin/appLogin",
+			"style" :{}
+		},
+		{
+			"path" : "pages/login/wxLogin/wxLogin",
+			"style" : 
+			{
+				"navigationBarTitleText" : ""
+			}
+		},
+		{
+			"path" : "pages/strangeHome/moreList/moreList",
+			"style" : 
+			{
+				"navigationBarTitleText" : ""
+			}
+		},
+		{
+			"path" : "pages/strangeShop/shopDetail/shopDetail",
+			"style" : 
+			{
+				"navigationBarTitleText" : ""
+			}
+		},
+		{
+			"path" : "pages/strangeShop/shopDetailPay/shopDetailPay",
+			"style" : 
+			{
+				"navigationBarTitleText" : ""
+			}
+		},
+		{
+			"path" : "pages/strangeWarehouse/safe/safe",
+			"style" : {}
+		},
+		{
+			"path" : "pages/strangeMe/quanyi/quanyi",
+			"style" : 
+			{
+				"navigationBarTitleText" : ""
+			}
+		},
+		{
+			"path" : "pages/strangeMe/zuanshi/zuanshi",
+			"style" : 
+			{
+				"navigationBarTitleText" : ""
+			}
+		},
+		{
+			"path" : "pages/strangeMe/address/address",
+			"style" : 
+			{
+				"navigationBarTitleText" : ""
+			}
+		},
+		{
+			"path" : "pages/strangeMe/address/addressOne/addressOne",
+			"style" : 
+			{
+				"navigationBarTitleText" : ""
+			}
+		},
+		{
+			"path" : "pages/strangeMe/order/order",
+			"style" : 
+			{
+				"navigationBarTitleText" : ""
+			}
+		},
+		{
+			"path" : "pages/strangeMe/order/orderDetail/orderDetail",
+			"style" : 
+			{
+				"navigationBarTitleText" : ""
+			}
+		},
+		{
+			"path" : "pages/strangeMe/kajuan/kajuan",
+			"style" : 
+			{
+				"navigationBarTitleText" : ""
+			}
+		},
+		{
+			"path" : "pages/strangeMe/set/set",
+			"style" : 
+			{
+				"navigationBarTitleText" : ""
+			}
+		},
+		{
+			"path" : "pages/strangeMe/tousu/tousu",
+			"style" : 
+			{
+				"navigationBarTitleText" : ""
+			}
+		},
+		{
+			"path" : "pages/strangeWarehouse/gouwu/gouwu",
+			"style" : 
+			{
+				"navigationBarTitleText" : ""
+			}
+		},
+		{
+			"path" : "pages/strangeMe/chongzhi/chongzhi",
+			"style" : 
+			{
+				"navigationBarTitleText" : ""
+			}
+		},
+		{
+			"path" : "pages/strangeMe/change/change",
+			"style" : 
+			{
+				"navigationBarTitleText" : ""
+			}
+		},
+		{
+			"path" : "pages/strangeMe/order/logInfo/logInfo",
+			"style" : 
+			{
+				"navigationBarTitleText" : ""
+			}
+		},
+		{
+			"path" : "pages/strangeMe/enterApp/enterApp",
+			"style" : 
+			{
+				"navigationBarTitleText" : ""
+			}
+		}
+	],
+	"subPackages": [
+		{
+			"root": "packageWuxian",
+			"pages": [
+				//无限详情 
+				{
+					"path": "wuxian_detail/wuxian_detail",
+					"style": {
+						"navigationStyle": "custom",
+						"navigationBarTextStyle": "black"
+					}
+				},
+				//一番详情
+				{
+					"path": "yifan_detail/yifan_detail",
+					"style": {
+						"navigationStyle": "custom",
+						"navigationBarTextStyle": "black"
+					}
+				}
+			]
+		},
+		{
+			"root": "packageLuckybag",
+			"pages": [
+				//福袋首页 
+				{
+					"path": "bagIndex/bagIndex",
+					"style": {
+						"navigationStyle": "custom",
+						"navigationBarTextStyle": "black",
+						"disableScroll": true
+					}
+				},
+				//福袋详情
+				{
+					"path": "bagDetail/bagDetail",
+					"style": {
+						"navigationStyle": "custom",
+						"navigationBarTextStyle": "black"
+					}
+				},
+				//消费福利
+				{
+					"path": "xiaofei/xiaofei",
+					"style": {
+						"navigationStyle": "custom",
+						"navigationBarTextStyle": "black"
+					}
+				}
+			]
+		},
+		{
+			"root": "packagexuyuan",
+			"pages": [
+				//许愿首页 
+				{
+					"path": "xuyuan/xuyuan",
+					"style": {
+						"navigationStyle": "custom",
+						"navigationBarTextStyle": "black"
+					}
+				},
+				//选择许愿赏品
+				{
+					"path": "checkXuYuan/checkXuYuan",
+					"style": {
+						"navigationStyle": "custom",
+						"navigationBarTextStyle": "black"
+					}
+				},
+				//许愿记录
+				{
+					"path": "xuyuanRecording/xuyuanRecording",
+					"style": {
+						"navigationStyle": "custom",
+						"navigationBarTextStyle": "black"
+					}
+				},
+				//许愿列表
+				{
+					"path": "xuyuanList/xuyuanList",
+					"style": {
+						"navigationStyle": "custom",
+						"navigationBarTextStyle": "black"
+					}
+				},
+				{
+					"path" : "wishRecoid/wishRecoid",
+					"style" : 
+					{
+						"navigationBarTitleText" : ""
+					}
+				}
+			]
+		},
+		{
+			"root": "packageButt",
+			"pages": [
+				//对对碰详情 
+				{
+					"path": "butt/butt",
+					"style": {
+						"navigationStyle": "custom",
+						"navigationBarTextStyle": "black"
+					}
+				}
+			]
+		},
+		{
+			"root": "packageClimb",
+			"pages": [
+				//对对碰详情 
+				{
+					"path": "climb/climb",
+					"style": {
+						"navigationStyle": "custom",
+						"navigationBarTextStyle": "black"
+					}
+				},
+				{
+					"path" : "climbDetail/climbDetail",
+					"style" : 
+					{
+						"navigationBarTitleText" : ""
+					}
+				},
+				{
+					"path" : "climbRecod/climbRecod",
+					"style" : 
+					{
+						"navigationBarTitleText" : ""
+					}
+				},
+				{
+					"path" : "bangdan/bangdan",
+					"style" : 
+					{
+						"navigationBarTitleText" : ""
+					}
+				}
+			]
+		},
+		{
+			"root": "packageBattleOrder",
+			"pages": [
+				//对对碰详情 
+				{
+					"path": "battleIndex/battleIndex",
+					"style": {
+						"navigationStyle": "custom",
+						"navigationBarTextStyle": "black"
+					}
+				}
+			]
+		},
+		{
+			"root": "packageInviteFriend",
+			"pages": [
+				//对对碰详情 
+				{
+					"path": "InviteFriend/InviteFriend",
+					"style": {
+						"navigationStyle": "custom",
+						"navigationBarTextStyle": "black"
+					}
+				},
+				{
+					"path" : "inviteFriendRecord/inviteFriendRecord",
+					"style" : 
+					{
+						"navigationBarTitleText" : ""
+					}
+				}
+			]
+		},
+		{
+			"root": "packageRule",
+			"pages": [{
+				"path" : "battle/battle",
+				"style" : 
+				{
+					"navigationStyle": "custom"
+				}
+			}
+				
+			]
+		}
+	],
+	"globalStyle": {
+		"navigationBarTextStyle": "black", //导航栏标题颜色及状态栏前景颜色，仅支持 black/white
+		"navigationBarTitleText": "项目名称",
+		"navigationBarBackgroundColor": "#F8F8F8", //导航栏背景颜色（同状态栏背景色）
+		"backgroundColor": "#F8F8F8", //下拉显示出来的窗口的背景色
+		"pageOrientation": "portrait",
+		"navigationStyle": "custom",
+		"app-plus": {
+			"bounce": "none", //窗口回弹
+			"scrollIndicator": "none" //系统滚动条
+		}
+	},
+
+	//tabbar
+	"tabBar": {
+		"color": "#222222",
+		"selectedColor": "#ffffff",
+		"backgroundColor": "#ffffff",
+		"borderStyle": "white",
+		"position": "bottom",
+		"list": [{
+				"pagePath": "pages/strangeHome/strangeHome"
+			},{
+				"pagePath": "pages/strangeShop/strangeShop"
+			},{
+				"pagePath": "pages/strangeWarehouse/strangeWarehouse"
+			},{
+				"pagePath": "pages/strangeMe/strangeMe"
+			}
+		]
+	}
+}

@@ -1,0 +1,119 @@
+.container1{
+	background:url($img1 + 'img/k1_1.png') no-repeat 0 0 / 100% auto,#2F2013;
+	background-attachment: fixed;
+	min-height: 100vh;
+	
+	.header-title {
+		padding: 0 30rpx;
+		font-family: ZhenyanGB, ZhenyanGB;
+		font-weight: 400;
+		font-size: 40rpx;
+		color: #222222;
+		
+		image{
+			width: 45rpx;
+			height: 45rpx;
+		}
+		
+		
+	}
+	
+	.search{
+		width: 454rpx;
+		height: 76rpx;
+		background: rgba(255,252,248,0.9);
+		border-radius: 1452rpx 1452rpx 1452rpx 1452rpx;
+		border: 2rpx solid #965538;
+		font-family: Source Han Sans CN, Source Han Sans CN;
+		font-weight: 400;
+		font-size: 28rpx;
+		color: #474544;
+		line-height: 42rpx;
+		text-align: left;
+		font-style: normal;
+		text-transform: none;
+		
+		image{
+			width: 40rpx;
+			height: 40rpx;
+			margin: 0 10rpx 0 20rpx;
+		}
+	}
+	
+	.shop-list{
+		
+		width: 690rpx;
+		margin: 0 auto;
+		display: flex;
+		justify-content: space-between;
+		flex-flow: wrap;
+		
+		.shop-item{
+			width: 336rpx;
+			padding-bottom: 20rpx;
+			background: #F0EBE4;
+			border-radius: 16rpx 16rpx 16rpx 16rpx;
+			border: 2rpx solid #965538;
+			
+			
+			.type1{
+				font-family: Source Han Sans CN, Source Han Sans CN;
+				font-weight: 500;
+				font-size: 20rpx;
+				color: #FFFFFF;
+				width: 60rpx;
+				height: 74rpx;
+				top: 0;
+				left: 0;
+				background: url($indexImg + 'img/k216.png') no-repeat 0 0 / 100% 100%;
+				z-index: 9;
+			}
+			
+			.shop-item-img{
+				width: 320rpx;
+				height: 320rpx;
+				margin: 8rpx auto;
+				border-radius: 16rpx 16rpx 16rpx 16rpx;
+				overflow: hidden;
+			}
+			
+			.shop-item-title{
+				width: 310rpx;
+				margin: 0 auto;
+				font-family: Source Han Sans CN, Source Han Sans CN;
+				font-weight: 400;
+				font-size: 26rpx;
+				color: #35302D;
+				line-height: 40rpx;
+				text-align: left;
+				font-style: normal;
+				text-transform: none;
+			}
+			
+			.shop-item-type{
+				width: 86rpx;
+				height: 38rpx;
+				margin-left: 10rpx;
+			}
+			
+			.shop-item-price{
+				width: 310rpx;
+				margin: 13rpx auto 0;
+				font-family: Source Han Sans CN, Source Han Sans CN;
+				font-size: 32rpx;
+				color: #FF6927;
+				line-height: 36rpx;
+				text-align: left;
+				font-style: normal;
+				text-transform: none;
+				display: flex;
+				align-items: end;
+				
+				text{
+					// font-weight: 600;
+					font-size: 28rpx;
+				}
+			}
+		}
+	}
+}

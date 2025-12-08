@@ -1,0 +1,105 @@
+<template>
+	<view class="container">
+		<Header backColor="#fff" titleColor='#fff' title="许愿"></Header>
+	
+		<view class="top2 f-j-c">
+			<view class="tab1 f-c">
+				<view @click="changeCurrent1(index)" :key="index" v-for="(item,index) in nav" class="tab1-1 mr30" :class="{'act':current1 == index}">{{item.title}}</view>
+			</view>
+		</view>
+		
+		<view @click="_A.go('packagexuyuan/xuyuanList/xuyuanList')" class="absolute left-total mt52 f-c-c">
+			<view class="ml100">
+				<view>全</view>
+				<view>部</view>
+				<view>({{total_num}})</view>
+			</view>
+		</view>
+		
+		<swiper circular class="swiper mt52" :display-multiple-items="3" next-margin="-500rpx" previous-margin="225rpx"
+			:current="swiperCurrent" @change="swipeChange">
+			<template v-for="(item,index) in wishList">
+				<swiper-item v-if="item">
+					<view class="swiper-item">
+						<view class="item f-d-c a-c j-s" :class="{item_act:swiperCurrent==index}">
+							<view class="item_img relative">
+								<image :src="item.imgurl" class="wh100 mt5"></image>
+							</view>
+							<text class="item_title mt15 omit2 t-c">{{item.title}}</text>
+							<text class="item_price mt10">￥{{item.price}}</text>
+							<text class="item_stock mt10 mb20">赏品余量<text>{{item.stock}}</text></text>
+						</view>
+					</view>
+				</swiper-item>
+			</template>
+		</swiper>
+		
+		<view class="box1 relative">
+			<view class="absolute" style="right: 30rpx;width: 475rpx;">
+				<view class="box1-1" :style="{ left: shu2 < 10 ? '-7%' : shu2 >= 70 ? '33%' : `calc(${shu2}% - 17%)` }" style="position: relative;">{{shu2}}%</view>
+			</view>
+			<view style="text-align: right;">{{Number(shu1).toFixed(2)}}/{{ wishList[swiperCurrent] ? wishList[swiperCurrent].price : 0 }}</view>
+			<view class="f-j-c">
+				<view>许愿进度</view>
+				<view class="quanyi1_progress ml25">
+					<view :style="{width: `${shu2}%`}"></view>
+				</view>
+			</view>
+		</view>
+		
+		<view class="f-c-c">
+			<image style="width: 206rpx;height: 46rpx;" :src="$indexImg('img/k93.png')" mode=""></image>
+		</view>
+		
+		<view class="mt15" style="color: #999999;text-align: center;">请选择盒库中闲置的物品作为材料</view>
+	
+		<!-- <scroll-view scroll-x="true" style="width: 750rpx;">
+			<view class="subtab">
+				<view v-for="(item,index) in nav2" :class="{'act':current2 == index}" class="tab">{{item.title}}</view>
+			</view>
+		</scroll-view> -->
+		
+		<view class="list">
+			<view :key="index" v-for="(item,index) in selectList" class="item">
+				<view class="f-c-c relative">
+					<view class="absolute back">售价: ￥{{item.out_money}}</view>
+					<image :src="item.imgurl" mode=""></image>
+					<view class="absolute back1">x{{item.buy_num}}</view>
+				</view>
+				<view class="omit mt5">{{item.title}}</view>
+				<view class="omit mt5" style="font-size: 20rpx;">参考价: ￥{{item.price}}</view>
+			</view>
+			<view class="list-add" @tap="AddShop"></view>
+		</view>
+		
+		<view class="btn fixed f-c-c z-8" @tap="$u.throttle(payment, 1000)">立即许愿</view>
+	
+		<view class="fixed" style="top: 50vh;display: flex;flex-flow: column;right: 0;z-index: 6;">
+			<image @click="$refs.rulePop.open()" class="mb30" style="width: 110rpx;height: 50rpx;" :src="$indexImg('img/k94.png')" mode=""></image>
+			<image @click="_A.go('packagexuyuan/xuyuanRecording/xuyuanRecording')" :src="$indexImg('img/k95.png')" style="width: 110rpx;height: 50rpx;"  mode=""></image>
+		</view>
+		
+		<rulePopVue img='img/k97.png' ref="rulePop"></rulePopVue>
+		
+		<uni-popup ref="resultPop" type="center">
+			<view v-if="result" class="resultpop">
+				<image style="width: 386rpx;height: 60rpx;" :src="$indexImg('img/k100.png')" mode=""></image>
+				<view class="box1 f-c-c">
+					<image :src="result.imgurl" mode=""></image>
+				</view>
+				<view class="title t-c">溢出赏品价值</view>
+				<view class="price mt15 t-c">获得{{Number(result.yichu_money).toFixed(0)}}颗钻石</view>
+				<view class="f-c-c wh100 mt15">
+					<view @click="_A.go('pages/strangeWarehouse/strangeWarehouse',4)" class="btn1 f-c-c">去查看</view>
+				</view>
+			</view>
+		</uni-popup>
+	</view>
+</template>
+
+<script src="./xuyuan">
+</script>
+
+<style lang="scss" scoped>
+	@import 'xuyuan.scss';
+</style>

@@ -1,0 +1,211 @@
+	var _A;
+	export default {
+		data() {
+			return {
+				topOne: [
+					{id: 1,title:'无限赏',path:'pages/strangeHome/moreList/moreList?title=无限赏&img=5',img:'img/k2.png'},
+					{id: 2,title:'一番赏',path:'pages/strangeHome/moreList/moreList?title=一番赏&img=3',img:'img/k3.png'},
+				],
+				// /packageButt/butt/butt?good_id=1
+				topTwo: [
+					{id: 1,title:'对对碰',img:'img/k4.png',path:'pages/strangeHome/moreList/moreList?title=对对碰&img=6'},
+					{id: 2,title:'奇乐塔',img:'img/k5.png',path:'pages/strangeHome/moreList/moreList?title=奇乐塔&img=9'},
+					{id: 3,title:'福袋',img:'img/k6.png',path:'packageLuckybag/bagIndex/bagIndex'},
+				],
+				navOne:'',
+				navTwo:[{id:'',title:'全部'}],
+				shopList:[],
+				navOneIndex:0,
+				navTwoIndex:0,
+				swiperIndex:0,
+				swiperKey:0,
+				swiperImage:[],
+				ruleText:'',
+				sort:'',
+				platform:0,
+				user_info:'',
+				groupImg:''
+			}
+		},
+
+		onLoad() {
+			
+			this.$request({
+				url:'user',
+				data: {},
+				success: res => {
+					this.user_info = res.userinfo
+				}
+			})
+			
+			uni.hideTabBar();
+			_A = this._A;
+			let _this = this
+			
+			
+			uni.getSystemInfo({
+			  success: function(res) {
+			    const uniPlatform = uni.getSystemInfoSync().uniPlatform;
+			
+			    if (uniPlatform === 'mp-weixin') {
+			      console.log('在微信小程序中');
+					_this.platform = 1;
+			     
+			    } else {
+					if (res.platform === 'android') {
+					  _this.platform = 2; // 微信小程序 + Android 手机
+					} else if (res.platform === 'ios') {
+					  _this.platform = 3; // 微信小程序 + iPhone
+					}
+			      console.log('不在微信小程序中');
+			    }
+			  }
+			});
+		},
+		onShareAppMessage: function(e) {
+			return {
+				title: '一番赏模型手办专营平台',
+				path: `pages/strangeHome/strangeHome`,
+				imageUrl:'https://qilemax.oss-cn-shanghai.aliyuncs.com/fenxiang.jpg'
+			}
+		},
+		onShow(){
+			this.swiperKey = Date.now(); // 方案四最稳妥
+		},
+		onReady(){
+			
+			
+			
+			const ONE_DAY = 24 * 60 * 60 * 1000; // 一天的毫秒数
+			const now = Date.now();
+			const lastEnterTime = uni.getStorageSync('enterTime');
+			if (!lastEnterTime || now - lastEnterTime > ONE_DAY) {
+			  uni.setStorageSync('enterTime', now);
+			  this.$request({
+			  	url: 'popNotification',
+			  	data: {
+			  		platform:this.platform
+			  	},
+			  	success: res => {
+			  		
+			  		if(res.array1){
+			  			if(res.array1.title == '签到'){
+			  				this.$refs.signPop.open();
+			  			}else if(res.array1.title == '领券'){
+			  				this.$refs.lingCouponsPop.open();
+			  			}else if(res.array1.title == '进群'){
+			  				this.$refs.groupPop.open(this.groupImg);
+			  			}else if(res.array1.title == '商城'){
+			  				this.$refs.shop.open(res.array1);
+			  			}else if(res.array1.title == '充值'){
+			  							
+			  				if(this.platform != 1){
+			  					this.$refs.chong.open(res.array1);
+			  				}
+			  			}
+			  		}
+			  		if(res.array2){
+			  			if(res.array2.title == '签到'){
+			  				this.$refs.signPop.open();
+			  			}else if(res.array2.title == '领券'){
+			  				this.$refs.lingCouponsPop.open();
+			  			}else if(res.array2.title == '进群'){
+			  				this.$refs.groupPop.open(this.groupImg);
+			  			}else if(res.array2.title == '商城'){
+			  				this.$refs.shop.open(res.array2);
+			  			}else if(res.array2.title == '充值'){
+			  				if(this.platform != 1){
+			  					this.$refs.chong.open(res.array2);
+			  				}
+			  			}
+			  		}
+			  		if(res.array3){
+			  			if(res.array3.title == '签到'){
+			  				this.$refs.signPop.open();
+			  			}else if(res.array3.title == '领券'){
+			  				this.$refs.lingCouponsPop.open();
+			  			}else if(res.array3.title == '进群'){
+			  				this.$refs.groupPop.open(this.groupImg);
+			  			}else if(res.array3.title == '商城'){
+			  				this.$refs.shop.open(res.array3);
+			  			}else if(res.array3.title == '充值'){
+			  				if(this.platform != 1){
+			  					this.$refs.chong.open(res.array3);
+			  				}
+			  			}
+			  		}
+			  	}
+			  })
+			}
+		},
+		methods: {
+			goPath(item){
+				if(this.navOne[this.navOneIndex].title == '无限赏'){
+					this._A.go('packageWuxian/wuxian_detail/wuxian_detail?draw_id=' + item.id + '&title=无限赏')
+				}else if(this.navOne[this.navOneIndex].title == '一番赏'){
+					this._A.go('packageWuxian/yifan_detail/yifan_detail?draw_id=' + item.id + '&title=一番赏' + '&num=' + item.xiangNum)
+				}else if(this.navOne[this.navOneIndex].title == '奇乐塔'){
+					this._A.go('packageClimb/climb/climb?id=' + item.id + '&title=奇乐塔')
+				}else if(this.navOne[this.navOneIndex].title == '对对碰'){
+					this._A.go('packageButt/butt/butt?good_id=' + item.id + '&title=对对碰')
+				}
+			},
+			changePriceSort(i){
+				this.sort = this.sort == 3 ? 4 : 3
+				this.mescroll.resetUpScroll(true)
+			},
+			changeTimeSort(i){
+				this.sort = this.sort == 1 ? 2 : 1
+				this.mescroll.resetUpScroll(true)
+			},
+			changeNavOneIndex(index){
+				this.navOneIndex = index
+				this.navTwo = ''
+				this.mescroll.resetUpScroll(true)
+			},
+			changeNavTwoIndex(index){
+				this.navTwoIndex = index
+				this.mescroll.resetUpScroll(true)
+			},
+			changeSwiperIndex(e){
+				console.log(e)
+				this.swiperIndex = e.detail.current
+			},
+			init(page) {
+				this.$request({
+					url: 'index',
+					data: {
+						sort:this.sort,
+						type_id:this.navOne ? this.navOne[this.navOneIndex].type_id : '',
+						cate_id:this.navTwo ? this.navTwo[this.navTwoIndex].id : '',
+						platform:this.platform,
+						page:page.num
+					},
+					success: res => {
+						this.navOne = res.type
+						this.groupImg = res.imgurl
+						this.ruleText = res.news.content;
+						this.swiperImage = res.advert;
+						
+						if(page.num == 1){
+							this.navTwo = [{id:'',title:'全部'}]
+							this.shopList = res.data.list
+							this.navTwo.push(...res.cate)
+						}else{
+							this.shopList.push(...res.data.list)
+						}
+						
+						this.mescroll.endBySize(res.data.list.length, res.data.count)
+						
+					}
+				})
+			},
+			lingjuan(){
+				this.$refs.lingCouponsPop.open()
+			},
+			// 签到
+			sign(){
+				this.$refs.signPop.open()
+			}
+		}
+	}
