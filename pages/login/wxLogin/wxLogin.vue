@@ -1,6 +1,6 @@
 <!--
  * @Date: 2022-06-13 14:29:31
- * @LastEditTime: 2025-11-21 16:14:30
+ * @LastEditTime: 2025-12-12 21:01:59
  * @Description: 登录
 -->
 <template>
@@ -12,7 +12,7 @@
 
 			<view class="argen f-c-c  mb30 w100">
 				<view class="is-show mr15" :class="{'is-showAct':show}" @tap="show = !show" />
-				<text @tap="show = !show">我已阅读并同意233</text>
+				<text @tap="show = !show">我已阅读并同意</text>
 				<text class="text_1" @tap="$refs.wxtPopup.open('用户服务协议',2)">《用户服务协议》</text> 和
 				<text class="text_1" @tap="$refs.wxtPopup.open('隐私政策',1)">《隐私政策》</text>
 			</view>
