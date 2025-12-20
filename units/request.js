@@ -19,10 +19,10 @@ const requestErr = (resole, success, error) => {
 					success && success(resole.data.data)
 			    },
 			    fail: function (err) {
-					
+					console.log('###############')
 					console.log(err)
 					
-			        if (err.errMsg == 'requestPayment:fail cancel') {
+			        if (err.code == -100) {
 			        	_A.toast('用户取消支付', 'none')
 			        } else {
 			        	_A.toast(err.errMsg)
@@ -48,9 +48,9 @@ const requestErr = (resole, success, error) => {
 			// #endif
 			break
 
-		case 303: // 小程序拉取支付
+		case 303: // 拉取微信支付
 			pay(resole, success, function(err) {
-				if (err.errMsg == 'requestPayment:fail cancel') {
+				if (err.code == '-100') {
 					_A.toast('用户取消支付', 'none')
 				} else {
 					_A.toast(err.errMsg)
