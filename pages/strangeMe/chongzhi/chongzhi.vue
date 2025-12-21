@@ -118,13 +118,17 @@
 		},
 		methods: {
 			init(){
+				console.log('payment', 444)
 				this.$request({
 					url:'recharge',
 					data: {},
 					success: res => {
 						this.result = res
 						this.mescroll.endBySize(0, 0)
-					}
+					},
+					fail: err => {
+					    console.log('充值请求失败333', err) 
+					  }
 				})
 			},
 			payment(){
@@ -142,7 +146,7 @@
 					},
 					success: res => {
 						console.log('res', res)
-						this.init()
+						console.log('payment', 333)
 					},
 					// 补充fail回调，看是否请求失败
 					  fail: err => {
