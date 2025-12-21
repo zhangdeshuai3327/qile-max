@@ -2,25 +2,27 @@
 	<view>
 		<view class="container container-home">
 			<Header :isBack="false" :isFixed="true">
-				<view class="home-header">
-					<view class="f-c" style="width: 690rpx;margin: 0 auto;">
-						<!-- <view class="header-title">
+				<view class="home-header-bg">
+					<view class="home-header">
+						<view class="f-c" style="width: 690rpx;margin: 0 auto;">
+							<!-- <view class="header-title">
 						<image :src="$indexImg('img/indexLogo.png')" mode=""></image>
 					</view> -->
-						<view @click="_A.go('pages/strangeHome/homeSearch/homeSearch')" class="search f-c">
-							<image :src="$indexImg('img/k16.png')" mode=""></image>搜索热门商品
+							<view @click="_A.go('pages/strangeHome/homeSearch/homeSearch')" class="search f-c">
+								<image :src="$indexImg('img/k16.png')" mode=""></image>搜索热门商品
+							</view>
+							<view class="top-right f-c">
+								<image @click="lingjuan" class="wh100" :src="$indexImg('img/k14.png')" mode=""></image>
+								<image @click="sign" class="wh100" :src="$indexImg('img/k15.png')" mode=""></image>
+							</view>
 						</view>
-						<view class="top-right f-c">
-							<image @click="lingjuan" class="wh100" :src="$indexImg('img/k14.png')" mode=""></image>
-							<image @click="sign" class="wh100" :src="$indexImg('img/k15.png')" mode=""></image>
+						<!-- 类型tab -->
+						<view class="tab1 f-c">
+							<view class="tab1-1" @click="() => {
+								changeNavOneIndex(index)
+								// changeNavTwoIndex(index)
+							}" :class="{ 'act': navOneIndex == index }" v-for="(item, index) in navOne" :key="index">{{ item.title }}</view>
 						</view>
-					</view>
-					<!-- 类型tab -->
-					<view class="tab1 f-c">
-						<view class="tab1-1" @click="() => {
-							changeNavOneIndex(index)
-							// changeNavTwoIndex(index)
-						}" :class="{ 'act': navOneIndex == index }" v-for="(item, index) in navOne" :key="index">{{ item.title }}</view>
 					</view>
 				</view>
 			</Header>
@@ -81,7 +83,7 @@
 
 
 
-					<view class="wh100 f-j-c mt20">
+					<view v-if="navOneIndex !== 0" class="wh100 f-j-c mt20">
 						<!-- 类型tab -->
 						<!-- <scroll-view scroll-x="true" style="width: 600rpx;">
 							<view class="tab2 f-c">
@@ -90,13 +92,13 @@
 							</view>
 						</scroll-view> -->
 
-						<view v-if="navOneIndex !== 0" class="tab2-right-box f-c">
+						<view class="tab2-right-box f-c">
 							<view class="f-c tab2-right">
 								<view @click="changePriceSort" class="tab2-right1 f-c">
 									<view>价格</view>
 									<view class="tab2-right1-img f-c">
-										<image v-if="sort == 3 || sort == 4" :style="{ transform: sort == 3 ? 'rotate(180deg)' : '' }" class="wh100"
-											:src="$indexImg('img/k12.png')" mode=""></image>
+										<image v-if="sort == 3 || sort == 4" :style="{ transform: sort == 3 ? 'rotate(180deg)' : '' }"
+											class="wh100" :src="$indexImg('img/k12.png')" mode=""></image>
 										<image v-else :style="{ transform: sort == 3 ? 'rotate(180deg)' : '' }" class="wh100"
 											:src="$indexImg('img/paixu.png')" mode=""></image>
 									</view>
@@ -104,8 +106,8 @@
 								<view @click="changeTimeSort" class="tab2-right2 f-c">
 									<view>时间</view>
 									<view class="tab2-right1-img f-c">
-										<image v-if="sort == 1 || sort == 2" :style="{ transform: sort == 1 ? 'rotate(180deg)' : '' }" class="wh100"
-											:src="$indexImg('img/k12.png')" mode=""></image>
+										<image v-if="sort == 1 || sort == 2" :style="{ transform: sort == 1 ? 'rotate(180deg)' : '' }"
+											class="wh100" :src="$indexImg('img/k12.png')" mode=""></image>
 										<image v-else :style="{ transform: sort == 3 ? 'rotate(180deg)' : '' }" class="wh100"
 											:src="$indexImg('img/paixu.png')" mode=""></image>
 									</view>
@@ -133,12 +135,14 @@
 							<view class="shop-item-title omit2">
 								{{ item.title }}
 							</view>
-							<view v-if="item.count1 > 0 || item.count2 > 0" class="shop-item-type mt10 f-c">
-								<image v-if="item.count1 > 0" class="wh100" :src="$indexImg('img/k10.png')" mode=""></image>
-								<image v-if="item.count2 > 0" class="wh100 ml20" :src="$indexImg('img/k11.png')" mode=""></image>
-							</view>
-							<view class="shop-item-price">
-								<text>¥</text> {{ item.price }}
+							<view class="shop-item-bottom">
+								<view v-if="item.count1 > 0 || item.count2 > 0" class="shop-item-type mt10 f-c">
+									<image v-if="item.count1 > 0" class="wh100" :src="$indexImg('img/k10.png')" mode=""></image>
+									<image v-if="item.count2 > 0" class="wh100 ml20" :src="$indexImg('img/k11.png')" mode=""></image>
+								</view>
+								<view class="shop-item-price">
+									<text>¥</text> {{ item.price }}
+								</view>
 							</view>
 						</view>
 					</view>
