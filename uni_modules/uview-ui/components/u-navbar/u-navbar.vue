@@ -222,7 +222,9 @@
 				// #endif
 			}
 		},
-		created() {},
+		created() {
+			console.log('isFixed:====',this.isFixed)
+		},
 		methods: {
 			goBack() {
 				// 如果自定义了点击返回按钮的函数，则执行，否则执行返回逻辑
@@ -252,7 +254,7 @@
 	}
 
 	.u-navbar-fixed {
-		position: absolute;
+		position: fixed;
 		left: 0;
 		right: 0;
 		top: 0;

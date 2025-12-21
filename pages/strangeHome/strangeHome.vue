@@ -17,7 +17,10 @@
 				</view>
 				<!-- 类型tab -->
 				<view class="tab1 f-c">
-						<view class="tab1-1" @click="changeNavOneIndex(index)" :class="{'act':navOneIndex == index}" v-for="(item,index) in navOne" :key="index">{{item.title}}</view>
+						<view class="tab1-1" @click="()=>{
+							changeNavOneIndex(index)
+							// changeNavTwoIndex(index)
+						}"  :class="{'act':navOneIndex == index}" v-for="(item,index) in navOne" :key="index">{{item.title}}</view>
 					</view>
 			</view>
 			</Header>
@@ -33,9 +36,10 @@
 						</view>
 					</view>
 					-->
+
 					<view class="f-j-c" v-if="navOneIndex == 0">
 						<view @click="_A.go(item.path)" class="top-1" v-for="(item,index) in homeT4">
-							<image class="wh100" :src="$indexImg(item.img)" mode=""></image>
+							<image class="wh100 " :src="$indexImg(item.img)" mode="widthFix"></image>
 						</view>
 					</view>
 
@@ -47,7 +51,7 @@
 					</view>
 					-->
 					<!-- 轮播 -->
-					<view class="swiper-box1">
+					<view class="swiper-box1" v-if="navOneIndex == 0">
 						<swiper :key="swiperKey" :current="swiperIndex" class="wh100" :autoplay="true" :interval="8000" :duration="3000" :circular="true">
 							<swiper-item v-for="(item, index) in swiperImage" :key="item.id">
 								<view class="swiper-item wh100 img-center">
@@ -63,7 +67,7 @@
 					</view>
 					
 					<!-- 公告 -->
-					<view class="notice-1 f-c relative">
+					<view class="notice-1 f-c relative" v-if="navOneIndex == 0">
 						<image class="icon-b_2 absolute top50" :src="$indexImg('img/k7.png')" />
 						<view class="gun-dong-box f-c-c">
 							<u-notice-bar class="w100" padding="0" mode="horizontal" color="#000"
