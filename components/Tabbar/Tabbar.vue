@@ -1,6 +1,6 @@
 <!--
  * @Date: 2022-06-28 10:24:32
- * @LastEditTime: 2022-06-29 11:37:17
+ * @LastEditTime: 2025-12-21 17:58:42
  * @Description: 自定义tabbar
 -->
 <template>
@@ -75,13 +75,13 @@
 		.img{
 			width: 60rpx;
 			height: 60rpx;
-			margin-top: -30rpx;
+			// margin-top: -30rpx;
 		}
 		
 		.img1{
 			width: 67rpx;
 			height: 67rpx;
-			margin-top: -33rpx;
+			// margin-top: -33rpx;
 		}
 
 		width: 100%;
@@ -114,8 +114,8 @@
 				left: 0;
 				bottom: 0;
 				z-index: 0;
-				background: #5E2E04;
-				border: 2rpx solid #311C12;
+				background: linear-gradient( 180deg, #FFF2ED 0%, #FFFFFF 100%);
+				// border: 2rpx solid #311C12;
 			}
 
 			&-item {

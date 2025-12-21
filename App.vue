@@ -114,6 +114,14 @@
 		width: 100%;
 		position: relative;
 	}
+	.container-home{
+		padding-bottom: 200rpx;
+		background:#fff;
+		background-attachment: fixed;
+		overflow-x: hidden;
+		width: 100%;
+		position: relative;
+	}
 	
 	@font-face {
 		font-family: ZhenyanGB;

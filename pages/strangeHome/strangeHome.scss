@@ -2,6 +2,9 @@
 	
 	width: 100%;
 	
+	.home-top4{
+		margin-top: 20px;
+	}
 	.header-title {
 		padding: 0 30rpx;
 		font-family: ZhenyanGB, ZhenyanGB;
@@ -18,7 +21,14 @@
 		
 		
 	}
-	
+	.home-header{
+		padding-top: 160rpx;
+		background:url($indexImg + 'img/home-bg.png') no-repeat 0 0 / 100% 100%;
+		background-size: 100% 100%;
+		background-repeat: no-repeat;
+		background-position: center center;
+		height: 330rpx;
+	}
 	.search{
 		width: 350rpx;
 		height: 76rpx;
