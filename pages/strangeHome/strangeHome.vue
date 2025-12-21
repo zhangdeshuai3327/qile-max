@@ -5,16 +5,16 @@
 				<view class="home-header-bg">
 					<view class="home-header">
 						<view class="f-c" style="width: 690rpx;margin: 0 auto;">
-							<!-- <view class="header-title">
+							<view class="header-title">
 						<image :src="$indexImg('img/indexLogo.png')" mode=""></image>
-					</view> -->
+					</view>
 							<view @click="_A.go('pages/strangeHome/homeSearch/homeSearch')" class="search f-c">
 								<image :src="$indexImg('img/k16.png')" mode=""></image>搜索热门商品
 							</view>
-							<view class="top-right f-c">
+							<!-- <view class="top-right f-c">
 								<image @click="lingjuan" class="wh100" :src="$indexImg('img/k14.png')" mode=""></image>
 								<image @click="sign" class="wh100" :src="$indexImg('img/k15.png')" mode=""></image>
-							</view>
+							</view> -->
 						</view>
 						<!-- 类型tab -->
 						<view class="tab1 f-c">
@@ -78,7 +78,7 @@
 							<u-notice-bar class="w100" padding="0" mode="horizontal" color="#000" :list="[ruleText]"
 								bg-color="rgba(0,0,0,0)" :volume-icon="false" :more-icon="false"></u-notice-bar>
 						</view>
-						<image class="icon-a_3" :src="$indexImg('img/k8.png')" />
+						<!-- <image class="icon-a_3" :src="$indexImg('img/k8.png')" /> -->
 					</view>
 
 
@@ -117,7 +117,7 @@
 					</view>
 
 					<!-- 商品 -->
-					<view class="shop-list mt20">
+					<view class="shop-list">
 						<view @click="goPath(item)" v-for="(item, index) in shopList" :key="index" class="shop-item mt20 relative">
 							<view class="shop-item-img">
 								<view class="wh100">

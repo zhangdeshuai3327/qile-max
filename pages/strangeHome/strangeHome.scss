@@ -3,49 +3,45 @@
 	width: 100%;
 	
 	.header-title {
-		padding: 0 30rpx;
 		font-family: ZhenyanGB, ZhenyanGB;
 		font-weight: 400;
 		font-size: 40rpx;
 		color: #222222;
-		
+		margin-left: -10rpx;
 		image{
 			width: 110rpx;
 			height: 110rpx;
-			
-			margin-top: 30rpx;
 		}
-		
-		
 	}
 	.home-header{
-		padding-top: 100rpx;
+		padding-top: 80rpx;
 		background:url($indexImg + 'img/home-bg.png') no-repeat 0 0 / 100% 100%;
 		background-size: 100% 100%;
 		background-repeat: no-repeat;
-		background-position: center center;
+		// background-position: center center;
 		height: 280rpx;
 	}
 	.home-header-bg{
 		background: #fff;
 	}
 	.search{
-		width: 350rpx;
+		width: 400rpx;
 		height: 76rpx;
-		// margin-left: 30rpx;
 		margin: 0 30rpx;
-		background: rgba(255,252,248,0.9);
+		margin-left: 10rpx;
+
+		background: rgba(255,252,248,0.5);
 		border-radius: 1452rpx 1452rpx 1452rpx 1452rpx;
-		border: 2rpx solid #965538;
 		font-family: Source Han Sans CN, Source Han Sans CN;
 		font-weight: 400;
 		font-size: 28rpx;
-		color: #474544;
+		color: #A19F9D;
 		line-height: 42rpx;
 		text-align: left;
 		font-style: normal;
 		text-transform: none;
-		
+		border: 1px solid #fff;
+
 		image{
 			width: 40rpx;
 			height: 40rpx;
@@ -64,7 +60,7 @@
 	}
 	
 	.box{
-		width: 710rpx;
+		width: 700rpx;
 		margin: 100rpx auto 0;
 		
 		.top-1{
@@ -128,10 +124,10 @@
 		
 			width: 690rpx;
 			height: 70rpx;
-			background: #FFFCF8;
-			border-radius: 12rpx 12rpx 12rpx 12rpx;
-			border: 2rpx solid #965538;
 		
+			background: #FFFFFF;
+box-shadow: 0px 2px 6px 0px rgba(255,230,176,0.651);
+border-radius: 6px 6px 6px 6px;
 			.icon-b_2 {
 				left: 10rpx;
 				width: 45rpx;
@@ -191,8 +187,8 @@
 		.tab2-right-box{
 			width: 256rpx;
 			height: 60rpx;
-			color: #fff;
-			background: linear-gradient( 90deg, rgba(47,32,19,0) 0%, #2F2013 32%, #2F2013 98%);
+			color: #A19F9D;
+			// background: linear-gradient( 90deg, rgba(47,32,19,0) 0%, #2F2013 32%, #2F2013 98%);
 			position: absolute;
 			right: -20rpx;
 			.tab2-right{
@@ -216,7 +212,7 @@
 				padding-bottom: 20rpx;
 				height: 100%;
 				background: #FFFDFD;
-				box-shadow: 0px 1px 6px 0px rgba(255,230,176,0.3);
+				box-shadow: 0px 1px 6px 0px rgba(255,230,176,0.9);
 				border-radius: 12px 12px 12px 12px;
 				.shop-item-img{
 					width: 320rpx;
@@ -290,11 +286,12 @@
 			width: fit-content;
 			position: relative;
 			padding: 5rpx 10rpx;
-			min-width: 150rpx;
+			min-width: 140rpx;
 			color:#A19F9D;
 			text-align: center;
 			display: flex;
 			justify-content: center;
+			font-weight: bold;
 		}
 		
 		.act{
