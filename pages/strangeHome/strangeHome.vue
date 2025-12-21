@@ -1,7 +1,8 @@
 <template>
 	<view>
 		<view class="container">
-			<Header :isBack="false">
+			<Header :isBack="false" :isFixed="true">
+				<view>
 				<view class="f-c" style="width: 690rpx;margin: 0 auto;">
 					<!-- <view class="header-title">
 						<image :src="$indexImg('img/indexLogo.png')" mode=""></image>
@@ -14,22 +15,37 @@
 						<image @click="sign" class="wh100" :src="$indexImg('img/k15.png')" mode=""></image>
 					</view>
 				</view>
+				<!-- 类型tab -->
+				<view class="tab1 f-c">
+						<view class="tab1-1" @click="changeNavOneIndex(index)" :class="{'act':navOneIndex == index}" v-for="(item,index) in navOne" :key="index">{{item.title}}</view>
+					</view>
+			</view>
 			</Header>
 			
 			<image @click="$refs.groupPop.open(groupImg)" :src="$indexImg('img/k225.png')" style="width: 200rpx;height: 172rpx;position: fixed;bottom: 20%; transform: translate(-50%);z-index: 3;right: -120rpx;" mode=""></image>
 			
 			<view class="box">
 				<mescroll-body @init="mescrollInit" @down="downCallback" @up="init">
+					<!-- 
 					<view class="f-j-c">
 						<view @click="_A.go(item.path)" class="top-1" v-for="(item,index) in topOne">
 							<image class="wh100" :src="$indexImg(item.img)" mode=""></image>
 						</view>
 					</view>
+					-->
+					<view class="f-j-c" v-if="navOneIndex == 0">
+						<view @click="_A.go(item.path)" class="top-1" v-for="(item,index) in homeT4">
+							<image class="wh100" :src="$indexImg(item.img)" mode=""></image>
+						</view>
+					</view>
+
+					<!-- 
 					<view class="f-j-c mt20">
 						<view @click="_A.go(item.path)" class="top-2" v-for="(item,index) in topTwo">
 							<image class="wh100" :src="$indexImg(item.img)" mode=""></image>
 						</view>
 					</view>
+					-->
 					<!-- 轮播 -->
 					<view class="swiper-box1">
 						<swiper :key="swiperKey" :current="swiperIndex" class="wh100" :autoplay="true" :interval="8000" :duration="3000" :circular="true">
@@ -57,10 +73,7 @@
 						<image class="icon-a_3" :src="$indexImg('img/k8.png')" />
 					</view>
 					
-					<!-- 类型tab -->
-					<view class="tab1 f-c">
-						<view class="tab1-1" @click="changeNavOneIndex(index)" :class="{'act':navOneIndex == index}" v-for="(item,index) in navOne" :key="index">{{item.title}}</view>
-					</view>
+					
 					
 					<view class="wh100 f-j-c mt20">
 						<!-- 类型tab -->

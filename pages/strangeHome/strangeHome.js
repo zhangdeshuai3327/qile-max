@@ -2,6 +2,12 @@
 	export default {
 		data() {
 			return {
+				homeT4:[
+					{id: 1,title:'每日上新',path:'pages/strangeHome/moreList/moreList?title=无限赏&img=5',img:'img/home-t4-1.png'},
+					{id: 1,title:'现货专区',path:'pages/strangeHome/moreList/moreList?title=无限赏&img=5',img:'img/home-t4-2.png'},
+					{id: 1,title:'领优惠券',path:'pages/strangeHome/moreList/moreList?title=无限赏&img=5',img:'img/home-t4-3.png'},
+					{id: 1,title:'周签到',path:'pages/strangeHome/moreList/moreList?title=无限赏&img=5',img:'img/home-t4-4.png'},
+				],
 				topOne: [
 					{id: 1,title:'无限赏',path:'pages/strangeHome/moreList/moreList?title=无限赏&img=5',img:'img/k2.png'},
 					{id: 2,title:'一番赏',path:'pages/strangeHome/moreList/moreList?title=一番赏&img=3',img:'img/k3.png'},
@@ -182,6 +188,7 @@
 						page:page.num
 					},
 					success: res => {
+						res?.type?.unshift({title: "推荐",type_id: 0});
 						this.navOne = res.type
 						this.groupImg = res.imgurl
 						this.ruleText = res.news.content;

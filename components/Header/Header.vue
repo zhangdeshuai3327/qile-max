@@ -1,6 +1,6 @@
 <template>
 	<view>
-		<u-navbar :is-back="isBack" :back-icon-color="backColor" :title="title" :title-color="titleColor"
+		<u-navbar :isFixed="isFixed" :is-back="isBack" :back-icon-color="backColor" :title="title" :title-color="titleColor"
 			:immersive="immersive" :background="{backgroundColor:backgroundColor}" :border-bottom="false"
 			:custom-back="customBack" :title-bold="titleBold">
 			<slot></slot>
@@ -32,6 +32,9 @@
 				default: 'transprent'
 			},
 			titleBold: {
+				default: true
+			},
+			isFixed:{
 				default: true
 			}
 		},
