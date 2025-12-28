@@ -1,5 +1,10 @@
+	import ShopList from '@/components/shop-list/ShopList.vue';
+	
 	var _A;
 	export default {
+		components: {
+			ShopList
+		},
 		data() {
 			return {
 				homeT4:[

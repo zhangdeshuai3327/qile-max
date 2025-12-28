@@ -1,5 +1,10 @@
+import ShopList from '@/components/shop-list/ShopList.vue';
+
 var vm;
 export default {
+	components: {
+		ShopList
+	},
 	data() {
 		return {
 			navOne:'',
@@ -26,6 +31,9 @@ export default {
 		changeTimeSort(i){
 			this.sort = this.sort == 3 ? 4 : 3
 			this.mescroll.resetUpScroll(true)
+		},
+		handleItemClick(item) {
+			this._A.go('pages/strangeShop/shopDetail/shopDetail?id=' + item.id);
 		},
 		init(page){
 			

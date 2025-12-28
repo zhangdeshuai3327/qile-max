@@ -41,11 +41,11 @@
 					</view>
 					-->
 
-					<view class="f-j-c home-top4" v-if="navOneIndex == 0">
-						<view @click="onClickTop4(item,index)" class="top-1" v-for="(item, index) in homeT4">
-							<image class="wh100 " :src="$indexImg(item.img)" mode="widthFix"></image>
-						</view>
+				<view class="f-j-c home-top4" v-if="navOneIndex == 0">
+					<view @click="onClickTop4(item,index)" class="top-1" v-for="(item, index) in homeT4" :key="item.id">
+						<image class="wh100 " :src="$indexImg(item.img)" mode="widthFix"></image>
 					</view>
+				</view>
 
 					<!-- 
 					<view class="f-j-c mt20">
@@ -56,15 +56,15 @@
 					-->
 					<!-- 轮播 -->
 					<view class="swiper-box1" v-if="navOneIndex == 0">
-						<swiper :key="swiperKey" :current="swiperIndex" class="wh100" :autoplay="true" :interval="8000"
-							:duration="3000" :circular="true">
-							<swiper-item v-for="(item, index) in swiperImage" :key="item.id">
-								<view class="swiper-item wh100 img-center">
+					<swiper :key="swiperKey" :current="swiperIndex" class="wh100" :autoplay="true" :interval="8000"
+						:duration="3000" :circular="true">
+						<swiper-item v-for="item in swiperImage" :key="item.id">
+							<view class="swiper-item wh100 img-center">
 
-									<image class="wh100" :src="item.imgurl" mode="" :key="item.id"></image>
-								</view>
-							</swiper-item>
-						</swiper>
+								<image class="wh100" :src="item.imgurl" mode="" :key="item.id"></image>
+							</view>
+						</swiper-item>
+					</swiper>
 
 						<!-- <view class="dot-box">
 							<view v-for="(item,index) in swiperImage.length" :key="index" class="dot" :class="{'act':index == swiperIndex}"></view>
@@ -108,40 +108,15 @@
 						</view>
 					</view>
 
-					<!-- 商品 -->
-					<view class="shop-list">
-						<view @click="goPath(item)" v-for="(item, index) in shopList" :key="index" class="shop-item relative">
-							<view class="shop-item-img">
-								<view class="wh100">
-									<image class="wh100" :src="item.imgurl" mode=""></image>
-								</view>
-							</view>
-
-							<view
-								v-if="user_info.is_new == 1 && (navOne[navOneIndex].title == '无限赏' || navOne[navOneIndex].title == '一番赏') && item.discount > 0"
-								class="type1 absolute">
-								<view class="f-c-c">新人</view>
-								<view class="f-c-c">{{ item.discount }}折</view>
-							</view>
-
-							<view class="shop-item-title omit2">
-								{{ item.title }}
-							</view>
-							<view class="shop-item-bottom">
-								<view v-if="item.count1 > 0 || item.count2 > 0" class="shop-item-type mt10 f-c">
-									<view class="shop-item-type-box"></view>
-									<image v-if="item.count1 > 0" class="wh100" :src="$indexImg('img/k10.png')" mode=""></image>
-									<image v-if="item.count2 > 0" class="wh100 ml20" :src="$indexImg('img/k11.png')" mode=""></image>
-								</view>
-								<view class="shop-item-price">									
-									<view class="shop-item-price-text">
-										<text>{{`${'¥ '}`}}</text> {{ item.price }}<text>/抽</text> 
-										<view class="shop-item-price-bg"></view>
-									</view> 
-								</view>
-							</view>
-						</view>
-					</view>
+				<!-- 商品 -->
+				<ShopList
+					:list="shopList"
+					mode="home"
+					:user-info="user_info"
+					:current-type="navOne[navOneIndex] ? navOne[navOneIndex].title : ''"
+					price-style="home"
+					@item-click="goPath"
+				/>
 				</mescroll-body>
 			</view>
 		</view>

@@ -34,26 +34,12 @@
 			</view>
 			
 			<!-- 商品 -->
-			<view class="shop-list mt20">
-				<view @click="_A.go('pages/strangeShop/shopDetail/shopDetail?id=' + item.id)" v-for="(item,index) in shopList" :key="index" class="shop-item mt20">
-					<view class="shop-item-img">
-						<view class="wh100">
-							<image class="wh100" :src="item.imgurl" mode=""></image>
-						</view>
-					</view>
-					<view class="shop-item-title omit2">
-						{{item.title}}
-					</view>
-					
-					<view class="shop-item-type f-c mt10">
-						<image v-if="item.is_ys == 1" class="wh100 mr10" :src="$indexImg('img/k10.png')" mode=""></image>
-						<image v-if="item.is_ys == 2" class="wh100 mr10" :src="$indexImg('img/k11.png')" mode=""></image>
-					</view>
-					<view class="shop-item-price">
-						<text>¥</text> {{item.price}}
-					</view>
-				</view>
-			</view>
+			<ShopList
+				:list="shopList"
+				mode="shop"
+				custom-class="mt20"
+				@item-click="handleItemClick"
+			/>
 		</mescroll-body>
 		
 		<Tabbar :index="1" />

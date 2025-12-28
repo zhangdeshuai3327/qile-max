@@ -4,11 +4,11 @@
 		<mescroll-body ref="mescrollRef" @init="mescrollInit" @down="downCallback" @up="init" :down="downOption"
 			:up="upOption">
 			
-			<view class="tab1 flex"  v-if="title != `每日上新` && title != `现货专区`">
-				<view @click="checkNavOneIndex(index)" :class="{'act':navOneIndex == index}" v-for="(item,index) in navOne">
-					{{item.title}}
-				</view>
+		<view class="tab1 flex"  v-if="title != `每日上新` && title != `现货专区`">
+			<view @click="checkNavOneIndex(index)" :class="{'act':navOneIndex == index}" v-for="(item,index) in navOne" :key="item.id || index">
+				{{item.title}}
 			</view>
+		</view>
 			
 			<view style="height: 80rpx;" class="relative">
 				<view class="paixu f-c-c">
@@ -31,39 +31,26 @@
 				</view>
 			</view>
 			
-			
-			
 			<!-- 商品 -->
-			<view class="shop-list mt20">
-				<view @click="goPath(item)" v-for="(item,index) in shopList" :key="index" class="shop-item mt20 relative">
-					
-					<view v-if="user_info.is_new == 1 && (title == '无限赏' || title == '一番赏') &&  item.discount > 0" class="type1 absolute">
-						<view class="f-c-c">新人</view>
-						<view class="f-c-c">{{item.discount}}折</view>
-					</view>
-					<view class="shop-item-img">
-						<view class="wh100">
-							<image class="wh100" :src="item.imgurl" mode=""></image>
-						</view>
-					</view>
-					<view class="shop-item-title omit2">
-						{{item.title}}
-					</view>
-					<view v-if="item.count1 > 0 || item.count2 > 0" class="shop-item-type f-c mt10">
-						<image v-if="item.count1 > 0" class="wh100 mr10" :src="$indexImg('img/k10.png')" mode=""></image>
-						<image v-if="item.count2 > 0" class="wh100 mr10" :src="$indexImg('img/k11.png')" mode=""></image>
-					</view>
-					<view class="shop-item-price">
-						<text>¥</text> {{item.price}}
-					</view>
-				</view>
-			</view>
+			<ShopList
+				:list="shopList"
+				mode="more"
+				:user-info="user_info"
+				:current-type="title"
+				custom-class="mt20"
+				@item-click="goPath"
+			/>
 		</mescroll-body>
 	</view>
 </template>
 
 <script>
+	import ShopList from '@/components/shop-list/ShopList.vue';
+	
 	export default {
+		components: {
+			ShopList
+		},
 		data() {
 			return {
 				title:'',
