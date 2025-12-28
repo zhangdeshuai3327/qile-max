@@ -6,7 +6,7 @@
 					<image :src="$indexImg('img/left.png')" mode=""></image>
 				</view>
 				<view class="search f-c">
-					<image :src="$indexImg('img/k16.png')" mode=""></image><input @input="search" v-model="text" type="text" placeholder="搜索热门商品"/>
+					<image :src="$indexImg('img/icon-search.png')" mode=""></image><input @input="search" v-model="text" type="text" placeholder="搜索热门商品"/>
 				</view>
 			</view>
 		</Header>

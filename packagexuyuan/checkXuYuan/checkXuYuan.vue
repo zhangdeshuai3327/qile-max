@@ -7,7 +7,7 @@
 				
 			<view class="search f-j-c">
 				<view class="f-c ml20">
-					<image style="width: 40rpx;height: 40rpx;margin-right: 20rpx;" :src="$indexImg('img/k16.png')" mode=""></image>
+					<image style="width: 40rpx;height: 40rpx;margin-right: 20rpx;" :src="$indexImg('img/icon-search.png')" mode=""></image>
 					<input type="text" placeholder="搜索热门商品"/>
 				</view>
 				<view class="btn f-c-c">搜索</view>

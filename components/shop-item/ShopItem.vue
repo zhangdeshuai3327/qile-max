@@ -33,13 +33,13 @@
 					<image 
 						v-if="item.count1 > 0" 
 						class="wh100" 
-						:src="$indexImg('img/k10.png')" 
+						:src="$indexImg('img/goods-itme-tag2.png')" 
 						mode=""
 					></image>
 					<image 
 						v-if="item.count2 > 0" 
 						class="wh100 ml10" 
-						:src="$indexImg('img/k11.png')" 
+						:src="$indexImg('img/goods-itme-tag1.png')" 
 						mode=""
 					></image>
 				</view>
@@ -52,13 +52,13 @@
 					<image 
 						v-if="item.is_ys == 1" 
 						class="wh100 mr10" 
-						:src="$indexImg('img/k10.png')" 
+						:src="$indexImg('img/goods-itme-tag2.png')" 
 						mode=""
 					></image>
 					<image 
 						v-if="item.is_ys == 2" 
 						class="wh100 mr10" 
-						:src="$indexImg('img/k11.png')" 
+						:src="$indexImg('img/goods-itme-tag1.png')" 
 						mode=""
 					></image>
 				</view>
@@ -203,15 +203,15 @@ export default {
 	}
 	
 	.shop-item-type {
-		width: 86rpx;
-		height: 38rpx;
+		width: 84rpx;
+		height: 32rpx;
 		margin-left: 10rpx;
 		display: flex;
 		align-items: center;
 		
 		image {
-			width: 86rpx;
-			height: 38rpx;
+			width: 84rpx;
+		height: 32rpx;
 		}
 	}
 	

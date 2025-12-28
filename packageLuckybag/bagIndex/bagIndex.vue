@@ -34,8 +34,8 @@
 						<view class="tex1">{{item.title}}</view>
 						<view class="tex2">￥{{item.price}}</view>
 						<view v-if="item.count1 > 0 || item.count2 > 0" class="tex4">
-							<image v-if="item.count1 > 0" style="width: 76rpx;height: 32rpx;" :src="$indexImg('img/k10.png')" mode=""></image>
-							<image v-if="item.count2 > 1" style="width: 76rpx;height: 32rpx;" :src="$indexImg('img/k11.png')" mode=""></image>
+							<image v-if="item.count1 > 0" style="width: 76rpx;height: 32rpx;" :src="$indexImg('img/goods-itme-tag2.png')" mode=""></image>
+							<image v-if="item.count2 > 1" style="width: 76rpx;height: 32rpx;" :src="$indexImg('img/goods-itme-tag1.png')" mode=""></image>
 						</view>
 					</view>
 				</view>

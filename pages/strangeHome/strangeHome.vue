@@ -9,7 +9,7 @@
 								<image :src="$indexImg('img/indexLogo.png')" mode=""></image>
 							</view>
 							<view @click="_A.go('pages/strangeHome/homeSearch/homeSearch')" class="search f-c">
-								<image :src="$indexImg('img/k16.png')" mode=""></image>搜索热门商品
+								<image :src="$indexImg('img/icon-search.png')" mode=""></image>搜索热门商品
 							</view>
 						</view>
 						<!-- 类型tab -->
