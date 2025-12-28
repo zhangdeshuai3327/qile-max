@@ -4,9 +4,9 @@
 			return {
 				homeT4:[
 					{id: 1,title:'每日上新',path:'pages/strangeHome/moreList/moreList?title=无限赏&img=5',img:'img/home-t4-1.png'},
-					{id: 1,title:'现货专区',path:'pages/strangeHome/moreList/moreList?title=无限赏&img=5',img:'img/home-t4-2.png'},
-					{id: 1,title:'领优惠券',path:'pages/strangeHome/moreList/moreList?title=无限赏&img=5',img:'img/home-t4-3.png'},
-					{id: 1,title:'周签到',path:'pages/strangeHome/moreList/moreList?title=无限赏&img=5',img:'img/home-t4-4.png'},
+					{id: 2,title:'现货专区',path:'pages/strangeHome/moreList/moreList?title=无限赏&img=5',img:'img/home-t4-2.png'},
+					{id: 3,title:'领优惠券',path:'pages/strangeHome/moreList/moreList?title=无限赏&img=5',img:'img/home-t4-3.png'},
+					{id: 4,title:'周签到',path:'pages/strangeHome/moreList/moreList?title=无限赏&img=5',img:'img/home-t4-4.png'},
 				],
 				topOne: [
 					{id: 1,title:'无限赏',path:'pages/strangeHome/moreList/moreList?title=无限赏&img=5',img:'img/k2.png'},
@@ -145,6 +145,27 @@
 			}
 		},
 		methods: {
+			onClickTop4(item, index){
+				console.log('item', item, item.id, index)
+				
+				switch(item.id){
+					case 1:
+						this._A.go(item.path)
+						break;
+					case 2:
+						this._A.go(item.path)
+						break;
+					case 3:{
+						this.lingjuan()
+						console.log('lingjuan')
+						break;
+					}
+						
+					case 4:
+						this.sign();
+						break;
+				}
+			},
 			goPath(item){
 				if(this.navOne[this.navOneIndex].title == '无限赏'){
 					this._A.go('packageWuxian/wuxian_detail/wuxian_detail?draw_id=' + item.id + '&title=无限赏')

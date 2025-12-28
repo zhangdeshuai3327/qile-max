@@ -42,7 +42,7 @@
 					-->
 
 					<view class="f-j-c home-top4" v-if="navOneIndex == 0">
-						<view @click="_A.go(item.path)" class="top-1" v-for="(item, index) in homeT4">
+						<view @click="onClickTop4(item,index)" class="top-1" v-for="(item, index) in homeT4">
 							<image class="wh100 " :src="$indexImg(item.img)" mode="widthFix"></image>
 						</view>
 					</view>
@@ -83,7 +83,7 @@
 
 
 
-					<view v-if="navOneIndex !== 0" class="wh100 f-j-c mt20">
+					<view v-if="navOneIndex !== 0" class="wh100 f-j-c mt20 mb20">
 						<!-- 类型tab -->
 						<!-- <scroll-view scroll-x="true" style="width: 600rpx;">
 							<view class="tab2 f-c">
@@ -137,6 +137,7 @@
 							</view>
 							<view class="shop-item-bottom">
 								<view v-if="item.count1 > 0 || item.count2 > 0" class="shop-item-type mt10 f-c">
+									<view class="shop-item-type-box"></view>
 									<image v-if="item.count1 > 0" class="wh100" :src="$indexImg('img/k10.png')" mode=""></image>
 									<image v-if="item.count2 > 0" class="wh100 ml20" :src="$indexImg('img/k11.png')" mode=""></image>
 								</view>
