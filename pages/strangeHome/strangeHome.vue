@@ -118,7 +118,7 @@
 
 					<!-- 商品 -->
 					<view class="shop-list">
-						<view @click="goPath(item)" v-for="(item, index) in shopList" :key="index" class="shop-item mt20 relative">
+						<view @click="goPath(item)" v-for="(item, index) in shopList" :key="index" class="shop-item relative">
 							<view class="shop-item-img">
 								<view class="wh100">
 									<image class="wh100" :src="item.imgurl" mode=""></image>
@@ -140,8 +140,11 @@
 									<image v-if="item.count1 > 0" class="wh100" :src="$indexImg('img/k10.png')" mode=""></image>
 									<image v-if="item.count2 > 0" class="wh100 ml20" :src="$indexImg('img/k11.png')" mode=""></image>
 								</view>
-								<view class="shop-item-price">
-									<text>¥</text> {{ item.price }}
+								<view class="shop-item-price">									
+									<view class="shop-item-price-text">
+										<text>{{`${'¥ '}`}}</text> {{ item.price }}<text>/抽</text> 
+										<view class="shop-item-price-bg"></view>
+									</view> 
 								</view>
 							</view>
 						</view>
