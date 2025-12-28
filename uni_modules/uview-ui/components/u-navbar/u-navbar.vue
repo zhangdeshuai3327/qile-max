@@ -142,7 +142,7 @@
 			// 导航栏是否固定在顶部
 			isFixed: {
 				type: Boolean,
-				default: true
+				default: false
 			},
 			// 是否沉浸式，允许fixed定位后导航栏塌陷，仅fixed定位下生效
 			immersive: {

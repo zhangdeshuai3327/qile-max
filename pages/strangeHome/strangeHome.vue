@@ -6,93 +6,88 @@
 					<view class="home-header">
 						<view class="f-c" style="width: 690rpx;margin: 0 auto;">
 							<view class="header-title">
-						<image :src="$indexImg('img/indexLogo.png')" mode=""></image>
-					</view>
+								<image :src="$indexImg('img/indexLogo.png')" mode=""></image>
+							</view>
 							<view @click="_A.go('pages/strangeHome/homeSearch/homeSearch')" class="search f-c">
 								<image :src="$indexImg('img/k16.png')" mode=""></image>搜索热门商品
 							</view>
-							<!-- <view class="top-right f-c">
-								<image @click="lingjuan" class="wh100" :src="$indexImg('img/k14.png')" mode=""></image>
-								<image @click="sign" class="wh100" :src="$indexImg('img/k15.png')" mode=""></image>
-							</view> -->
 						</view>
 						<!-- 类型tab -->
 						<view class="tab1 f-c">
 							<view class="tab1-1" @click="() => {
 								changeNavOneIndex(index)
-								// changeNavTwoIndex(index)
 							}" :class="{ 'act': navOneIndex == index }" v-for="(item, index) in navOne" :key="index">{{ item.title }}</view>
 						</view>
 					</view>
-		</view>
-	</Header>
-
-	<!-- 入群组件 -->
-	<mFuli
-		:hasDrawer="true"
-		mainImage="join-group.png"
-		:position="{ bottom: '14%', right: '0' }"
-		width="200rpx"
-		height="172rpx"
-		:zIndex="100"
-		clickType="emit"
-		clickEvent="openGroup"
-		storageKey="groupDrawerOpen"
-		@openGroup="$refs.groupPop.open(groupImg)"
-	/>
-
-	<view class="box">
-				<mescroll-body @init="mescrollInit" @down="downCallback" @up="init">
-					<!-- 
-					<view class="f-j-c">
-						<view @click="_A.go(item.path)" class="top-1" v-for="(item,index) in topOne">
-							<image class="wh100" :src="$indexImg(item.img)" mode=""></image>
-						</view>
-					</view>
-					-->
-
-				<view class="f-j-c home-top4" v-if="navOneIndex == 0">
-					<view @click="onClickTop4(item,index)" class="top-1" v-for="(item, index) in homeT4" :key="item.id">
-						<image class="wh100 " :src="$indexImg(item.img)" mode="widthFix"></image>
-					</view>
 				</view>
+			</Header>
+			
+		
 
-					<!-- 
-					<view class="f-j-c mt20">
-						<view @click="_A.go(item.path)" class="top-2" v-for="(item,index) in topTwo">
-							<image class="wh100" :src="$indexImg(item.img)" mode=""></image>
+			<!-- 入群组件 -->
+			<mFuli :hasDrawer="true" mainImage="join-group.png" :position="{ bottom: '14%', right: '0' }" width="200rpx"
+				height="172rpx" :zIndex="100" clickType="emit" clickEvent="openGroup" storageKey="groupDrawerOpen"
+				@openGroup="$refs.groupPop.open(groupImg)" />
+
+			<view class="box">
+				<!-- 二级分类轮播 -->
+		<view v-if="navOneIndex != 0" class="sub-type-swiper-container">
+			<swiper 
+				class="sub-type-swiper" 
+				:indicator-dots="topTwoPages.length > 1" 
+				:autoplay="false" 
+				:circular="false"
+				indicator-color="rgba(169, 159, 157, 0.3)"
+				indicator-active-color="#ff8e5b"
+			>
+				<swiper-item v-for="(page, pageIndex) in topTwoPages" :key="pageIndex" class="sub-type-page">
+					<view class="sub-type-box">
+						<view 
+							v-for="(item, index) in page" 
+							:key="index" 
+							class="sub-type-item"
+							@click="onClickTopTwo(item)"
+						>
+							<image class="sub-type-img" :src="$indexImg(item.img)" mode="aspectFit"></image>
+							<view class="type-item-title">{{ item.title }}</view>
 						</view>
 					</view>
-					-->
+				</swiper-item>
+			</swiper>
+		</view>
+				<mescroll-body @init="mescrollInit" @down="downCallback" @up="init">
+
+					<view class="f-j-c home-top4" v-if="navOneIndex == 0">
+						<view @click="onClickTop4(item, index)" class="top-1" v-for="(item, index) in homeT4" :key="item.id">
+							<image class="wh100 " :src="$indexImg(item.img)" mode="widthFix"></image>
+						</view>
+					</view>
+
 					<!-- 轮播 -->
 					<view class="swiper-box1" v-if="navOneIndex == 0">
-					<swiper :key="swiperKey" :current="swiperIndex" class="wh100" :autoplay="true" :interval="8000"
-						:duration="3000" :circular="true">
-						<swiper-item v-for="item in swiperImage" :key="item.id">
-							<view class="swiper-item wh100 img-center">
+						<swiper :key="swiperKey" :current="swiperIndex" class="wh100" :autoplay="true" :interval="8000"
+							:duration="3000" :circular="true">
+							<swiper-item v-for="item in swiperImage" :key="item.id">
+								<view class="swiper-item wh100 img-center">
 
-								<image class="wh100" :src="item.imgurl" mode="" :key="item.id"></image>
-							</view>
-						</swiper-item>
-					</swiper>
-
-						<!-- <view class="dot-box">
-							<view v-for="(item,index) in swiperImage.length" :key="index" class="dot" :class="{'act':index == swiperIndex}"></view>
-						</view> -->
+									<image class="wh100" :src="item.imgurl" mode="" :key="item.id"></image>
+								</view>
+							</swiper-item>
+						</swiper>
 					</view>
 
 					<!-- 公告 -->
 					<view class="notice-1 f-c relative" v-if="navOneIndex == 0">
 						<image class="icon-b_2 absolute top50" :src="$indexImg('img/k7.png')" />
 						<view class="gun-dong-box f-c-c">
-							<u-notice-bar class="w100" padding="0" mode="horizontal" color="#000" :list="[ruleText]"
+							<u-notice-bar class="w100" fontSize="24" padding="0" mode="horizontal" color="#3D3834" :list="[ruleText]"
 								bg-color="rgba(0,0,0,0)" :volume-icon="false" :more-icon="false"></u-notice-bar>
 						</view>
 						<!-- <image class="icon-a_3" :src="$indexImg('img/k8.png')" /> -->
 					</view>
 
 					<view v-if="navOneIndex !== 0" class="wh100 f-j-c mt20 mb20">
-						<!-- 类型tab -->						
+						<!-- 类型tab -->
 
 						<view class="tab2-right-box f-c">
 							<view class="f-c tab2-right">
@@ -118,21 +113,16 @@
 						</view>
 					</view>
 
-				<!-- 商品 -->
-				<ShopList
-					:list="shopList"
-					mode="home"
-					:user-info="user_info"
-					:current-type="navOne[navOneIndex] ? navOne[navOneIndex].title : ''"
-					price-style="home"
-					@item-click="goPath"
-				/>
-			</mescroll-body>
+					<!-- 商品 -->
+					<ShopList :list="shopList" mode="home" :user-info="user_info"
+						:current-type="navOne[navOneIndex] ? navOne[navOneIndex].title : ''" price-style="home"
+						@item-click="goPath" />
+				</mescroll-body>
+			</view>
 		</view>
-	</view>
-	<!-- 福利抽屉组件 -->
-	<mFuli />
-	<enterGroup ref="groupPop" key="enterGroup-groupPop"></enterGroup>
+		<!-- 福利抽屉组件 -->
+		<mFuli />
+		<enterGroup ref="groupPop" key="enterGroup-groupPop"></enterGroup>
 		<rulePopVue img='img/k63.png' ref="rulePop" key="rulePopVue-rulePop"></rulePopVue>
 		<collarCouponsPop ref="lingCouponsPop" key="collarCouponsPop-lingCouponsPop"></collarCouponsPop>
 		<signPop ref="signPop" key="signPop-signPop"></signPop>

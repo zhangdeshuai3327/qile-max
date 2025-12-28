@@ -1,6 +1,6 @@
 <template>
 	<view  class="container relative">
-		<Header :title="title"></Header>
+		<Header  :title="title"></Header>
 		<mescroll-body ref="mescrollRef" @init="mescrollInit" @down="downCallback" @up="init" :down="downOption"
 			:up="upOption">
 			

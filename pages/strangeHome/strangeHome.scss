@@ -1,255 +1,296 @@
 .container {
-	
-	width: 100%;
-	
-	.header-title {
-		font-family: ZhenyanGB, ZhenyanGB;
-		font-weight: 400;
-		font-size: 40rpx;
-		color: #222222;
-		margin-left: -10rpx;
-		image{
-			width: 110rpx;
-			height: 110rpx;
-		}
-	}
-	.home-header{
-		padding-top: 80rpx;
-		background: url($indexImg + 'img/home-bg.png') no-repeat center top;
-		background-size: 100% auto;
-		height: 260rpx;
-	}
-	.home-header-bg{
-		background: #fff;
-		position: fixed;
-		top: 0;
-	}
-	.search{
-		width: 400rpx;
-		height: 76rpx;
-		margin: 0 30rpx;
-		margin-left: 10rpx;
+  width: 100%;
 
-		background: rgba(255,252,248,0.5);
-		border-radius: 1452rpx 1452rpx 1452rpx 1452rpx;
-		font-family: Source Han Sans CN, Source Han Sans CN;
-		font-weight: 400;
-		font-size: 28rpx;
-		color: #A19F9D;
-		line-height: 42rpx;
-		text-align: left;
-		font-style: normal;
-		text-transform: none;
-		border: 1px solid #fff;
+  .header-title {
+    font-family: ZhenyanGB, ZhenyanGB;
+    font-weight: 400;
+    font-size: 40rpx;
+    color: #222222;
+    margin-left: -10rpx;
+    image {
+      width: 110rpx;
+      height: 110rpx;
+    }
+  }
+  .home-header {
+    padding-top: 80rpx;
+    background: url($indexImg + "img/home-bg.png") no-repeat center top;
+    background-size: 100% auto;
+    height: 260rpx;
+  }
+  .home-header-bg {
+    background: #fff;
+    position: fixed;
+    top: 0;
+  }
+  .search {
+    width: 400rpx;
+    height: 76rpx;
+    margin: 0 30rpx;
+    margin-left: 10rpx;
 
-		image{
-			width: 40rpx;
-			height: 40rpx;
-			margin: 0 10rpx 0 20rpx;
-		}
-	}
-	
-	.top-right{
-		width: 198rpx;
-		height: 88rpx;
-		
-		image{
-			width: 88rpx;
-			height: 88rpx;
-		}
-	}
-	
-	.box{
-		width: 700rpx;
-		margin: 80rpx auto 0;
-		
-		.top-1{
-			width: 335rpx;
-			
-		}
-		
-		.top-2{
-			width: calc(100% / 3 - 10rpx);
-			height: 160rpx;
-		}
-		//轮播
-		.swiper-box1 {
-			width: 100%;
-			height: 240rpx;
-			border-radius: 30rpx 30rpx 30rpx 30rpx;
-			border: 4rpx solid #FFFFFF;
-			margin: 0rpx auto 20rpx;
-			overflow: hidden;
-			position: relative;
-		
-			.swiper-item {
-				width: 100%;
-				height: 240rpx;
-				display: block;
-				border-radius: 20rpx;
-			}
-			
-			.swiper-img {
-			  width: 100%;
-			  height: 100%;
-			  display: block;
-			}
-			
-			.dot-box{
-				position: absolute;
-				right: 10rpx;
-				bottom: 10rpx;
-				display: flex;
-				
-				.dot{
-					background: #FFFFFF;
-					border: 2rpx solid #A1958E;
-					width: 18rpx;
-					height: 18rpx;
-					margin: 0 10rpx;
-					border-radius: 45px;
-				}
-				
-				.act{
-					background: #FF8E5B;
-					border: 2rpx solid #965538;
-				}
-			}
-		}
-		// 公告
-		.notice-1 {
-			margin: 0 auto 20rpx;
-			padding-left: 50rpx;
-			padding-right: 10rpx;
-		
-			width: 690rpx;
-			height: 70rpx;
-		
-			background: #FFFFFF;
-box-shadow: 0px 2px 6px 0px rgba(255,230,176,0.651);
-border-radius: 6px 6px 6px 6px;
-			.icon-b_2 {
-				left: 10rpx;
-				width: 45rpx;
-				height: 45rpx;
-			}
-		
-			.gun-dong-box {
-				width: 100%;
-				height: 100%;
-				overflow: hidden;
-				padding-right: 10rpx;
-			}
-		
-			.icon-a_3 {
-				// margin-left: auto;
-				width: 28rpx;
-				height: 28rpx;
-			}
-		}
-		
-		
-		
-		//导航栏
-		.tab2{
-			width: 600rpx;
-			height: 100%;
-			padding-right: 120rpx;
-			overflow-x: auto; /* 推荐明确写 overflow-x */
-			white-space: nowrap; /* 防止换行，让子元素排成一行 */
-			/* 隐藏滚动条（可选） */
-			-webkit-overflow-scrolling: touch; /* 流畅滚动 */
-			color:#965538;
-			font-size: 25rpx;
-			
-			view{
-				display: inline-flex; /* 改为 inline-flex 或 inline-block */
-				// min-width: 120rpx;
-				width: fit-content;
-				margin-right: 20rpx;
-				position: relative;
-				padding: 5rpx 10rpx;
-				background: #FCE2C9;
-				font-size: 25rpx;
-				border-radius: 8rpx 8rpx 8rpx 8rpx;
-				display: flex;
-				justify-content: center;
-			}
-			
-			.act{
-				font-size: 25rpx;
-				color:rgba(255, 255, 255, 1);
-				background: #AC623F;
-				border-radius: 8rpx 8rpx 8rpx 8rpx;
-			}
-		}
-		
-		.tab2-right-box{
-			width: 256rpx;
-			height: 60rpx;
-			color: #A19F9D;
-			// background: linear-gradient( 90deg, rgba(47,32,19,0) 0%, #2F2013 32%, #2F2013 98%);
-			position: absolute;
-			right: -20rpx;
-			.tab2-right{
-				margin-left: 65rpx;
-				
-				.tab2-right1-img{
-					width: 34rpx;
-					height: 36rpx;
-				}
-			}
-		}
-		
-		.shop-list{
-			width: 100%;
-			column-count: 2;
-			column-gap: 28rpx;
-		}
-		
-		
-	}
+    background: rgba(255, 252, 248, 0.5);
+    border-radius: 1452rpx 1452rpx 1452rpx 1452rpx;
+    font-family: Source Han Sans CN, Source Han Sans CN;
+    font-weight: 400;
+    font-size: 28rpx;
+    color: #a19f9d;
+    line-height: 42rpx;
+    text-align: left;
+    font-style: normal;
+    text-transform: none;
+    border: 1px solid #fff;
 
-	//导航栏
-	.tab1{
-		width: 100vw;
-		overflow-x: auto; /* 推荐明确写 overflow-x */
-		white-space: nowrap; /* 防止换行，让子元素排成一行 */
-		/* 隐藏滚动条（可选） */
-		-webkit-overflow-scrolling: touch; /* 流畅滚动 */
-		color: rgba(255, 255, 255, 0.8);
-		font-size: 30rpx;
-		height: 60rpx;
-		
-		.tab1-1{
-			display: inline-flex; /* 改为 inline-flex 或 inline-block */
-			width: fit-content;
-			position: relative;
-			padding: 5rpx 10rpx;
-			min-width: 140rpx;
-			color:#A19F9D;
-			text-align: center;
-			display: flex;
-			justify-content: center;
-			font-weight: bold;
-		}
-		
-		.act{
-			position: relative;
-			font-size: 36rpx;
-			color:#000000;			
-		}
-		
-		.act::after{
-			content: '';
-			position: absolute;
-			bottom: -10rpx;
-			left: 50%;
-			transform: translate(-50%);
-			width: 45rpx;
-			height: 35rpx;
-			background: url($img1 + 'img/k9.png') no-repeat 0 0 / 100% 100%;
-		}
-	}
+    image {
+      width: 40rpx;
+      height: 40rpx;
+      margin: 0 10rpx 0 20rpx;
+    }
+  }
+
+  .top-right {
+    width: 198rpx;
+    height: 88rpx;
+
+    image {
+      width: 88rpx;
+      height: 88rpx;
+    }
+  }
+
+  .box {
+    width: 700rpx;
+    margin: 80rpx auto 0;
+
+    .top-1 {
+      width: 335rpx;
+    }
+
+    .top-2 {
+      width: calc(100% / 3 - 10rpx);
+      height: 160rpx;
+    }
+    //轮播
+    .swiper-box1 {
+      width: 100%;
+      height: 240rpx;
+      border-radius: 30rpx 30rpx 30rpx 30rpx;
+      margin: 0rpx auto 20rpx;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0px 2px 6px 0px rgba(255, 230, 176, 0.651);
+      .swiper-item {
+        width: 100%;
+        height: 240rpx;
+        display: block;
+        border-radius: 20rpx;
+      }
+
+      .swiper-img {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      .dot-box {
+        position: absolute;
+        right: 10rpx;
+        bottom: 10rpx;
+        display: flex;
+
+        .dot {
+          background: #ffffff;
+          border: 2rpx solid #a1958e;
+          width: 18rpx;
+          height: 18rpx;
+          margin: 0 10rpx;
+          border-radius: 45px;
+        }
+
+        .act {
+          background: #ff8e5b;
+          border: 2rpx solid #965538;
+        }
+      }
+    }
+    // 公告
+    .notice-1 {
+      margin: 0 auto 20rpx;
+      padding-left: 50rpx;
+      padding-right: 10rpx;
+
+      width: 690rpx;
+      height: 40rpx;
+
+      background: #ffffff;
+      box-shadow: 0px 2px 6px 0px rgba(255, 230, 176, 0.651);
+      border-radius: 6px 6px 6px 6px;
+      .icon-b_2 {
+        left: 10rpx;
+        width: 45rpx;
+        height: 45rpx;
+      }
+
+      .gun-dong-box {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        padding-right: 10rpx;
+      }
+
+      .icon-a_3 {
+        // margin-left: auto;
+        width: 28rpx;
+        height: 28rpx;
+      }
+    }
+
+    //导航栏
+    .tab2 {
+      width: 600rpx;
+      height: 100%;
+      padding-right: 120rpx;
+      overflow-x: auto; /* 推荐明确写 overflow-x */
+      white-space: nowrap; /* 防止换行，让子元素排成一行 */
+      /* 隐藏滚动条（可选） */
+      -webkit-overflow-scrolling: touch; /* 流畅滚动 */
+      color: #965538;
+      font-size: 25rpx;
+
+      view {
+        display: inline-flex; /* 改为 inline-flex 或 inline-block */
+        // min-width: 120rpx;
+        width: fit-content;
+        margin-right: 20rpx;
+        position: relative;
+        padding: 5rpx 10rpx;
+        background: #fce2c9;
+        font-size: 25rpx;
+        border-radius: 8rpx 8rpx 8rpx 8rpx;
+        display: flex;
+        justify-content: center;
+      }
+
+      .act {
+        font-size: 25rpx;
+        color: rgba(255, 255, 255, 1);
+        background: #ac623f;
+        border-radius: 8rpx 8rpx 8rpx 8rpx;
+      }
+    }
+
+    .tab2-right-box {
+      width: 256rpx;
+      height: 60rpx;
+      color: #a19f9d;
+      // background: linear-gradient( 90deg, rgba(47,32,19,0) 0%, #2F2013 32%, #2F2013 98%);
+      position: absolute;
+      right: -20rpx;
+      .tab2-right {
+        margin-left: 65rpx;
+
+        .tab2-right1-img {
+          width: 34rpx;
+          height: 36rpx;
+        }
+      }
+    }
+
+    .shop-list {
+      width: 100%;
+      column-count: 2;
+      column-gap: 28rpx;
+    }
+  }
+
+  //导航栏
+  .tab1 {
+    width: 100vw;
+    overflow-x: auto; /* 推荐明确写 overflow-x */
+    white-space: nowrap; /* 防止换行，让子元素排成一行 */
+    /* 隐藏滚动条（可选） */
+    -webkit-overflow-scrolling: touch; /* 流畅滚动 */
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 30rpx;
+    height: 60rpx;
+
+    .tab1-1 {
+      display: inline-flex; /* 改为 inline-flex 或 inline-block */
+      width: fit-content;
+      position: relative;
+      padding: 5rpx 10rpx;
+      min-width: 140rpx;
+      color: #a19f9d;
+      text-align: center;
+      display: flex;
+      justify-content: center;
+      font-weight: bold;
+    }
+
+    .act {
+      position: relative;
+      font-size: 36rpx;
+      color: #000000;
+    }
+
+    .act::after {
+      content: "";
+      position: absolute;
+      bottom: -10rpx;
+      left: 50%;
+      transform: translate(-50%);
+      width: 45rpx;
+      height: 35rpx;
+      background: url($img1 + "img/k9.png") no-repeat 0 0 / 100% 100%;
+    }
+  }
+  
+  // 二级分类轮播区域
+  .sub-type-swiper-container {
+    width: 100%;
+    margin-bottom: 20rpx;
+    border-radius: 20rpx;
+    .sub-type-swiper {
+      width: 100%;
+      height: 400rpx;
+    }
+    
+    .sub-type-page {
+      width: 100%;
+      height: 100%;
+    }
+    
+    .sub-type-box {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      box-sizing: border-box;
+      
+      .sub-type-item {
+        width: 20%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 10rpx;
+        box-sizing: border-box;
+        height: 180rpx;
+        .sub-type-img {
+          width: 128rpx;
+          height: 128rpx;
+          border-radius: 12px 12px 12px 12px;
+        }
+        
+        .type-item-title {
+          font-size: 22rpx;
+          color: #333;
+          text-align: center;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          width: 100%;
+        }
+      }
+    }
+  }
 }
-

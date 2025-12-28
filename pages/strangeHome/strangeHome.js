@@ -22,6 +22,15 @@
 					{id: 1,title:'对对碰',img:'img/k4.png',path:'pages/strangeHome/moreList/moreList?title=对对碰&img=6'},
 					{id: 2,title:'奇乐塔',img:'img/k5.png',path:'pages/strangeHome/moreList/moreList?title=奇乐塔&img=9'},
 					{id: 3,title:'福袋',img:'img/k6.png',path:'packageLuckybag/bagIndex/bagIndex'},
+					{id: 4,title:'模玩',img:'img/k4.png',path:'pages/strangeHome/moreList/moreList?title=模玩&img=7'},
+					{id: 5,title:'模玩',img:'img/k5.png',path:'pages/strangeHome/moreList/moreList?title=模玩&img=8'},
+					{id: 6,title:'模玩',img:'img/k6.png',path:'pages/strangeHome/moreList/moreList?title=模玩&img=9'},
+					{id: 7,title:'模玩',img:'img/k4.png',path:'pages/strangeHome/moreList/moreList?title=模玩&img=10'},
+					{id: 8,title:'模玩',img:'img/k5.png',path:'pages/strangeHome/moreList/moreList?title=模玩&img=11'},
+					{id: 9,title:'模玩',img:'img/k6.png',path:'pages/strangeHome/moreList/moreList?title=模玩&img=12'},
+					{id: 10,title:'模玩',img:'img/k4.png',path:'pages/strangeHome/moreList/moreList?title=模玩&img=13'},
+					{id: 11,title:'鬼灭之刃',img:'img/k5.png',path:'pages/strangeHome/moreList/moreList?title=鬼灭之刃&img=14'},
+					{id: 12,title:'模玩',img:'img/k6.png',path:'pages/strangeHome/moreList/moreList?title=模玩&img=15'},
 				],
 				navOne:'',
 				navTwo:[{id:'',title:'全部'}],
@@ -36,6 +45,17 @@
 				platform:0,
 				user_info:'',
 				groupImg:''
+			}
+		},
+		computed: {
+			// 计算分页数据，每页10个元素
+			topTwoPages() {
+				const pageSize = 10;
+				const pages = [];
+				for (let i = 0; i < this.topTwo.length; i += pageSize) {
+					pages.push(this.topTwo.slice(i, i + pageSize));
+				}
+				return pages;
 			}
 		},
 
@@ -150,6 +170,11 @@
 			}
 		},
 		methods: {
+			onClickTopTwo(item) {
+				if(item.path) {
+					this._A.go(item.path)
+				}
+			},
 			onClickTop4(item, index){
 				console.log('item', item, item.id, index)
 				

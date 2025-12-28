@@ -45,7 +45,7 @@
 				default: true
 			},
 			isFixed:{
-				default: true
+				default: false
 			}
 		},
 
