@@ -150,15 +150,16 @@ export default {
 	}
 
 	.btn1 {
-		width: 592rpx;
-		margin: 55rpx auto;
-		height: 92rpx;
+		width: 600rpx;
+		height: 88rpx;
+		border-radius: 250px 250px 250px 250px;
+		margin: 120rpx auto 0 auto;
 		background: #EEEEEE;
 		border-radius: 1076rpx 1076rpx 1076rpx 1076rpx;
-		border: 4rpx solid #CCCCCC;
+		border: 1rpx solid #CCCCCC;
 
 		font-family: Source Han Sans CN, Source Han Sans CN;
-		font-weight: 500;
+		font-weight: 400;
 		font-size: 36rpx;
 		color: #999999;
 	}

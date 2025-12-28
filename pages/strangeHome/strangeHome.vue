@@ -78,7 +78,7 @@
 
 					<!-- 公告 -->
 					<view class="notice-1 f-c relative" v-if="navOneIndex == 0">
-						<image class="icon-b_2 absolute top50" :src="$indexImg('img/k7.png')" />
+						<image class="icon-b_2 absolute top50" :src="$indexImg('img/icon-openplay.png')" />
 						<view class="gun-dong-box f-c-c">
 							<u-notice-bar class="w100" fontSize="24" padding="0" mode="horizontal" color="#3D3834" :list="[ruleText]"
 								bg-color="rgba(0,0,0,0)" :volume-icon="false" :more-icon="false"></u-notice-bar>
