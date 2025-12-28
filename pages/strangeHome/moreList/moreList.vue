@@ -4,7 +4,7 @@
 		<mescroll-body ref="mescrollRef" @init="mescrollInit" @down="downCallback" @up="init" :down="downOption"
 			:up="upOption">
 			
-			<view class="tab1 flex">
+			<view class="tab1 flex"  v-if="title != `每日上新` && title != `现货专区`">
 				<view @click="checkNavOneIndex(index)" :class="{'act':navOneIndex == index}" v-for="(item,index) in navOne">
 					{{item.title}}
 				</view>

@@ -81,16 +81,8 @@
 						<!-- <image class="icon-a_3" :src="$indexImg('img/k8.png')" /> -->
 					</view>
 
-
-
 					<view v-if="navOneIndex !== 0" class="wh100 f-j-c mt20 mb20">
-						<!-- 类型tab -->
-						<!-- <scroll-view scroll-x="true" style="width: 600rpx;">
-							<view class="tab2 f-c">
-								<view @click="changeNavTwoIndex(index)" :class="{ 'act': navTwoIndex == index }"
-									v-for="(item, index) in navTwo" :key="index">{{ item.title }}</view>
-							</view>
-						</scroll-view> -->
+						<!-- 类型tab -->						
 
 						<view class="tab2-right-box f-c">
 							<view class="f-c tab2-right">
