@@ -24,14 +24,24 @@
 							}" :class="{ 'act': navOneIndex == index }" v-for="(item, index) in navOne" :key="index">{{ item.title }}</view>
 						</view>
 					</view>
-				</view>
-			</Header>
+		</view>
+	</Header>
 
-			<image @click="$refs.groupPop.open(groupImg)" :src="$indexImg('img/k225.png')"
-				style="width: 200rpx;height: 172rpx;position: fixed;bottom: 20%; transform: translate(-50%);z-index: 3;right: -120rpx;"
-				mode=""></image>
+	<!-- 入群组件 -->
+	<mFuli
+		:hasDrawer="true"
+		mainImage="join-group.png"
+		:position="{ bottom: '14%', right: '0' }"
+		width="200rpx"
+		height="172rpx"
+		:zIndex="100"
+		clickType="emit"
+		clickEvent="openGroup"
+		storageKey="groupDrawerOpen"
+		@openGroup="$refs.groupPop.open(groupImg)"
+	/>
 
-			<view class="box">
+	<view class="box">
 				<mescroll-body @init="mescrollInit" @down="downCallback" @up="init">
 					<!-- 
 					<view class="f-j-c">
@@ -117,11 +127,12 @@
 					price-style="home"
 					@item-click="goPath"
 				/>
-				</mescroll-body>
-			</view>
+			</mescroll-body>
 		</view>
-		<mFuli></mFuli>
-		<enterGroup ref="groupPop" key="enterGroup-groupPop"></enterGroup>
+	</view>
+	<!-- 福利抽屉组件 -->
+	<mFuli />
+	<enterGroup ref="groupPop" key="enterGroup-groupPop"></enterGroup>
 		<rulePopVue img='img/k63.png' ref="rulePop" key="rulePopVue-rulePop"></rulePopVue>
 		<collarCouponsPop ref="lingCouponsPop" key="collarCouponsPop-lingCouponsPop"></collarCouponsPop>
 		<signPop ref="signPop" key="signPop-signPop"></signPop>
