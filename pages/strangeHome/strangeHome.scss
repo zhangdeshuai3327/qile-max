@@ -15,14 +15,14 @@
 	}
 	.home-header{
 		padding-top: 80rpx;
-		background:url($indexImg + 'img/home-bg.png') no-repeat 0 0 / 100% 100%;
-		background-size: 100% 100%;
-		background-repeat: no-repeat;
-		// background-position: center center;
-		height: 280rpx;
+		background: url($indexImg + 'img/home-bg.png') no-repeat center top;
+		background-size: 100% auto;
+		height: 260rpx;
 	}
 	.home-header-bg{
 		background: #fff;
+		position: fixed;
+		top: 0;
 	}
 	.search{
 		width: 400rpx;
@@ -61,7 +61,7 @@
 	
 	.box{
 		width: 700rpx;
-		margin: 100rpx auto 0;
+		margin: 80rpx auto 0;
 		
 		.top-1{
 			width: 335rpx;
@@ -219,7 +219,7 @@ border-radius: 6px 6px 6px 6px;
 		-webkit-overflow-scrolling: touch; /* 流畅滚动 */
 		color: rgba(255, 255, 255, 0.8);
 		font-size: 30rpx;
-		height: 80rpx;
+		height: 60rpx;
 		
 		.tab1-1{
 			display: inline-flex; /* 改为 inline-flex 或 inline-block */

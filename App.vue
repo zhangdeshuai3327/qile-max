@@ -108,17 +108,16 @@
 	
 	.container{
 		padding-bottom: 200rpx;
-		background:url($indexImg + 'img/home-bg.png') no-repeat 0 0 / 100% 100%;
+		background: url($indexImg + 'img/home-bg.png') no-repeat 0 0 / 100% 100%;
 		background-attachment: fixed;
+		background-size: contain;
 		overflow-x: hidden;
 		width: 100%;
 		position: relative;
 	}
 	.container-home{
-		padding-bottom: 200rpx;
-		// background: url($indexImg + 'img/home-bg.png') no-repeat 0 0 / 100% 100%;
-		background-repeat: no-repeat;
-		background: #fff;
+		padding-bottom: 200rpx;		
+		background-size: contain;
 		overflow-x: hidden;
 		width: 100%;
 		position: relative;

@@ -1,5 +1,5 @@
 <template>
-	<view :style="{background:`url(${$indexImg('img/k1_' + imgIndex + '.png')}) no-repeat 0 0 / 100% 100%`}" class="container relative">
+	<view  class="container relative">
 		<Header :title="title"></Header>
 		<mescroll-body ref="mescrollRef" @init="mescrollInit" @down="downCallback" @up="init" :down="downOption"
 			:up="upOption">

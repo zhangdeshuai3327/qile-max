@@ -1,8 +1,8 @@
 .container{
-	background:url($img1 + 'img/k1_5.png') no-repeat 0 0 / 100% 100%;
+	background:url($img1 + 'type-shop-list-bg.png') no-repeat 0 0 / 100% 100%;
 	background-attachment: fixed;
 	min-height: 100vh;
-	
+		background-size: contain;
 	//导航栏
 	.tab1{
 		width: 690rpx;

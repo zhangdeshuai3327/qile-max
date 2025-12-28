@@ -1,6 +1,6 @@
 <!--
  * @Date: 2022-06-28 10:24:32
- * @LastEditTime: 2025-12-21 17:58:42
+ * @LastEditTime: 2025-12-28 16:51:51
  * @Description: 自定义tabbar
 -->
 <template>
@@ -102,7 +102,7 @@
 			position: fixed;
 			left: 0;
 			bottom: 0;
-			z-index: 9;
+			z-index: 100;
 			padding-bottom: constant(safe-area-inset-bottom);
 			padding-bottom: env(safe-area-inset-bottom);
 

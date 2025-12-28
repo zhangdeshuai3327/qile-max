@@ -1,3 +1,13 @@
+<!--
+ * @Author: dreamworks.cnn@gmail.com
+ * @Date: 2025-10-21 16:19:49
+ * @LastEditors: dreamworks.cnn@gmail.com
+ * @LastEditTime: 2025-12-28 16:53:16
+ * @FilePath: /qile/components/Header/Header.vue
+ * @Description: 
+ * 
+ * Copyright (c) 2025 by ${git_name_email}, All Rights Reserved. 
+-->
 <template>
 	<view>
 		<u-navbar :isFixed="isFixed" :is-back="isBack" :back-icon-color="backColor" :title="title" :title-color="titleColor"
@@ -35,7 +45,7 @@
 				default: true
 			},
 			isFixed:{
-				default: false
+				default: true
 			}
 		},
 
