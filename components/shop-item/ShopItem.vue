@@ -1,75 +1,54 @@
 <template>
 	<view @click="handleClick" class="shop-item" :class="[customClass, `mode-${mode}`, `mode-home`]" :style="itemStyle">
 		<!-- 新人折扣标签 -->
-		<view 
-			v-if="showDiscount && item.discount > 0" 
-			class="type1 absolute"
-		>
+		<view v-if="showDiscount && item.discount > 0" class="type1 absolute">
 			<view class="f-c-c">新人</view>
 			<view class="f-c-c">{{ item.discount }}折</view>
 		</view>
-		
+
 		<!-- 商品图片 -->
 		<view class="shop-item-img">
 			<view class="wh100">
 				<image class="wh100" :src="item.imgurl" mode=""></image>
 			</view>
 		</view>
-		
+
 		<!-- 商品标题 -->
 		<view class="shop-item-title omit2">
 			{{ item.title }}
 		</view>
-		
+		<view v-if="mode == 'shop'" class="shoped-num">
+			已售<text>{{ item.is_ys }}</text>件
+		</view>
+
 		<!-- 商品标签和价格 -->
 		<view class="shop-item-bottom">
 			<!-- 标签区域 -->
 			<view v-if="showTagsArea" class="shop-item-tags">
 				<!-- 一番赏/无限赏标签 -->
-				<view 
-					v-if="showTags && (item.count1 > 0 || item.count2 > 0)" 
-					class="shop-item-type mt10 f-c"
-				>
-					<image 
-						v-if="item.count1 > 0" 
-						class="wh100" 
-						:src="$indexImg('img/goods-itme-tag2.png')" 
-						mode=""
-					></image>
-					<image 
-						v-if="item.count2 > 0" 
-						class="wh100 ml10" 
-						:src="$indexImg('img/goods-itme-tag1.png')" 
-						mode=""
-					></image>
+				<view v-if="showTags && (item.count1 > 0 || item.count2 > 0)" class="shop-item-type mt10 f-c">
+					<image v-if="item.count1 > 0" class="wh100" :src="$indexImg('img/goods-itme-tag2.png')" mode=""></image>
+					<image v-if="item.count2 > 0" class="wh100 ml10" :src="$indexImg('img/goods-itme-tag1.png')" mode=""></image>
 				</view>
-				
+
 				<!-- 商城模式的标签 -->
-				<view 
-					v-if="mode === 'shop' && item.is_ys" 
-					class="shop-item-type mt10 f-c"
-				>
-					<image 
-						v-if="item.is_ys == 1" 
-						class="wh100 mr10" 
-						:src="$indexImg('img/goods-itme-tag2.png')" 
-						mode=""
-					></image>
-					<image 
-						v-if="item.is_ys == 2" 
-						class="wh100 mr10" 
-						:src="$indexImg('img/goods-itme-tag1.png')" 
-						mode=""
-					></image>
+				<view v-if="mode === 'shop' && item.is_ys" class="shop-item-type f-c">
+					<image v-if="item.is_ys == 1" class="wh100 mr10" :src="$indexImg('img/goods-itme-tag2.png')" mode=""></image>
+					<image v-if="item.is_ys == 2" class="wh100 mr10" :src="$indexImg('img/goods-itme-tag1.png')" mode=""></image>
 				</view>
 			</view>
-			
+
 			<!-- 商品价格 -->
-			<view class="shop-item-price">
-				<view  class="shop-item-price-text">
+			<view v-if="mode != 'shop'" class="shop-item-price">
+				<view class="shop-item-price-text">
 					<text>{{ '¥ ' }}</text>{{ item.price }}<text>/抽</text>
 					<view class="shop-item-price-bg"></view>
-				</view>				
+				</view>
+			</view>
+			<view v-if="mode == 'shop'" class="shop-item-price shop-item-price-shop">
+				<view class="shop-item-price-text">
+					<text>{{ '¥ ' }}</text>{{ item.price }}<text></text>
+				</view>
 			</view>
 		</view>
 	</view>
@@ -115,9 +94,9 @@ export default {
 		// 是否显示新人折扣
 		showDiscount() {
 			if (this.mode === 'shop') return false;
-			
-			return this?.userInfo?.is_new == 1 && 
-				(this.currentType === '无限赏' || this.currentType === '一番赏') && 
+
+			return this?.userInfo?.is_new == 1 &&
+				(this.currentType === '无限赏' || this.currentType === '一番赏') &&
 				this.item.discount > 0;
 		},
 		// 是否显示标签（除了商城模式）
@@ -156,7 +135,7 @@ export default {
 	margin-bottom: 20rpx;
 	display: inline-block;
 	position: relative;
-	
+
 	.type1 {
 		font-family: Source Han Sans CN, Source Han Sans CN;
 		font-weight: 500;
@@ -169,7 +148,7 @@ export default {
 		background: url($indexImg + 'img/k216.png') no-repeat 0 0 / 100% 100%;
 		z-index: 9;
 	}
-	
+
 	.shop-item-img {
 		width: 320rpx;
 		height: 320rpx;
@@ -177,7 +156,7 @@ export default {
 		border-radius: 16rpx 16rpx 16rpx 16rpx;
 		overflow: hidden;
 	}
-	
+
 	.shop-item-title {
 		width: 310rpx;
 		margin: 0 auto;
@@ -190,31 +169,48 @@ export default {
 		font-style: normal;
 		text-transform: none;
 	}
-	
+
+	.shoped-num {
+		font-family: PingFang SC, PingFang SC;
+		font-weight: 400;
+		font-size: 20rpx;
+		color: #A19F9D;
+		line-height: 28rpx;
+		text-align: left;
+		font-style: normal;
+		text-transform: none;
+		margin-left: 12rpx;
+		margin-top: 4rpx;
+
+		text {
+			color: #FF6927;
+		}
+	}
+
 	.shop-item-bottom {
 		display: flex;
 		width: 100%;
 		justify-content: space-between;
 		align-items: flex-end;
 	}
-	
+
 	.shop-item-tags {
 		flex: 1;
 	}
-	
+
 	.shop-item-type {
 		width: 84rpx;
 		height: 32rpx;
 		margin-left: 10rpx;
 		display: flex;
 		align-items: center;
-		
+
 		image {
 			width: 84rpx;
-		height: 32rpx;
+			height: 32rpx;
 		}
 	}
-	
+
 	.shop-item-price {
 		margin: 13rpx 10rpx 0 0;
 		font-family: Source Han Sans CN, Source Han Sans CN;
@@ -229,12 +225,12 @@ export default {
 		justify-content: flex-end;
 		position: relative;
 		font-weight: 600;
-		
+
 		text {
 			font-size: 28rpx;
 			color: #FF6927;
 		}
-		
+
 		.shop-item-price-bg {
 			position: absolute;
 			background: linear-gradient(90deg, #FFC947 0%, #FF7029 100%);
@@ -245,7 +241,7 @@ export default {
 			right: 0;
 			z-index: -1;
 		}
-		
+
 		.shop-item-price-text {
 			position: relative;
 			z-index: 11;
@@ -253,7 +249,7 @@ export default {
 			font-weight: 700;
 			white-space: nowrap;
 			padding: 0 10rpx 0 6rpx;
-			
+
 			text {
 				font-size: 24rpx;
 				color: #3D3834;
@@ -261,12 +257,32 @@ export default {
 			}
 		}
 	}
+
+	.shop-item-price-shop {
+		.shop-item-price-text {
+			font-family: D-DIN, D-DIN;
+			font-weight: 700;
+			font-size: 40rpx;
+			color: #FF6927;
+			line-height: 28rpx;
+			text-align: right;
+			font-style: normal;
+			text-transform: none;
+
+			text {
+				font-size: 24rpx;
+				color: #FF6927;
+			}
+		}
+	}
 }
-.shop-item-type{
-  image{
-    width: 64rpx !important;
-  }
+
+.shop-item-type {
+	image {
+		width: 64rpx !important;
+	}
 }
+
 .mode-home {
 	width: 100%;
 	background: #FFFDFD;
@@ -274,6 +290,7 @@ export default {
 	border-radius: 12px 12px 12px 12px;
 	border: none;
 }
+
 // 首页样式
 .shop-item.mode-home {
 	width: 100%;
@@ -283,4 +300,3 @@ export default {
 	border: none;
 }
 </style>
-
