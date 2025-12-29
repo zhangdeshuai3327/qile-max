@@ -29,6 +29,16 @@
 				<image :src="$indexImg('img/k90.png')" mode=""></image>
 			</view>
 		</view>
+
+		<!-- 退出登录 -->
+		<view class="btn btn-logout f-c-c" @click="handleLogout">
+			退出登录
+		</view>
+
+		<!-- 账号注销申请 -->
+		<view class="btn btn-cancel f-c-c" @click="handleCancelApply">
+			账号注销申请
+		</view>
 	</view>
 </template>
 
@@ -40,16 +50,46 @@
 			}
 		},
 		methods: {
-			tuichu(){
-				this.$request({
-					url:'cancellation',
-					data: {
-						
-					},
-					success: res => {
-						uni.switchTab({
-							url:'/pages/strangeHome/strangeHome'
+			// 退出登录
+			handleLogout() {
+				uni.showModal({
+					title: '提示',
+					content: '确定退出登录吗？',
+					success: (res) => {
+						if (res.confirm) {
+							this.$store && this.$store.commit('deltUserInfo')
+							this._A
+								? this._A.go('pages/login/appLogin/appLogin')
+								: uni.reLaunch({
+										url: '/pages/login/appLogin/appLogin'
+									})
+						}
+					}
+				})
+			},
+
+			// 账号注销：跳转到注销页面
+			handleCancelApply() {
+				this._A
+					? this._A.go('pages/strangeMe/cancelAccount/cancelAccount')
+					: uni.navigateTo({
+							url: '/pages/strangeMe/cancelAccount/cancelAccount'
 						})
+			},
+
+			// 原有注销接口调用
+			tuichu() {
+				this.$request({
+					url: 'cancellation',
+					data: {},
+					success: res => {
+						uni.showToast({
+							title: '已提交注销申请',
+							icon: 'none'
+						})
+						setTimeout(() => {
+							uni.navigateBack({ delta: 1 })
+						}, 800)
 					}
 				})
 			}
@@ -90,5 +130,26 @@
 		text-align: center;
 		font-style: normal;
 		text-transform: none;
+		background-color: #FFFFFF;
+		color: #333333;
+		box-shadow: 0 4rpx 12rpx rgba(196,196,196,0.12);
 	}
+
+	.btn-logout{
+		margin-top: 120rpx;
+	}
+
+	.btn-cancel{
+		margin-top: 40rpx;
+	}
+	/* 退出登录按钮：根据设计图设置外框 */
+		.btn-logout{
+			width: 492rpx;
+			height: 94rpx;
+			margin: 120rpx auto 0;
+			background: #FFFFFF;
+			box-shadow: 0rpx 4rpx 12rpx 0rpx rgba(196,196,196,0.12);
+			border-radius: 542rpx;
+			line-height: 94rpx;
+		}
 </style>
