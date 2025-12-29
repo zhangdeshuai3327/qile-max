@@ -26,9 +26,9 @@
 			</scroll-view>
 		</view>
 		
-		<view class="fixed fixedbto f-j-c">
-			<view class="btn f-c-c" @click="pay(0)">立即购买</view>
+		<view class="fixed fixedbto f-j-c">			
 			<view class="btn1 f-c-c" @click="pay(1)">加入购物车</view>
+			<view class="btn f-c-c" @click="pay(0)">立即购买</view>
 		</view>
 		
 		<uni-popup ref="gouwuPop" type="bottom">
