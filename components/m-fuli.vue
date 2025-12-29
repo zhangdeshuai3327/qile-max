@@ -15,13 +15,13 @@
         v-if="drawerIcon"
         class="drawer-icon" 
         :src="drawerIconSrc"
-        :style="`width: ${drawerOpen ? '42rpx' : '56rpx'}; z-index: ${drawerOpen ? '2' : '-1'};`"
+        :style="drawerIconStyle"
         mode=""
       ></image>
       <image
         class="drawer-image" 
         :src="mainImageSrc" 
-        :style="`width: ${width}; height: ${height};`"
+        :style="drawerImageStyle"
         mode=""
       ></image>
     </view>
@@ -155,6 +155,16 @@ export default {
       }
       
       return styleStr
+    },
+    // 抽屉图标样式
+    drawerIconStyle() {
+      const width = this.drawerOpen ? '42rpx' : '56rpx'
+      const zIndex = this.drawerOpen ? '2' : '-1'
+      return `width: ${width}; z-index: ${zIndex};`
+    },
+    // 抽屉主图样式
+    drawerImageStyle() {
+      return `width: ${this.width}; height: ${this.height};`
     },
     simpleImageStyle() {
       return `width: ${this.width}; height: ${this.height};`
