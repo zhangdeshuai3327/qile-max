@@ -9,8 +9,8 @@
 			</view>
 		</view>
 		
-		<view @click="_A.go('packageRule/battle/battle?id=2&title=隐私政策')" class="item f-j-c">
-			<view>隐私政策</view>
+		<view @click="_A.go('packageRule/battle/battle?id=2&title=隐私协议')" class="item f-j-c">
+			<view>隐私协议</view>
 			<view>
 				<image :src="$indexImg('img/k90.png')" mode=""></image>
 			</view>
@@ -100,13 +100,32 @@
 <style lang="scss">
 	
 	.container{
+		padding-top: 30rpx;
+		
 		.item{
 			padding: 0 20rpx;
 			width: 690rpx;
-			margin: 20rpx auto;
+			margin: 30rpx auto 0;
 			height: 96rpx;
-			background: #F0EBE4;
+			background: #FFFFFF;
+			box-shadow: 0rpx 4rpx 12rpx 0rpx rgba(196,196,196,0.12);
 			border-radius: 16rpx 16rpx 16rpx 16rpx;
+			
+			&:first-child {
+				margin-top: 0;
+			}
+			
+			view:first-child {
+				height: 46rpx;
+				font-family: Source Han Sans, Source Han Sans;
+				font-weight: 500;
+				font-size: 32rpx;
+				color: #3D3834;
+				line-height: 46rpx;
+				text-align: left;
+				font-style: normal;
+				text-transform: none;
+			}
 			
 			image{
 				width: 30rpx;
@@ -116,40 +135,27 @@
 	}
 	
 	.btn{
-		width: 650rpx;
-		margin: 80rpx auto;
-		height: 92rpx;
-		background: #FF6927;
-		border-radius: 1076rpx 1076rpx 1076rpx 1076rpx;
-		border: 2rpx solid #965538;
-		font-family: Source Han Sans CN, Source Han Sans CN;
+		width: 492rpx;
+		height: 94rpx;
+		margin: 0 auto;
+		background: #FFFFFF;
+		box-shadow: 0rpx 4rpx 12rpx 0rpx rgba(196,196,196,0.12);
+		border-radius: 542rpx 542rpx 542rpx 542rpx;
+		font-family: Source Han Sans, Source Han Sans;
 		font-weight: 500;
-		font-size: 36rpx;
-		color: #FFFFFF;
-		line-height: 54rpx;
+		font-size: 32rpx;
+		color: #3D3834;
+		line-height: 94rpx;
 		text-align: center;
 		font-style: normal;
 		text-transform: none;
-		background-color: #FFFFFF;
-		color: #333333;
-		box-shadow: 0 4rpx 12rpx rgba(196,196,196,0.12);
 	}
 
 	.btn-logout{
-		margin-top: 120rpx;
+		margin-top: 80rpx;
 	}
 
 	.btn-cancel{
-		margin-top: 40rpx;
+		margin-top: 48rpx;
 	}
-	/* 退出登录按钮：根据设计图设置外框 */
-		.btn-logout{
-			width: 492rpx;
-			height: 94rpx;
-			margin: 120rpx auto 0;
-			background: #FFFFFF;
-			box-shadow: 0rpx 4rpx 12rpx 0rpx rgba(196,196,196,0.12);
-			border-radius: 542rpx;
-			line-height: 94rpx;
-		}
 </style>

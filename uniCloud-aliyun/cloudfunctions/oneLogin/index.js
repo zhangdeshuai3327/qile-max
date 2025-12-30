@@ -51,9 +51,35 @@ exports.main = async (event, context) => {
 
   } catch (error) {
     console.error('获取手机号失败:', error);
+    
+    // 根据错误码返回更友好的错误信息
+    let errorMessage = '获取手机号失败';
+    
+    if (error.errCode) {
+      switch (error.errCode) {
+        case -10000:
+          errorMessage = '系统繁忙，请稍后重试';
+          break;
+        case 30001:
+          errorMessage = '参数错误，请重新登录';
+          break;
+        case 30002:
+          errorMessage = 'access_token已过期，请重新登录';
+          break;
+        case 30003:
+          errorMessage = '手机号获取失败，请使用其他方式登录';
+          break;
+        default:
+          errorMessage = error.message || '获取手机号失败，请重试';
+      }
+    } else if (error.message) {
+      errorMessage = error.message;
+    }
+    
     return {
       code: -1,
-      message: error.message || '获取手机号失败'
+      message: errorMessage,
+      errCode: error.errCode || -1
     };
   }
 };
