@@ -151,5 +151,5 @@
 			box-shadow: 0rpx 4rpx 12rpx 0rpx rgba(196,196,196,0.12);
 			border-radius: 542rpx;
 			line-height: 94rpx;
-		}
+	}
 </style>

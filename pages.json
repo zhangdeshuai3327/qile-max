@@ -3,7 +3,7 @@
 		"^u-(.*)": "@/uni_modules/uview-ui/components/u-$1/u-$1.vue"
 	},
 
-	"pages": [ //pages数组中第一项表示应用启动页，参考：https://uniapp.dcloud.io/collocation/pages
+	"pages": [
 		{
 			"path": "pages/strangeHome/strangeHome",
 			"style": {}
@@ -117,6 +117,13 @@
 			}
 		},
 		{
+			"path" : "pages/strangeMe/cancelAccount/cancelAccount",
+			"style" : 
+			{
+				"navigationBarTitleText" : ""
+			}
+		},
+		{
 			"path" : "pages/strangeMe/tousu/tousu",
 			"style" : 
 			{
@@ -163,7 +170,6 @@
 		{
 			"root": "packageWuxian",
 			"pages": [
-				//无限详情 
 				{
 					"path": "wuxian_detail/wuxian_detail",
 					"style": {
@@ -171,7 +177,6 @@
 						"navigationBarTextStyle": "black"
 					}
 				},
-				//一番详情
 				{
 					"path": "yifan_detail/yifan_detail",
 					"style": {
@@ -184,7 +189,6 @@
 		{
 			"root": "packageLuckybag",
 			"pages": [
-				//福袋首页 
 				{
 					"path": "bagIndex/bagIndex",
 					"style": {
@@ -193,7 +197,6 @@
 						"disableScroll": true
 					}
 				},
-				//福袋详情
 				{
 					"path": "bagDetail/bagDetail",
 					"style": {
@@ -201,7 +204,6 @@
 						"navigationBarTextStyle": "black"
 					}
 				},
-				//消费福利
 				{
 					"path": "xiaofei/xiaofei",
 					"style": {
@@ -214,7 +216,6 @@
 		{
 			"root": "packagexuyuan",
 			"pages": [
-				//许愿首页 
 				{
 					"path": "xuyuan/xuyuan",
 					"style": {
@@ -222,7 +223,6 @@
 						"navigationBarTextStyle": "black"
 					}
 				},
-				//选择许愿赏品
 				{
 					"path": "checkXuYuan/checkXuYuan",
 					"style": {
@@ -230,7 +230,6 @@
 						"navigationBarTextStyle": "black"
 					}
 				},
-				//许愿记录
 				{
 					"path": "xuyuanRecording/xuyuanRecording",
 					"style": {
@@ -238,7 +237,6 @@
 						"navigationBarTextStyle": "black"
 					}
 				},
-				//许愿列表
 				{
 					"path": "xuyuanList/xuyuanList",
 					"style": {
@@ -258,7 +256,6 @@
 		{
 			"root": "packageButt",
 			"pages": [
-				//对对碰详情 
 				{
 					"path": "butt/butt",
 					"style": {
@@ -271,7 +268,6 @@
 		{
 			"root": "packageClimb",
 			"pages": [
-				//对对碰详情 
 				{
 					"path": "climb/climb",
 					"style": {
@@ -305,7 +301,6 @@
 		{
 			"root": "packageBattleOrder",
 			"pages": [
-				//对对碰详情 
 				{
 					"path": "battleIndex/battleIndex",
 					"style": {
@@ -318,7 +313,6 @@
 		{
 			"root": "packageInviteFriend",
 			"pages": [
-				//对对碰详情 
 				{
 					"path": "InviteFriend/InviteFriend",
 					"style": {
@@ -349,19 +343,17 @@
 		}
 	],
 	"globalStyle": {
-		"navigationBarTextStyle": "black", //导航栏标题颜色及状态栏前景颜色，仅支持 black/white
+		"navigationBarTextStyle": "black",
 		"navigationBarTitleText": "项目名称",
-		"navigationBarBackgroundColor": "#F8F8F8", //导航栏背景颜色（同状态栏背景色）
-		"backgroundColor": "#F8F8F8", //下拉显示出来的窗口的背景色
+		"navigationBarBackgroundColor": "#F8F8F8",
+		"backgroundColor": "#F8F8F8",
 		"pageOrientation": "portrait",
 		"navigationStyle": "custom",
 		"app-plus": {
-			"bounce": "none", //窗口回弹
-			"scrollIndicator": "none" //系统滚动条
+			"bounce": "none",
+			"scrollIndicator": "none"
 		}
 	},
-
-	//tabbar
 	"tabBar": {
 		"color": "#222222",
 		"selectedColor": "#ffffff",

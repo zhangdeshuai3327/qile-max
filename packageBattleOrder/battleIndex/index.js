@@ -309,10 +309,19 @@ export default{
 			clearInterval(this.timer)
 			this.timer = null
 		},
+		// #ifndef H5
 		onUnload(){
 			clearInterval(this.timer)
 			this.timer = null
 		},
+		// #endif
+		// #ifdef H5
+		beforeDestroy(){
+			// H5 环境使用 beforeDestroy 替代 onUnload，避免权限策略违规
+			clearInterval(this.timer)
+			this.timer = null
+		},
+		// #endif
 		changeCurrent(i){
 			this.current = i
 			

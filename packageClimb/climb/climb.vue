@@ -203,6 +203,7 @@
 				}
 			})
 		},
+		// #ifndef H5
 		onUnload() {
 		    // 页面卸载时停止播放并释放资源
 		    if (this.audioCtx) {
@@ -210,6 +211,16 @@
 		      this.audioCtx.destroy();
 		    }
 		  },
+		// #endif
+		// #ifdef H5
+		beforeDestroy() {
+		    // H5 环境使用 beforeDestroy 替代 onUnload，避免权限策略违规
+		    if (this.audioCtx) {
+		      this.audioCtx.stop();
+		      this.audioCtx.destroy();
+		    }
+		  },
+		// #endif
 		onHide() {
 		  // 页面隐藏时暂停播放
 		  if (this.audioCtx) {
@@ -347,10 +358,19 @@
 			uni.setStorageSync('isPLayMusic', vm.isPLayMusic)
 			vm.pauseMusic()
 		},
+		// #ifndef H5
 		onUnload() {
 			uni.setStorageSync('isPLayMusic', vm.isPLayMusic)
 			vm.pauseMusic()
+		},
+		// #endif
+		// #ifdef H5
+		beforeDestroy() {
+			// H5 环境使用 beforeDestroy 替代 onUnload，避免权限策略违规
+			uni.setStorageSync('isPLayMusic', vm.isPLayMusic)
+			vm.pauseMusic()
 		}
+		// #endif
 	}
 </script>
 
