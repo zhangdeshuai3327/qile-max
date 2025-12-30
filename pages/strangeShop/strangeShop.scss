@@ -1,85 +1,101 @@
-.container{
-	// background:url($img1 + 'img/k1_2.png') no-repeat 0 0 / 100% auto,#2F2013;
-	// background-attachment: fixed;
-	min-height: 100vh;
-	//导航栏
-	.tab1{
-		width: 730rpx;
-		margin-left: 20rpx;
-		margin-top: 20rpx;
-		overflow-x: auto; /* 推荐明确写 overflow-x */
-		white-space: nowrap; /* 防止换行，让子元素排成一行 */
-		/* 隐藏滚动条（可选） */
-		-webkit-overflow-scrolling: touch; /* 流畅滚动 */
-		color: rgba(255, 255, 255, 0.8);
-		font-size: 30rpx;
-		
-		.tab1-1{
-			display: inline-flex; /* 改为 inline-flex 或 inline-block */
-			flex-flow: column;
-			width: 120rpx;
-			margin-right: 25rpx;
-			position: relative;
-			padding: 5rpx 10rpx;
-			
-			.title{
-				width: 100rpx;
-				text-align: center;
-			}
-			
-			
-			.img{
-				width: 75rpx;
-				height: 75rpx;
-				position: relative;
-				
-				
-				image{
-					width: 70rpx;
-					height: 70rpx;
-					margin-top: 8rpx;
-					
-					border-radius: 45px;
-				}
-			}
-			
-			.img::after{
-				content: '';
-				width: 80rpx;
-				height: 80rpx;
-				background: url($indexImg + 'img/k18.png') no-repeat 0 0 / 100% 100%;
-				position: absolute;
-				top: 5rpx;
-				left: 50%;
-				transform: translate(-50%);
-				border-radius: 45px;
-				z-index: -1;
-			}
-		}
-		
-		.act{
-			.img::after{
-				content: '';
-				width: 80rpx;
-				height: 80rpx;
-				background: url($indexImg + 'img/k17.png') no-repeat 0 0 / 100% 100%;
-				position: absolute;
-				top: 5rpx;
-				left: 50%;
-				transform: translate(-50%);
-				border-radius: 45px;
-				z-index: -1;
-			}
-			color: #FF8E5B;
-		}
+.container {
+  // background:url($img1 + 'img/k1_2.png') no-repeat 0 0 / 100% auto,#2F2013;
+  // background-attachment: fixed;
+  min-height: 100vh;
+
+	.strange-shop-content {
+		background: linear-gradient(180deg, #fff9e7 0%, #f6f6f6 100%) !important;
+		position: relative;
+		padding-top: 70rpx;
+		margin-top: 70rpx;
+		border-radius: 40rpx 40rpx 0 0;
 	}
 	
-	.tab2-right{
-		color: #fff;
-		
-		.tab2-right1-img{
-			width: 34rpx;
-			height: 36rpx;
-		}
-	}
+  //导航栏
+  .tab1 {
+    width: 730rpx;
+    margin-left: 20rpx;
+    margin-top: 20rpx;
+    overflow-x: auto; /* 推荐明确写 overflow-x */
+    white-space: nowrap; /* 防止换行，让子元素排成一行 */
+    /* 隐藏滚动条（可选） */
+    -webkit-overflow-scrolling: touch; /* 流畅滚动 */
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 30rpx;
+    position: absolute;
+		top: -60rpx;
+		z-index: 11;
+    .tab1-1 {
+      display: inline-flex; /* 改为 inline-flex 或 inline-block */
+      flex-flow: column;
+      width: 120rpx;
+      margin-right: 25rpx;
+      position: relative;
+      padding: 5rpx 10rpx;
+
+      .title {
+        width: 100rpx;
+        text-align: center;
+        font-family: Alimama ShuHeiTi, Alimama ShuHeiTi;
+        font-weight: 700;
+        font-size: 14px;
+        color: #a19f9d;
+      }
+
+      .img {
+        width: 75rpx;
+        height: 75rpx;
+        position: relative;
+
+        image {
+          width: 70rpx;
+          height: 70rpx;
+          margin-top: 8rpx;
+
+          border-radius: 45px;
+        }
+      }
+
+      .img::after {
+        content: "";
+        width: 80rpx;
+        height: 80rpx;
+        background: url($indexImg + "img/k18.png") no-repeat 0 0 / 100% 100%;
+        position: absolute;
+        top: 5rpx;
+        left: 50%;
+        transform: translate(-50%);
+        border-radius: 45px;
+        z-index: -1;
+      }
+    }
+
+    .act {
+      .img::after {
+        content: "";
+        width: 80rpx;
+        height: 80rpx;
+        background: url($indexImg + "img/k17.png") no-repeat 0 0 / 100% 100%;
+        position: absolute;
+        top: 5rpx;
+        left: 50%;
+        transform: translate(-50%);
+        border-radius: 45px;
+        z-index: -1;
+      }
+      color: #ff8e5b;
+    }
+  }
+
+  .tab2-right {
+		font-family: Source Han Sans, Source Han Sans;
+		font-weight: 400;
+		font-size: 20rpx;
+		color: #A19F9D;
+		margin: 30rpx 20rpx 20rpx 0;
+    .tab2-right1-img {
+      width: 34rpx;
+      height: 36rpx;
+    }
+  }
 }
