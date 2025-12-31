@@ -296,21 +296,23 @@
 			login(){
 				
 				if(this.zzz){
-					this.$request({
-						url: 'mobile_login',
-						data: {
-							mobile: this.mobile,
-							code:this.code,
-							pid:this.code1,
-							device:this.platform,
-							qqopenid:this.oppenId,
-							openid:this.openid
-						},
-						success(res) {
-							uni.setStorageSync('token',res.token)
-							uni.navigateBack({delta:1})
-						}
-					})
+				this.$request({
+					url: 'mobile_login',
+					data: {
+						mobile: this.mobile,
+						code:this.code,
+						pid:this.code1,
+						device:this.platform,
+						qqopenid:this.oppenId,
+						openid:this.openid
+					},
+					success(res) {
+						uni.setStorageSync('token',res.token)
+						uni.reLaunch({
+							url: '/pages/strangeMe/strangeMe'
+						})
+					}
+				})
 				}else{
 					uni.showToast({
 						title: '请先同意用户协议和隐私政策',

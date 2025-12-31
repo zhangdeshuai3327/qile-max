@@ -3,11 +3,10 @@
 		<Header backColor="#fff" titleColor='#333' title="账号注销"></Header>
 		
 		<view class="content">
-			<!-- 警告图标 -->
-			<view class="warning-icon">
-				<view class="warning-triangle"></view>
-				<text class="warning-exclamation">!</text>
-			</view>
+		<!-- 警告图标 -->
+		<view class="warning-icon">
+			<image :src="warningIcon" mode="widthFix" class="warning-image"></image>
+		</view>
 			
 			<!-- 警告文字 -->
 			<view class="warning-text">
@@ -33,7 +32,7 @@
 	export default {
 		data() {
 			return {
-				
+				warningIcon: require('@/public/images/warning-icon.png')
 			}
 		},
 		methods: {
@@ -85,14 +84,53 @@
 </script>
 
 <style lang="scss" scoped>
+	// 覆盖 Header 导航栏返回箭头样式
+	/deep/ .u-navbar {
+		.u-icon-wrap {
+			position: relative;
+			width: 16rpx !important;
+			height: 32rpx !important;
+			
+			.u-icon {
+				display: none !important;
+			}
+			
+			&::before {
+				content: '';
+				position: absolute;
+				top: 50%;
+				left: 0;
+				width: 20rpx;
+				height: 4rpx;
+				background: #000000;
+				transform: translateY(-50%) rotate(-45deg);
+				transform-origin: left center;
+			}
+			
+			&::after {
+				content: '';
+				position: absolute;
+				top: 50%;
+				left: 0;
+				width: 20rpx;
+				height: 4rpx;
+				background: #000000;
+				transform: translateY(-50%) rotate(45deg);
+				transform-origin: left center;
+			}
+		}
+	}
+	
 	.container {
-		min-height: 100vh;
-		background-color: #fff;
+		width: 750rpx;
+		height: 1624rpx;
+		background: #F6F6F6;
+		border-radius: 0rpx 0rpx 0rpx 0rpx;
 		padding-bottom: 100rpx;
 	}
 	
 	.content {
-		padding: 80rpx 40rpx 0;
+		padding: 96rpx 40rpx 0;
 		display: flex;
 		flex-direction: column;
 		align-items: center;
@@ -101,66 +139,64 @@
 	.warning-icon {
 		width: 120rpx;
 		height: 120rpx;
-		margin-bottom: 60rpx;
-		position: relative;
+		margin-bottom: 34rpx;
 		display: flex;
 		align-items: center;
 		justify-content: center;
 	}
 	
-	.warning-triangle {
+	.warning-image {
 		width: 120rpx;
 		height: 120rpx;
-		background: #FF4444;
-		clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
-		position: absolute;
-	}
-	
-	.warning-exclamation {
-		position: relative;
-		z-index: 1;
-		color: #FFFFFF;
-		font-size: 80rpx;
-		font-weight: bold;
-		line-height: 120rpx;
 	}
 	
 	.warning-text {
-		width: 670rpx;
-		margin-bottom: 40rpx;
-		text-align: center;
-		font-size: 32rpx;
+		width: 576rpx;
+		height: 112rpx;
+		margin-bottom: 68rpx;
+		font-family: PingFang SC, PingFang SC;
 		font-weight: 500;
-		color: #333333;
-		line-height: 48rpx;
+		font-size: 32rpx;
+		color: #3D3834;
+		line-height: 56rpx;
+		text-align: center;
+		font-style: normal;
+		text-transform: none;
 	}
 	
 	.confirm-text {
-		width: 670rpx;
-		text-align: center;
+		width: 638rpx;
+		height: 80rpx;
+		font-family: PingFang SC, PingFang SC;
+		font-weight: 400;
 		font-size: 28rpx;
-		color: #999999;
-		line-height: 42rpx;
+		color: #3D3834;
+		line-height: 40rpx;
+		text-align: justify;
+		font-style: normal;
+		text-transform: none;
 	}
 	
 	.btn-wrapper {
-		position: fixed;
-		bottom: 50rpx;
-		left: 0;
-		right: 0;
+		margin-top: 758rpx;
 		display: flex;
 		justify-content: center;
 		padding: 0 40rpx;
 	}
 	
 	.confirm-btn {
-		width: 670rpx;
-		height: 94rpx;
-		background: linear-gradient(90deg, #FF6927 0%, #FF8533 100%);
-		border-radius: 47rpx;
+		width: 686rpx;
+		height: 96rpx;
+		background: linear-gradient(90deg, #FFC947 0%, #FF7029 100%);
+		border-radius: 500rpx 500rpx 500rpx 500rpx;
+		font-family: PingFang SC, PingFang SC;
+		font-weight: 400;
 		font-size: 36rpx;
-		font-weight: 500;
 		color: #FFFFFF;
+		line-height: 48rpx;
+		text-align: center;
+		font-style: normal;
+		text-transform: none;
 		box-shadow: 0 4rpx 12rpx rgba(255, 105, 39, 0.3);
 	}
 </style>
