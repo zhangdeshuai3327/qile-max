@@ -1,33 +1,25 @@
 <template>
 	<view class="container">
-		<Header backColor="#fff" titleColor='#fff' title="设置"></Header>
+		<Header backColor="#000" titleColor='#000' title="设置"></Header>
 		
 		<view @click="_A.go('packageRule/battle/battle?id=1&title=用户协议')" class="item f-j-c">
 			<view>用户协议</view>
-			<view>
-				<image :src="$indexImg('img/k90.png')" mode=""></image>
-			</view>
+			<view class="arrow-icon"></view>
 		</view>
 		
 		<view @click="_A.go('packageRule/battle/battle?id=2&title=隐私协议')" class="item f-j-c">
 			<view>隐私协议</view>
-			<view>
-				<image :src="$indexImg('img/k90.png')" mode=""></image>
-			</view>
+			<view class="arrow-icon"></view>
 		</view>
 		
 		<view @click="_A.go('packageRule/battle/battle?id=30&title=概率公正')" class="item f-j-c">
 			<view>概率公正</view>
-			<view>
-				<image :src="$indexImg('img/k90.png')" mode=""></image>
-			</view>
+			<view class="arrow-icon"></view>
 		</view>
 		
 		<view @click="_A.go('pages/strangeMe/tousu/tousu')" class="item f-j-c">
 			<view>平台投诉</view>
-			<view>
-				<image :src="$indexImg('img/k90.png')" mode=""></image>
-			</view>
+			<view class="arrow-icon"></view>
 		</view>
 
 		<!-- 退出登录 -->
@@ -102,6 +94,27 @@
 	.container{
 		padding-top: 30rpx;
 		
+		// 覆盖 Header 导航栏样式
+		::v-deep .u-navbar {
+			// 标题样式
+			.u-title {
+				font-size: 32rpx !important;
+				color: #000000 !important;
+				font-weight: 500 !important;
+			}
+			
+			// 返回箭头样式
+			.u-icon-wrap {
+				.u-icon {
+					font-size: 32rpx !important;
+					color: #000000 !important;
+					font-weight: bold !important;
+					-webkit-text-stroke: 2rpx #000000;
+					text-stroke: 2rpx #000000;
+				}
+			}
+		}
+		
 		.item{
 			padding: 0 20rpx;
 			width: 690rpx;
@@ -127,9 +140,22 @@
 				text-transform: none;
 			}
 			
-			image{
+			.arrow-icon {
 				width: 30rpx;
 				height: 30rpx;
+				position: relative;
+				
+				&::after {
+					content: '';
+					position: absolute;
+					top: 50%;
+					left: 50%;
+					width: 12rpx;
+					height: 12rpx;
+					border-top: 2rpx solid #999999;
+					border-right: 2rpx solid #999999;
+					transform: translate(-50%, -50%) rotate(45deg);
+				}
 			}
 		}
 	}
