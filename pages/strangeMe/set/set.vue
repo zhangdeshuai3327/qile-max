@@ -91,29 +91,28 @@
 
 <style lang="scss">
 	
-	.container{
-		padding-top: 30rpx;
+	// 覆盖 Header 导航栏样式 - 使用全局样式
+	/deep/ .u-navbar {
+		// 标题样式
+		.u-title {
+			font-size: 32rpx !important;
+			color: #000000 !important;
+			font-weight: 500 !important;
+		}
 		
-		// 覆盖 Header 导航栏样式
-		::v-deep .u-navbar {
-			// 标题样式
-			.u-title {
+		// 返回箭头样式
+		.u-icon-wrap {
+			.u-icon {
 				font-size: 32rpx !important;
 				color: #000000 !important;
-				font-weight: 500 !important;
-			}
-			
-			// 返回箭头样式
-			.u-icon-wrap {
-				.u-icon {
-					font-size: 32rpx !important;
-					color: #000000 !important;
-					font-weight: bold !important;
-					-webkit-text-stroke: 2rpx #000000;
-					text-stroke: 2rpx #000000;
-				}
+				font-weight: bold !important;
+				-webkit-text-stroke: 2rpx #000000;
 			}
 		}
+	}
+	
+	.container{
+		padding-top: 30rpx;
 		
 		.item{
 			padding: 0 20rpx;
