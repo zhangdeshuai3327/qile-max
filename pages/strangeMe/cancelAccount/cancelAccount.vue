@@ -61,15 +61,28 @@
 							title: '已提交注销申请',
 							icon: 'none'
 						})
-						setTimeout(() => {
-							// 注销成功后，清空用户信息并跳转到登录页
-							this.$store && this.$store.commit('deltUserInfo')
-							this._A
-								? this._A.go('pages/login/appLogin/appLogin')
-								: uni.reLaunch({
-										url: '/pages/login/appLogin/appLogin'
-									})
-						}, 1500)
+					setTimeout(() => {
+						// 注销成功后，清空用户信息并跳转到登录页
+						this.$store && this.$store.commit('deltUserInfo')
+						
+						// #ifdef MP-WEIXIN
+						// 小程序环境跳转到微信登录页
+						this._A
+							? this._A.go('pages/login/wxLogin/wxLogin')
+							: uni.reLaunch({
+									url: '/pages/login/wxLogin/wxLogin'
+								})
+						// #endif
+						
+						// #ifdef APP-PLUS
+						// App环境跳转到App登录页
+						this._A
+							? this._A.go('pages/login/appLogin/appLogin')
+							: uni.reLaunch({
+									url: '/pages/login/appLogin/appLogin'
+								})
+						// #endif
+					}, 1500)
 					},
 					fail: err => {
 						uni.showToast({
