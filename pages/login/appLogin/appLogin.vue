@@ -1,57 +1,43 @@
 <template>
 	<view class="container">
-		<Header titleColor="#fff" title="登录"></Header>
-		<Header :isBack="false">
-			<view class="f-c" style="width: 750rpx;">
-				<view @click="_A.go('',5)"  class="header-title f-c">
-					<image :src="$indexImg('img/left.png')" mode=""></image>
-				</view>
-			</view>
-		</Header>
-		
-		<view class="logo">
-			<image class="wh100" :src="$indexImg('img/logo.png')" mode=""></image>
+		<view class="title-section">
+			<view class="main-title">手机号登录</view>
+			<view class="sub-title">欢迎使用趣集,登录注册账号即可查看更多精彩</view>
 		</view>
 		
 		<view class="input_1 view_input f-c">
-			<view>+86</view>
-			<view class="img f-c mr20">
-				<image :src="$indexImg('img/k29.png')" mode=""></image>
+			<view class="country-code-wrapper">
+				<text class="country-code">+86</text>
+				<view class="arrow-icon"></view>
 			</view>
 			<input type="number" placeholder="请输入手机号" maxlength="11" @input="getmobile"
-				placeholder-style="color:'#fff'" />
+				placeholder-style="color:#999" />
 		</view>
 		<view class="input_3 view_input f-j-c">
 			<input type="number" placeholder="请输入验证码" maxlength="6" @input="getcode"
-				placeholder-style="color:'#999'" />
+				placeholder-style="color:#999" />
 			<view class="input_3_btn" :class="{'input_3_btn_1':is_send}" @click="sendyzm" :disabled="is_send">
-				{{send_btn_txt}}</view>
+				获取</view>
 		</view>
 		<view class="input_3 view_input f-j-c">
-			<input type="text" placeholder="请输入邀请码" maxlength="7" @input="getcode1"
-				placeholder-style="color:'#999'" />
+			<input type="text" placeholder="好友邀请码(选填)" maxlength="7" @input="getcode1"
+				placeholder-style="color:#999" />
 		</view>
+		
+		<view class="btn_1 f-c-c" @click="login">登录</view>
+		<view class="btn_1_1" @click="login1">本机号码一键登录</view>
+		
 		<view class="btn_5">
-			<view class="f-c mb30">
-				<view @click="zzz=!zzz" style="display: flex;align-items: center;">
+			<view class="f-c agreement-box">
+				<view @click="zzz=!zzz" class="checkbox-wrapper">
 					<image :src="$indexImg('img/k31.png')" v-if="zzz" />
 					<image :src="$indexImg('img/k30.png')" v-else />
 				</view>
-		
-				<view class="w100">
-					我已阅读并同意和
-					<text @click="_A.go('packageRule/battle/battle?id=1&title=用户协议')">《用户协议》</text><text style="color: #fff;">和</text><text @click="_A.go('packageRule/battle/battle?id=2&title=隐私政策')">《隐私政策》</text>
+				<view class="agreement-text">
+					我已阅读并同意<text class="link-text" @click="_A.go('packageRule/battle/battle?id=1&title=用户协议')">《用户协议》</text>与<text class="link-text" @click="_A.go('packageRule/battle/battle?id=2&title=隐私政策')">《用户隐私条款》</text>
 				</view>
 			</view>
 		</view>
-		
-		<view class="btn_1 f-c-c" @click="login">{{type == 0 ? '登录' : '手机号授权'}}</view>
-		<!-- <view class="btn_1_1 mt20" @click="login1">本机号码一键登录</view> -->
-		
-		<!-- <view class="wxqq">
-			<image @click="wxlogin" :src="$indexImg('img/wx.png')" mode=""></image>
-			<image @click="qqlogin" :src="$indexImg('img/qq.png')" mode=""></image>
-		</view> -->
 	</view>
 </template>
 
@@ -62,7 +48,7 @@
 				zzz: false,
 				/*当前秒数*/
 				second: 60,
-				send_btn_txt: '获取验证码',
+				send_btn_txt: '获取',
 				/*是否已发验证码*/
 				is_send: false,
 				mobile: '',
@@ -111,7 +97,7 @@
 										that.second--;
 										that.is_send = true;
 									} else {
-										that.send_btn_txt = '重新发送';
+										that.send_btn_txt = '获取';
 										that.second = 60;
 										that.is_send = false;
 										clearInterval(time);
@@ -247,22 +233,43 @@
 									  //...
 								    })
 								    .catch((err) => {
-										console.log(err);
-								      console.log("云函数报错", err)
-								      uni.showToast({
-								        title: err.errMsg,
-								        icon: "none"
-								      })
-								      this_ = this
-								      setTimeout(() => {
-								        uni.closeAuthView() //关闭一键登录弹出窗口
-								        this_.onClickMsgLogin()
-								      }, 500)
+									console.log("云函数报错", err);
+									  
+									// 正确提取错误信息
+									let errorMsg = '获取手机号失败，请重试';
+									if (err.result && err.result.message) {
+										errorMsg = err.result.message;
+									} else if (err.message) {
+										errorMsg = err.message;
+									} else if (err.errMsg) {
+										errorMsg = err.errMsg;
+									}
+									  
+									uni.showModal({
+										title: '提示',
+										content: errorMsg,
+										showCancel: false,
+										confirmText: '确定',
+										success: () => {
+											uni.closeAuthView(); //关闭一键登录弹出窗口
+										}
+									});
 								    })
 								},
 								fail(res){  // 登录失败
-									console.log(res.errCode)
-									console.log(res.errMsg)
+									console.log("一键登录失败", res);
+									
+									let errorMsg = '登录失败，请使用其他方式登录';
+									if (res.errMsg) {
+										errorMsg = res.errMsg;
+									}
+									
+									uni.showModal({
+										title: '登录失败',
+										content: errorMsg,
+										showCancel: false,
+										confirmText: '确定'
+									});
 								}
 							})
 						},
@@ -270,8 +277,18 @@
 						// 预登录失败
 						// 不显示一键登录选项（或置灰）
 					    // 根据错误信息判断失败原因，如有需要可将错误提交给统计服务器
-							console.log(res.errCode)
-							console.log(res.errMsg)
+							console.log("预登录失败", res);
+							
+							let errorMsg = '预登录失败，请检查网络后重试';
+							if (res.errMsg) {
+								errorMsg = res.errMsg;
+							}
+							
+							uni.showToast({
+								title: errorMsg,
+								icon: 'none',
+								duration: 2000
+							});
 						}
 					})
 			},
@@ -279,21 +296,23 @@
 			login(){
 				
 				if(this.zzz){
-					this.$request({
-						url: 'mobile_login',
-						data: {
-							mobile: this.mobile,
-							code:this.code,
-							pid:this.code1,
-							device:this.platform,
-							qqopenid:this.oppenId,
-							openid:this.openid
-						},
-						success(res) {
-							uni.setStorageSync('token',res.token)
-							uni.navigateBack({delta:1})
-						}
-					})
+				this.$request({
+					url: 'mobile_login',
+					data: {
+						mobile: this.mobile,
+						code:this.code,
+						pid:this.code1,
+						device:this.platform,
+						qqopenid:this.oppenId,
+						openid:this.openid
+					},
+					success(res) {
+						uni.setStorageSync('token',res.token)
+						uni.reLaunch({
+							url: '/pages/strangeMe/strangeMe'
+						})
+					}
+				})
 				}else{
 					uni.showToast({
 						title: '请先同意用户协议和隐私政策',

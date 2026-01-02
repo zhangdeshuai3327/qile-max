@@ -3,6 +3,7 @@
     "configurations" : [
         {
             "customPlaygroundType" : "device",
+            "packageName" : "uni.app.UNIBDA099F",
             "playground" : "standard",
             "type" : "uni-app:app-android"
         }
