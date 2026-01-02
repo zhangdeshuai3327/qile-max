@@ -65,9 +65,9 @@
 							// 注销成功后，清空用户信息并跳转到登录页
 							this.$store && this.$store.commit('deltUserInfo')
 							this._A
-								? this._A.go('pages/login/appLogin/appLogin')
+								? this._A.go('pages/login/wxLogin/wxLogin')
 								: uni.reLaunch({
-										url: '/pages/login/appLogin/appLogin'
+										url: '/pages/login/wxLogin/wxLogin'
 									})
 						}, 1500)
 					},
