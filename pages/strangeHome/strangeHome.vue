@@ -21,9 +21,7 @@
 					</view>
 				</view>
 			</Header>
-
-
-
+			
 			<!-- 入群组件 -->
 			<mFuli :hasDrawer="true" mainImage="join-group.png" :position="{ bottom: '14%', right: '0' }" width="200rpx"
 				height="172rpx" :zIndex="100" clickType="emit" clickEvent="openGroup" storageKey="groupDrawerOpen"
@@ -31,7 +29,7 @@
 
 			<view class="box">
 				<!-- 二级分类轮播 -->
-				<view v-if="navOneIndex != 0" class="sub-type-swiper-container">
+				<view v-if="navOneIndex != 0  && navOne[navOneIndex].title != '福袋' " class="sub-type-swiper-container">
 					<swiper class="sub-type-swiper" :indicator-dots="topTwoPages.length > 1" :autoplay="false" :circular="false"
 						indicator-color="rgba(169, 159, 157, 0.3)" indicator-active-color="#ff8e5b">
 						<swiper-item v-for="(page, pageIndex) in topTwoPages" :key="pageIndex" class="sub-type-page">
@@ -75,9 +73,8 @@
 						<!-- <image class="icon-a_3" :src="$indexImg('img/k8.png')" /> -->
 					</view>
 
-					<view v-if="navOneIndex !== 0" class="wh100 f-j-c mt20 mb20">
+					<view v-if="navOneIndex !== 0 && navOne[navOneIndex].title != '福袋' " class="wh100 f-j-c mt20 mb20">
 						<!-- 类型tab -->
-
 						<view class="tab2-right-box f-c">
 							<view class="f-c tab2-right">
 								<view @click="changePriceSort" class="tab2-right1 f-c">
@@ -102,10 +99,22 @@
 						</view>
 					</view>
 
-					<!-- 商品 -->
-					<ShopList :list="shopList" mode="home" :user-info="user_info"
-						:current-type="navOne[navOneIndex] ? navOne[navOneIndex].title : ''" price-style="home"
-						@item-click="goPath" />
+					<!-- 商品列表（非福袋分类） -->
+					<ShopList 
+						v-if="navOne[navOneIndex] && navOne[navOneIndex].title !== '福袋'"
+						:list="shopList" 
+						mode="home" 
+						:user-info="user_info"
+						:current-type="navOne[navOneIndex] ? navOne[navOneIndex].title : ''" 
+						price-style="home"
+						@item-click="goPath" 
+					/>
+					
+					<!-- 福袋列表（福袋分类） -->
+					<LuckBagList 
+						v-if="navOne[navOneIndex] && navOne[navOneIndex].title === '福袋'"
+						:auto-load="navOne[navOneIndex] && navOne[navOneIndex].title === '福袋'"
+					/>
 				</mescroll-body>
 			</view>
 		</view>
@@ -118,7 +127,7 @@
 		<indexGong ref="shop" key="indexGong-shop"></indexGong>
 		<indexGong ref="chong" key="indexGong-chong"></indexGong>
 		<Tabbar :index="0" />
-
+		
 		<!-- #ifndef MP-WEIXIN -->
 		<up-app></up-app>
 		<!-- #endif -->

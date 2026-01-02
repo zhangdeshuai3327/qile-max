@@ -1,10 +1,13 @@
-	import ShopList from '@/components/shop-list/ShopList.vue';
-	
-	var _A;
-	export default {
-		components: {
-			ShopList
-		},
+import ShopList from '@/components/shop-list/ShopList.vue';
+import LuckBagList from '@/components/luck-bag-list/LuckBagList.vue';
+
+var _A;
+
+export default {
+	components: {
+		ShopList,
+		LuckBagList
+	},
 		data() {
 			return {
 				homeT4:[
@@ -215,11 +218,17 @@
 				this.sort = this.sort == 1 ? 2 : 1
 				this.mescroll.resetUpScroll(true)
 			},
-			changeNavOneIndex(index){
-				this.navOneIndex = index
-				this.navTwo = ''
-				this.mescroll.resetUpScroll(true)
-			},
+		changeNavOneIndex(index){
+			this.navOneIndex = index
+			this.navTwo = ''
+			
+			// 如果切换到福袋tab，不触发mescroll重载
+			if(this.navOne[index] && this.navOne[index].title === '福袋') {
+				return;
+			}
+			
+			this.mescroll.resetUpScroll(true)
+		},
 			changeNavTwoIndex(index){
 				this.navTwoIndex = index
 				this.mescroll.resetUpScroll(true)
@@ -228,8 +237,14 @@
 				console.log(e)
 				this.swiperIndex = e.detail.current
 			},
-			init(page) {
-				this.$request({
+		init(page) {
+			// 如果当前是福袋tab，不加载商品数据
+			if(this.navOne && this.navOne[this.navOneIndex] && this.navOne[this.navOneIndex].title === '福袋') {
+				this.mescroll.endSuccess(0);
+				return;
+			}
+			
+			this.$request({
 					url: 'index',
 					data: {
 						sort:this.sort,
