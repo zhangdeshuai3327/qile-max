@@ -1,6 +1,6 @@
 <template>
 	<view class="container">
-		<Header :isBack="false" titleColor="#fff" title="我的"></Header>
+		<Header :isBack="false" titleColor="#fff" title=""></Header>
 		
 		
 		<!-- #ifdef MP-WEIXIN -->
@@ -10,7 +10,7 @@
 						<image :src="user_info.headimg || $indexImg('img/default_user.png')" mode=""></image>
 					</view>
 					<view class="info ml20">
-						<view>{{user_info.nickname || '用户昵称'}}</view>
+						<view class="nickname">{{user_info.nickname || '用户昵称'}}</view>
 						<view class="mt10 f-c">
 							<view class="f-c mr20">
 								<image style="width: 108rpx;height: 46rpx;" :src="$indexImg('img/k26.png')" mode=""></image>
@@ -20,11 +20,11 @@
 					</view>
 				</view>
 				<view class="right">
-					<image class="wh100" :src="$indexImg('img/right.png')" mode=""></image>
+					<u-icon name="arrow-right" color="#3D3834" size="32"></u-icon>
 				</view>
 			</view>
 		<!-- #endif -->
-		
+	
 		<!-- #ifndef MP-WEIXIN -->
 			<view @click="user_info.ID == '0' ? _A.go('pages/login/appLogin/appLogin') : _A.go('pages/strangeMe/change/change')" class="f-j-c info-box">
 				<view class="f-c">
@@ -32,7 +32,7 @@
 						<image :src="user_info.headimg || $indexImg('img/default_user.png')" mode=""></image>
 					</view>
 					<view class="info ml20">
-						<view>{{user_info.nickname || '用户昵称'}}</view>
+						<view class="nickname">{{user_info.nickname || '用户昵称'}}</view>
 						<view class="mt10 f-c">
 							<view class="f-c mr20">
 								<image style="width: 108rpx;height: 46rpx;" :src="$indexImg('img/k26.png')" mode=""></image>
@@ -42,95 +42,70 @@
 					</view>
 				</view>
 				<view class="right">
-					<image class="wh100" :src="$indexImg('img/right.png')" mode=""></image>
+					<u-icon name="arrow-right" color="#3D3834" size="32"></u-icon>
 				</view>
 			</view>
 		<!-- #endif -->
 		
 		
-		
-		<view class="quanyi f-j-c">
-			<view>
-				<view class="quanyi1">VIP专属权益</view>
-				<view>
-					<view style="display: flex;justify-content: flex-end;width: 406rpx;">
-						{{Number(user_info.consume) || 0}}/{{user_info.xia_jinyan || 0}}
-					</view>
-					<view class="quanyi1_progress mt10">
-						<view :style="{width: `${user_info.xiaofei_jindu || 0}%`}"></view>
-					</view>
-				</view>
-			</view>
-			<view @click="_A.go('pages/strangeMe/quanyi/quanyi')" class="wh100" style="display: flex;justify-content: flex-end;align-items: center;">
-				<image style="width: 200rpx;height: 68rpx;" :src="$indexImg('img/k27.png')" mode=""></image>
-			</view>
-		</view>
 		
 		<!-- #ifndef MP-WEIXIN -->
-		<view class="jin f-j-c">
-			<view @click="_A.go('pages/strangeMe/zuanshi/zuanshi')" class="jin1 f-j-c">
-				<view>
-					<view class="text1">{{user_info.yue}}</view>
-					<view class="text2">我的钻石</view>
+		<view class="middle-wrapper">
+			<view class="jin-container">
+				<view class="jin-box f-j-c">
+					<view @click="_A.go('pages/strangeMe/zuanshi/zuanshi')" class="jin-item">
+						<view class="text1">{{user_info.yue}}</view>
+						<view class="text2">钻石</view>
+					</view>
+					<view class="divider"></view>
+					<view @click="_A.go('pages/strangeMe/kajuan/kajuan')" class="jin-item">
+						<view class="text1">{{user_info.coupon_num}}</view>
+						<view class="text2">卡券</view>
+					</view>
 				</view>
-				
-				<!-- #ifndef MP-WEIXIN -->
-				<view @click.stop="_A.go('pages/strangeMe/chongzhi/chongzhi')" class="chongzhi" v-if="user_info.is_chongzhi == 1">
-					去充值
-				</view>
-				<!-- #endif -->
-				
-				
 			</view>
-			<view @click="_A.go('pages/strangeMe/kajuan/kajuan')" class="jin2 f-c">
-				<view>
-					<view class="text1">{{user_info.coupon_num}}</view>
-					<view class="text2">我的卡券</view>
-				</view>
+			<view class="quanyi" @click="_A.go('pages/strangeMe/quanyi/quanyi')">
+				<image class="quanyi-icon" src="../../public/images/vip.png" mode="aspectFit"></image>
+			</view>
+			<view class="zhanleng" @click="_A.go('packageBattleOrder/battleIndex/battleIndex')">
+				<image class="zhanleng-icon" src="../../public/images/batteroder.png" mode="aspectFit"></image>
 			</view>
 		</view>
 		<!-- #endif -->
 		
 		<!-- #ifdef MP-WEIXIN -->
-		<view class="jin f-j-c">
-			<view @click="_A.go('pages/strangeMe/zuanshi/zuanshi')" class="jin1 f-j-c">
-				<view>
-					<view class="text1">{{user_info.yue}}</view>
-					<view class="text2">我的钻石</view>
-				</view>
-				
-				<!-- #ifndef MP-WEIXIN -->
-				<view @click.stop="_A.go('pages/strangeMe/chongzhi/chongzhi')" class="chongzhi" v-if="user_info.is_chongzhi == 1">
-					去充值
-				</view>
-				<!-- #endif -->
-				
-				
-			</view>
-			<view @click="_A.go('pages/strangeMe/kajuan/kajuan')" class="jin2 f-c">
-				<view>
-					<view class="text1">{{user_info.coupon_num}}</view>
-					<view class="text2">我的卡券</view>
+		<view class="middle-wrapper">
+			<view class="jin-container">
+				<view class="jin-box f-j-c">
+					<view @click="_A.go('pages/strangeMe/zuanshi/zuanshi')" class="jin-item">
+						<view class="text1">{{user_info.yue}}</view>
+						<view class="text2">钻石</view>
+					</view>
+					<view class="divider"></view>
+					<view @click="_A.go('pages/strangeMe/kajuan/kajuan')" class="jin-item">
+						<view class="text1">{{user_info.coupon_num}}</view>
+						<view class="text2">卡券</view>
+					</view>
 				</view>
 			</view>
-		</view>
-		<!-- #endif -->
-		
-		<!-- <view @click="_A.go('pages/strangeMe/enterApp/enterApp')" class="f-c-c mb20">
-			<image style="width: 690rpx;height: 190rpx;" :src="$indexImg('img/k104.png')" mode=""></image>
-		</view> -->
-		<!-- #ifdef MP-WEIXIN -->
-		<view @click="_A.go('pages/strangeMe/enterApp/enterApp')" class="f-c-c mb20">
-			<image style="width: 690rpx;height: 190rpx;" :src="$indexImg('img/k104.png')" mode=""></image>
+			<view class="quanyi" @click="_A.go('pages/strangeMe/quanyi/quanyi')">
+				<image class="quanyi-icon" src="../../public/images/vip.png" mode="aspectFit"></image>
+			</view>
+			<view class="zhanleng" @click="_A.go('packageBattleOrder/battleIndex/battleIndex')">
+				<image class="zhanleng-icon" src="../../public/images/batteroder.png" mode="aspectFit"></image>
+			</view>
 		</view>
 		<!-- #endif -->
 		
 		<view class="bottom1">
-			<view class="ml30 title mt30">我的订单</view>
+			<view class="title mt30" style="margin-left: 72rpx;">我的订单</view>
 			<view class="bottom-nav">
-				<view @click="_A.go(item.path)" class="bottom-nav-1" v-for="(item,index) in bottomList1" :key="index">
+				<view @click="_A.go(item.path)" class="bottom-nav-1" :class="{'ml-cart': index === 3}" v-for="(item,index) in bottomList1" :key="index">
 					<view>
-						<image lazy-load="" :src="$indexImg(item.img)" mode=""></image>
+						<image v-if="index === 0" src="../../public/images/tobeshipped.png" mode="aspectFit"></image>
+						<image v-else-if="index === 1" src="../../public/images/tobegetted.png" mode="aspectFit"></image>
+						<image v-else-if="index === 2" src="../../public/images/finished.png" mode="aspectFit"></image>
+						<image v-else-if="index === 3" src="../../public/images/shoopingcart.png" mode="aspectFit"></image>
 					</view>
 					<view>
 						{{item.title}}
@@ -139,73 +114,79 @@
 			</view>
 		</view>
 		
+		<view @click="_A.go('pages/strangeMe/enterApp/enterApp')" class="ad-banner">
+			<image class="ad-image" :src="$indexImg('img/k104.png')" mode=""></image>
+		</view>
+		
 		<view class="bottom2">
-			<view class="bottom-nav">
+			<view class="vertical-nav">
 			  <view 
 			    v-for="(item, index) in bottomList2" 
 			    :key="index"
-			    class="bottom-nav-1"
+			    class="nav-item-vertical"
 			  >
-			  
-			  
-			  <!-- #ifndef MP-WEIXIN -->
-			  <!-- 情况2：如果是“兑换码”，弹出弹窗 -->
-			  <view 
-			    v-if="item.title == '客服中心'" 
-			    @click="kefu"
-			    class="nav-item"
-			  >
-			    <view class="f-c-c">
-			    					  <image :src="$indexImg(item.img)" mode="aspectFit"></image>
+			    <!-- #ifndef MP-WEIXIN -->
+			    <view 
+			      v-if="item.title == '客服中心'" 
+			      @click="kefu"
+			      class="nav-content"
+			    >
+			      <image v-if="index === 0" src="../../public/images/invent.png" mode="aspectFit"></image>
+			      <image v-else-if="index === 1" src="../../public/images/switch.png" mode="aspectFit"></image>
+			      <image v-else-if="index === 2" src="../../public/images/address.png" mode="aspectFit"></image>
+			      <image v-else-if="index === 3" src="../../public/images/servicecenter.png" mode="aspectFit"></image>
+			      <image v-else-if="index === 4" src="../../public/images/setting.png" mode="aspectFit"></image>
+			      <view class="nav-title">{{ item.title }}</view>
+			      <u-icon name="arrow-right" color="#3D3834" size="32"></u-icon>
 			    </view>
-			    <view class="title1">{{ item.title }}</view>
-			  </view>
-			  <!-- #endif -->
-			  
-			   <!-- #ifdef MP-WEIXIN -->
-			   <button 
-			   style="background-color: #00000000;"
-			     v-if="item.title == '客服中心'" 
-			     open-type="contact" 
-			     class="contact-button"
-			   >
-			     <view class="f-c-c">
-			     					  <image :src="$indexImg(item.img)" mode="aspectFit"></image>
-			     </view>
-			     <view class="title1">{{ item.title }}</view>
-			   </button>
-			   <!-- #endif -->
-				
-			    <!-- 情况2：如果是“兑换码”，弹出弹窗 -->
+			    <!-- #endif -->
+			    
+			    <!-- #ifdef MP-WEIXIN -->
+			    <button 
+			      v-if="item.title == '客服中心'" 
+			      open-type="contact" 
+			      class="nav-content nav-button"
+			    >
+			      <image v-if="index === 0" src="../../public/images/invent.png" mode="aspectFit"></image>
+			      <image v-else-if="index === 1" src="../../public/images/switch.png" mode="aspectFit"></image>
+			      <image v-else-if="index === 2" src="../../public/images/address.png" mode="aspectFit"></image>
+			      <image v-else-if="index === 3" src="../../public/images/servicecenter.png" mode="aspectFit"></image>
+			      <image v-else-if="index === 4" src="../../public/images/setting.png" mode="aspectFit"></image>
+			      <view class="nav-title">{{ item.title }}</view>
+			      <u-icon name="arrow-right" color="#3D3834" size="32"></u-icon>
+			    </button>
+			    <!-- #endif -->
+			    
 			    <view 
 			      v-else-if="item.title == '兑换码'" 
 			      @click="$refs.duihuanPop.open()"
-			      class="nav-item"
+			      class="nav-content"
 			    >
-			      <view class="f-c-c">
-			      					  <image :src="$indexImg(item.img)" mode="aspectFit"></image>
-			      </view>
-			      <view class="title1">{{ item.title }}</view>
+			      <image v-if="index === 0" src="../../public/images/invent.png" mode="aspectFit"></image>
+			      <image v-else-if="index === 1" src="../../public/images/switch.png" mode="aspectFit"></image>
+			      <image v-else-if="index === 2" src="../../public/images/address.png" mode="aspectFit"></image>
+			      <image v-else-if="index === 3" src="../../public/images/servicecenter.png" mode="aspectFit"></image>
+			      <image v-else-if="index === 4" src="../../public/images/setting.png" mode="aspectFit"></image>
+			      <view class="nav-title">{{ item.title }}</view>
+			      <u-icon name="arrow-right" color="#3D3834" size="32"></u-icon>
 			    </view>
-			
-			    <!-- 情况3：其他项，正常跳转 -->
+			    
 			    <view 
 			      v-else 
 			      @click="_A.go(item.path)" 
-			      class="nav-item"
+			      class="nav-content"
 			    >
-			      <view class="f-c-c">
-					  <image :src="$indexImg(item.img)" mode="aspectFit"></image>
-				  </view>
-			      <view class="title1">{{ item.title }}</view>
+			      <image v-if="index === 0" src="../../public/images/invent.png" mode="aspectFit"></image>
+			      <image v-else-if="index === 1" src="../../public/images/switch.png" mode="aspectFit"></image>
+			      <image v-else-if="index === 2" src="../../public/images/address.png" mode="aspectFit"></image>
+			      <image v-else-if="index === 3" src="../../public/images/servicecenter.png" mode="aspectFit"></image>
+			      <image v-else-if="index === 4" src="../../public/images/setting.png" mode="aspectFit"></image>
+			      <view class="nav-title">{{ item.title }}</view>
+			      <u-icon name="arrow-right" color="#3D3834" size="32"></u-icon>
 			    </view>
 			  </view>
 			</view>
 		</view>
-		
-		<!-- #ifndef MP-WEIXIN -->
-		<view class="btn f-c-c" @click="tuichu">注销登录</view>
-		<!-- #endif -->
 		
 		<uni-popup ref="duihuanPop" type="center">
 			<view>
@@ -229,9 +210,10 @@
 				duihuanma:'',
 				user_info:{},
 				bottomList1:[
-					{title:'待发货',img:'img/me1.png',path:'pages/strangeMe/order/order?type=0'},
-					{title:'待收货',img:'img/me2.png',path:'pages/strangeMe/order/order?type=1'},
-					{title:'已完成',img:'img/me3.png',path:'pages/strangeMe/order/order?type=2'}
+					{title:'待发货',path:'pages/strangeMe/order/order?type=0'},
+					{title:'待收货',path:'pages/strangeMe/order/order?type=1'},
+					{title:'已完成',path:'pages/strangeMe/order/order?type=2'},
+					{title:'购物车',path:'pages/strangeWarehouse/gouwu/gouwu'}
 				],
 				bottomList2:[]
 			}
@@ -245,9 +227,7 @@
 					
 					if(res.userinfo.is_fenxiang == 1){
 						this.bottomList2 = [
-							{title:'战令',img:'img/me4.png',path:'packageBattleOrder/battleIndex/battleIndex'},
-							{title:'邀请好友',img:'img/me5.png',path:'packageInviteFriend/InviteFriend/InviteFriend'},
-							{title:'购物车',img:'img/me6.png',path:'pages/strangeWarehouse/gouwu/gouwu'},
+							{title:'邀请好友',img:'../../public/images/invent.png',isLocal:true,path:'packageInviteFriend/InviteFriend/InviteFriend'},
 							{title:'兑换码',img:'img/me7.png'},
 							{title:'收货地址',img:'img/me8.png',path:'pages/strangeMe/address/address'},
 							{title:'客服中心',img:'img/me9.png'},
@@ -255,8 +235,7 @@
 						]
 					}else{
 						this.bottomList2 = [
-							{title:'战令',img:'img/me4.png',path:'packageBattleOrder/battleIndex/battleIndex'},
-							{title:'购物车',img:'img/me6.png',path:'pages/strangeWarehouse/gouwu/gouwu'},
+							{title:'邀请好友',img:'../../public/images/invent.png',isLocal:true,path:'packageInviteFriend/InviteFriend/InviteFriend'},
 							{title:'兑换码',img:'img/me7.png'},
 							{title:'收货地址',img:'img/me8.png',path:'pages/strangeMe/address/address'},
 							{title:'客服中心',img:'img/me9.png'},
@@ -295,9 +274,7 @@
 											
 											if(res.userinfo.is_fenxiang == 1){
 												_this.bottomList2 = [
-													{title:'战令',img:'img/me4.png',path:'packageBattleOrder/battleIndex/battleIndex'},
-													{title:'邀请好友',img:'img/me5.png',path:'packageInviteFriend/InviteFriend/InviteFriend'},
-													{title:'购物车',img:'img/me6.png',path:'pages/strangeWarehouse/gouwu/gouwu'},
+													{title:'邀请好友',img:'../../public/images/invent.png',isLocal:true,path:'packageInviteFriend/InviteFriend/InviteFriend'},
 													{title:'兑换码',img:'img/me7.png'},
 													{title:'收货地址',img:'img/me8.png',path:'pages/strangeMe/address/address'},
 													{title:'客服中心',img:'img/me9.png'},
@@ -305,8 +282,7 @@
 												]
 											}else{
 												_this.bottomList2 = [
-													{title:'战令',img:'img/me4.png',path:'packageBattleOrder/battleIndex/battleIndex'},
-													{title:'购物车',img:'img/me6.png',path:'pages/strangeWarehouse/gouwu/gouwu'},
+													{title:'邀请好友',img:'../../public/images/invent.png',isLocal:true,path:'packageInviteFriend/InviteFriend/InviteFriend'},
 													{title:'兑换码',img:'img/me7.png'},
 													{title:'收货地址',img:'img/me8.png',path:'pages/strangeMe/address/address'},
 													{title:'客服中心',img:'img/me9.png'},
