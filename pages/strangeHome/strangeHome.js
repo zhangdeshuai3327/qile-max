@@ -16,35 +16,24 @@ export default {
 					{id: 3,title:'领优惠券',path:'',img:'img/home-t4-3.png'},
 					{id: 4,title:'周签到',path:'',img:'img/home-t4-4.png'},
 				],
-				topOne: [
-					{id: 1,title:'无限赏',path:'pages/strangeHome/moreList/moreList?title=无限赏&img=5',img:'img/k2.png'},
-					{id: 2,title:'一番赏',path:'pages/strangeHome/moreList/moreList?title=一番赏&img=3',img:'img/k3.png'},
-				],
-				// /packageButt/butt/butt?good_id=1
-				topTwo: [
-					{id: 1,title:'对对碰',img:'img/k4.png',path:'pages/strangeHome/moreList/moreList?title=对对碰&img=6'},
-					{id: 2,title:'奇乐塔',img:'img/k5.png',path:'pages/strangeHome/moreList/moreList?title=奇乐塔&img=9'},
-					{id: 3,title:'福袋',img:'img/k6.png',path:'packageLuckybag/bagIndex/bagIndex'},
-					{id: 4,title:'模玩',img:'img/k4.png',path:'pages/strangeHome/moreList/moreList?title=模玩&img=7'},
-					{id: 5,title:'模玩',img:'img/k5.png',path:'pages/strangeHome/moreList/moreList?title=模玩&img=8'},
-					{id: 6,title:'模玩',img:'img/k6.png',path:'pages/strangeHome/moreList/moreList?title=模玩&img=9'},
-					{id: 7,title:'模玩',img:'img/k4.png',path:'pages/strangeHome/moreList/moreList?title=模玩&img=10'},
-					{id: 8,title:'模玩',img:'img/k5.png',path:'pages/strangeHome/moreList/moreList?title=模玩&img=11'},
-					{id: 9,title:'模玩',img:'img/k6.png',path:'pages/strangeHome/moreList/moreList?title=模玩&img=12'},
-					{id: 10,title:'模玩',img:'img/k4.png',path:'pages/strangeHome/moreList/moreList?title=模玩&img=13'},
-					{id: 11,title:'鬼灭之刃',img:'img/k5.png',path:'pages/strangeHome/moreList/moreList?title=鬼灭之刃&img=14'},
-					{id: 12,title:'模玩',img:'img/k6.png',path:'pages/strangeHome/moreList/moreList?title=模玩&img=15'},
-				],
-				navOne:'',
-				navTwo:[{id:'',title:'全部'}],
+				// 所有分类数据（包含子分类）
+				allTypes: [],
+				// 当前显示的一级导航
+				navOne: [],
+				// 当前显示的二级分类
+				navTwo: [{id:'',title:'全部'}],
+				// 商品列表
 				shopList:[],
+				// 一级导航索引
 				navOneIndex:0,
+				// 二级分类索引
 				navTwoIndex:0,
 				swiperIndex:0,
 				swiperKey:0,
 				swiperImage:[],
 				ruleText:'',
-				sort:'',
+				// 排序方式: 1=24h热度降序, 2=24h热度升序, 3=价格降序, 4=价格升序
+				sort:1,
 				platform:0,
 				user_info:'',
 				groupImg:''
@@ -55,8 +44,10 @@ export default {
 			topTwoPages() {
 				const pageSize = 10;
 				const pages = [];
-				for (let i = 0; i < this.topTwo.length; i += pageSize) {
-					pages.push(this.topTwo.slice(i, i + pageSize));
+				// 使用当前分类的子分类数据
+				const currentChildren = this.getCurrentChildren();
+				for (let i = 0; i < currentChildren.length; i += pageSize) {
+					pages.push(currentChildren.slice(i, i + pageSize));
 				}
 				return pages;
 			}
@@ -173,9 +164,35 @@ export default {
 			}
 		},
 		methods: {
+			// 获取当前一级分类的子分类列表
+			getCurrentChildren() {
+				if (!this.allTypes || !this.allTypes.length || !this.navOne[this.navOneIndex]) {
+					return [];
+				}
+				const currentType = this.allTypes.find(
+					type => type.type_id === this.navOne[this.navOneIndex].type_id
+				);
+				return currentType?.children || [];
+			},
+			
+			// 根据子分类数据生成navTwo
+			generateNavTwo(children) {
+				// 重置为全部
+				this.navTwo = [{id:'',title:'全部'}];
+				if (children && children.length > 0) {
+					this.navTwo.push(...children);
+				}
+			},
+			
 			onClickTopTwo(item) {
-				if(item.path) {
-					this._A.go(item.path)
+				console.log('item',item)
+				console.log('this.navTwo',this.navTwo)
+				// 点击二级分类，更新navTwoIndex并重新加载数据
+				const index = this.navTwo.findIndex(nav => nav.id === item.id);
+				
+				if (index !== -1) {
+					this.navTwoIndex = index;
+					this.mescroll.resetUpScroll(true);
 				}
 			},
 			onClickTop4(item, index){
@@ -219,15 +236,22 @@ export default {
 				this.mescroll.resetUpScroll(true)
 			},
 		changeNavOneIndex(index){
-			this.navOneIndex = index
-			this.navTwo = ''
+			this.navOneIndex = index;
+			this.navTwoIndex = 0; // 重置二级分类索引
 			
 			// 如果切换到福袋tab，不触发mescroll重载
 			if(this.navOne[index] && this.navOne[index].title === '福袋') {
+				// 福袋分类也需要更新navTwo
+				const currentChildren = this.getCurrentChildren();
+				this.generateNavTwo(currentChildren);
 				return;
 			}
 			
-			this.mescroll.resetUpScroll(true)
+			// 更新二级分类数据
+			const currentChildren = this.getCurrentChildren();
+			this.generateNavTwo(currentChildren);
+			
+			this.mescroll.resetUpScroll(true);
 		},
 			changeNavTwoIndex(index){
 				this.navTwoIndex = index
@@ -244,32 +268,60 @@ export default {
 				return;
 			}
 			
+			// 获取当前选中的type_id和cate_id
+			const currentTypeId = this.navOne[this.navOneIndex]?.type_id || 5; // 默认推荐
+			const currentCateId = this.navTwo[this.navTwoIndex]?.id || '';
+			
 			this.$request({
 					url: 'index',
 					data: {
-						sort:this.sort,
-						type_id:this.navOne ? this.navOne[this.navOneIndex].type_id : '',
-						cate_id:this.navTwo ? this.navTwo[this.navTwoIndex].id : '',
-						platform:this.platform,
-						page:page.num
+						sort: this.sort,
+						type_id: currentTypeId,
+						cate_id: currentCateId,
+						platform: this.platform,
+						page: page.num
 					},
 					success: res => {
-						res?.type?.unshift({title: "推荐",type_id: 0});
-						this.navOne = res.type
-						this.groupImg = res.imgurl
-						this.ruleText = res.news.content;
-						this.swiperImage = res.advert;
-						
-						if(page.num == 1){
-							this.navTwo = [{id:'',title:'全部'}]
-							this.shopList = res.data.list
-							this.navTwo.push(...res.cate)
-						}else{
-							this.shopList.push(...res.data.list)
+						// 首次加载时，处理分类数据
+						if (page.num == 1) {
+							// 保存完整的type数据（包含children）
+							this.allTypes = res.type || [];
+							
+							// 添加"推荐"到导航
+							const navOneData = res.type ? [...res.type] : [];
+							if (navOneData.length > 0 && navOneData[0].title !== '推荐') {
+								navOneData.unshift({
+									title: "推荐",
+									type_id: 5,
+									type_code: "RECOMMEND",
+									children: []
+								});
+								// 同步到allTypes
+								this.allTypes = navOneData;
+							}
+							this.navOne = navOneData;
+							
+							// 其他数据
+							this.groupImg = res.imgurl || '';
+							this.ruleText = res.news?.content || '';
+							this.swiperImage = res.advert || [];
+							
+							// 根据返回的cate字段更新二级分类
+							// cate是当前type_id对应的子分类列表
+							this.navTwo = [{id:'',title:'全部'}];
+							if (res.cate && res.cate.length > 0) {
+								this.navTwo.push(...res.cate);
+							}
+							
+							// 重置商品列表
+							this.shopList = res.data?.list || [];
+						} else {
+							// 翻页时追加数据
+							this.shopList.push(...(res.data?.list || []));
 						}
 						
-						this.mescroll.endBySize(res.data.list.length, res.data.count)
-						
+						// 结束加载
+						this.mescroll.endBySize(res.data?.list?.length || 0, res.data?.count || 0);
 					}
 				})
 			},

@@ -28,20 +28,23 @@
 				@openGroup="$refs.groupPop.open(groupImg)" />
 
 			<view class="box">
-				<!-- 二级分类轮播 -->
-				<view v-if="navOneIndex != 0  && navOne[navOneIndex].title != '福袋' " class="sub-type-swiper-container">
-					<swiper class="sub-type-swiper" :indicator-dots="topTwoPages.length > 1" :autoplay="false" :circular="false"
-						indicator-color="rgba(169, 159, 157, 0.3)" indicator-active-color="#ff8e5b">
-						<swiper-item v-for="(page, pageIndex) in topTwoPages" :key="pageIndex" class="sub-type-page">
-							<view class="sub-type-box">
-								<view v-for="(item, index) in page" :key="index" class="sub-type-item" @click="onClickTopTwo(item)">
-									<image class="sub-type-img" :src="$indexImg(item.img)" mode="aspectFit"></image>
-									<view class="type-item-title">{{ item.title }}</view>
-								</view>
+			<!-- 二级分类轮播 -->
+			<view v-if="navOneIndex != 0  && navOne[navOneIndex].title != '福袋' " class="sub-type-swiper-container">
+				<swiper :class="{'sub-type-swiper-line' : topTwoPages.length <= 5 , 'sub-type-swiper':true }" :indicator-dots="topTwoPages.length > 1" :autoplay="false" :circular="false"
+					indicator-color="rgba(169, 159, 157, 0.3)" indicator-active-color="#ff8e5b">
+					<swiper-item v-for="(page, pageIndex) in topTwoPages" :key="pageIndex" class="sub-type-page">
+						<view class="sub-type-box">
+							<view v-for="(item, index) in page" :key="item.id || index" 
+								class="sub-type-item" 
+								:class="{ 'active': navTwo[navTwoIndex] && navTwo[navTwoIndex].id === item.id }"
+								@click="onClickTopTwo(item)">
+								<image v-if="item.imgurl" class="sub-type-img" :src="item.imgurl" mode="aspectFit"></image>
+								<view class="type-item-title">{{ item.title }}</view>
 							</view>
-						</swiper-item>
-					</swiper>
-				</view>
+						</view>
+					</swiper-item>
+				</swiper>
+			</view>
 				<mescroll-body @init="mescrollInit" @down="downCallback" @up="init">
 
 					<view class="f-j-c home-top4" v-if="navOneIndex == 0">
