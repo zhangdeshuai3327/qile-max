@@ -37,7 +37,7 @@
 							<view v-for="(item, index) in page" :key="item.id || index" 
 								class="sub-type-item" 
 								:class="{ 'active': navTwo[navTwoIndex] && navTwo[navTwoIndex].id === item.id }"
-								@click="onClickTopTwo(item)">
+								@click="onClickTopTwo(page[index])">
 								<image v-if="item.imgurl" class="sub-type-img" :src="item.imgurl" mode="aspectFit"></image>
 								<view class="type-item-title">{{ item.title }}</view>
 							</view>
