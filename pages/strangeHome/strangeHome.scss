@@ -178,17 +178,13 @@
         border-radius: 8rpx 8rpx 8rpx 8rpx;
       }
     }
-
+    .sort-box{
+      justify-content: flex-end;
+    }
     .tab2-right-box {
-      width: 256rpx;
       height: 60rpx;
       color: #a19f9d;
-      // background: linear-gradient( 90deg, rgba(47,32,19,0) 0%, #2F2013 32%, #2F2013 98%);
-      position: absolute;
-      right: -20rpx;
       .tab2-right {
-        margin-left: 65rpx;
-
         .tab2-right1-img {
           width: 34rpx;
           height: 36rpx;

@@ -125,6 +125,9 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+.shop-item:first-child {
+	margin-top: 14rpx;
+}
 .shop-item {
 	width: 336rpx;
 	padding-bottom: 20rpx;

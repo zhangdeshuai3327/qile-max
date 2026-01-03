@@ -76,9 +76,8 @@
 						<!-- <image class="icon-a_3" :src="$indexImg('img/k8.png')" /> -->
 					</view>
 
-					<view v-if="navOneIndex !== 0 && navOne[navOneIndex].title != '福袋' " class="wh100 f-j-c mt20 mb20">
 						<!-- 类型tab -->
-						<view class="tab2-right-box f-c">
+						<view v-if="navOneIndex !== 0 && navOne[navOneIndex].title != '福袋' " class=" wh100 f-j-c sort-box tab2-right-box f-c">
 							<view class="f-c tab2-right">
 								<view @click="changePriceSort" class="tab2-right1 f-c">
 									<view>价格</view>
@@ -100,8 +99,6 @@
 								</view>
 							</view>
 						</view>
-					</view>
-
 					<!-- 商品列表（非福袋分类） -->
 					<ShopList 
 						v-if="navOne[navOneIndex] && navOne[navOneIndex].title !== '福袋'"
