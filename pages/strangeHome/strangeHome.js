@@ -49,6 +49,7 @@ export default {
 				for (let i = 0; i < currentChildren.length; i += pageSize) {
 					pages.push(currentChildren.slice(i, i + pageSize));
 				}
+				console.log('pages', pages)
 				return pages;
 			}
 		},
