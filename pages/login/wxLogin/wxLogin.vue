@@ -88,38 +88,72 @@ export default {
 		},
 
 
-		/**
-			@desc: 获取手机加密信息
-		*/
-		getPhone(e) {
-			// #ifdef MP-WEIXIN
-			console.log(e);
-			if (e.type == "getphonenumber") {
-				let data = e.detail;
-				if (data.encryptedData && data.iv && data.code) {
-					Object.keys(this.phoneObj).forEach(key => {
-						this.phoneObj[key] = data[key]
-					})
-					this.$request({
-						url: 'wx_and_mobile',
-						token: true,
-						data: {
-							phoneCode: this.phoneObj.code,
-							...this.params,
-							token: uni.getStorageSync('token')
-						},
-						success: res => {
-							uni.setStorageSync('token', res.token)
-							console.log(res);
-							this._A.toast('登录成功', 'none', () => {
-								this._A.go('pages/strangeMe/strangeMe', 4)
-							})
-						}
+	/**
+		@desc: 获取手机加密信息
+	*/
+	getPhone(e) {
+		// #ifdef MP-WEIXIN
+		console.log('getPhone事件:', e);
+		
+		// 检查事件类型
+		if (e.type != "getphonenumber") {
+			return;
+		}
+		
+		let data = e.detail;
+		
+		// 检查是否获取失败
+		if (data.errMsg && data.errMsg.indexOf('fail') !== -1) {
+			console.error('获取手机号失败:', data);
+			
+			// 用户拒绝授权
+			if (data.errMsg.indexOf('cancel') !== -1 || data.errMsg.indexOf('deny') !== -1) {
+				this._A.toast('您已取消授权，无法登录');
+				return;
+			}
+			
+			// errorCode:-10000 或系统错误 - 仅提示错误
+			uni.showModal({
+				title: '获取手机号失败',
+				content: '小程序暂不支持一键获取手机号，请稍后重试或联系客服',
+				showCancel: false,
+				confirmText: '确定'
+			});
+			return;
+		}
+		
+		// 成功获取到加密数据
+		if (data.encryptedData && data.iv && data.code) {
+			Object.keys(this.phoneObj).forEach(key => {
+				this.phoneObj[key] = data[key]
+			})
+			this.$request({
+				url: 'wx_and_mobile',
+				token: true,
+				data: {
+					phoneCode: this.phoneObj.code,
+					...this.params,
+					token: uni.getStorageSync('token')
+				},
+				success: res => {
+					uni.setStorageSync('token', res.token)
+					console.log(res);
+					this._A.toast('登录成功', 'none', () => {
+						this._A.go('pages/strangeMe/strangeMe', 4)
 					})
 				}
-			}
-			// #endif
-		},
+			})
+		} else {
+			// 数据不完整
+			uni.showModal({
+				title: '获取手机号失败',
+				content: '获取手机号数据失败，请稍后重试或联系客服',
+				showCancel: false,
+				confirmText: '确定'
+			});
+		}
+		// #endif
+	},
 
 
 		/**

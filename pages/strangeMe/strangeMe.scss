@@ -2,6 +2,7 @@
 	// background:url($img1 + 'img/k1_1.png') no-repeat 0 0 / 100% auto,#2F2013;
 	// background-attachment: fixed;
 	min-height: 100vh;
+	background: linear-gradient(180deg, #FFD88A 0%, #FFEDBE 30%, #F5F5F5 60%, #FFFFFF 100%);
 	
 	.info-box{
 		width: 690rpx;
@@ -22,123 +23,126 @@
 		
 		.info{
 			color: #fff;
-		}
-		
-		.right{
-			width: 58rpx;
-			height: 58rpx;
-		}
-	}
-	
-	.quanyi{
-		width: 690rpx;
-		margin: 20rpx auto 0;
-		height: 148rpx;
-		padding: 10rpx 20rpx 10rpx;
-		background:url($img1 + 'img/k25.png') no-repeat 0 0 / 100% 100%;
-		
-		.quanyi1{
-			font-family: Source Han Sans CN, Source Han Sans CN;
-			font-weight: 700;
-			font-size: 35rpx;
-			color: #231F1C;
-			line-height: 48rpx;
-			text-align: left;
-			font-style: normal;
-			text-transform: none;
-		}
-		
-		.quanyi1_progress{
-			width: 406rpx;
-			height: 16rpx;
-			background: rgba(#FF605A, 0.2);
-			border-radius: 16rpx;
-			border: 2rpx solid #211C1B;
 			
-			view {
-				max-width: 100%;
-				height: 16rpx;
-				background: #FF6927;
-				border-radius: 16rpx 16rpx 16rpx 16rpx;
-				
-			}
-		}
-	}
-	
-	.jin{
-		width: 690rpx;
-		margin: 30rpx auto 30rpx;
-		
-		.text1{
-			font-family: Helvetica, Helvetica;
-			font-weight: normal;
-			font-weight: 600;
-			font-size: 32rpx;
-			color: #965538;
-			line-height: 44rpx;
-			text-align: left;
-			font-style: normal;
-			text-transform: none;
-		}
-		
-		.text2{
-			font-family: Source Han Sans CN, Source Han Sans CN;
-			font-weight: 400;
-			font-size: 24rpx;
-			color: #965538;
-			line-height: 36rpx;
-			text-align: left;
-			font-style: normal;
-			text-transform: none;
-		}
-		
-		.jin1{
-			width: 336rpx;
-			height: 150rpx;
-			background: #FFEFD4;
-			border-radius: 16rpx 16rpx 16rpx 16rpx;
-			border: 2rpx solid #965538;
-			padding: 0 20rpx;
-			
-			.chongzhi{
-				width: 124rpx;
-				height: 52rpx;
-				background: #FF6927;
-				border-radius: 2058rpx 2058rpx 2058rpx 2058rpx;
-				border: 2rpx solid #965538;
-				font-family: Source Han Sans CN, Source Han Sans CN;
-				font-weight: 400;
-				font-size: 24rpx;
-				color: #FFFFFF;
-				line-height: 46rpx;
+			.nickname{
+				font-family: Source Han Sans, Source Han Sans;
+				font-weight: 500;
+				font-size: 40rpx;
+				color: #3D3834;
+				line-height: 54rpx;
 				text-align: left;
 				font-style: normal;
 				text-transform: none;
-				text-align: center;
 			}
 		}
 		
-		.jin2{
-			padding: 0 20rpx;
+		.right{
+			display: flex;
+			align-items: center;
+			justify-content: center;
+		}
+	}
+	
+	.middle-wrapper{
+		width: 690rpx;
+		margin: 30rpx auto 20rpx;
+		display: flex;
+		align-items: center;
+		gap: 16rpx;
+	}
+	
+	.quanyi{
+		width: 160rpx;
+		height: 160rpx;
+		flex-shrink: 0;
+		border-radius: 24rpx;
+		overflow: hidden;
+		
+		.quanyi-icon{
+			width: 100%;
+			height: 100%;
+		}
+	}
+	
+	.zhanleng{
+		width: 160rpx;
+		height: 160rpx;
+		flex-shrink: 0;
+		border-radius: 24rpx;
+		overflow: hidden;
+		
+		.zhanleng-icon{
+			width: 100%;
+			height: 100%;
+		}
+	}
+	
+	.jin-container{
+		position: relative;
+		
+		.jin-box{
 			width: 336rpx;
-			height: 150rpx;
-			background: url($indexImg + 'img/k28.png') no-repeat 0 0 / 100% 100%;
+			height: 160rpx;
+			background: #FFFEF0;
+			box-shadow: 0rpx 4rpx 12rpx 0rpx rgba(175,160,130,0.48);
+			border-radius: 24rpx 24rpx 24rpx 24rpx;
+			padding: 0 20rpx;
+			
+			.jin-item{
+				flex: 1;
+				display: flex;
+				flex-direction: column;
+				justify-content: center;
+				align-items: center;
+				
+				.text1{
+					font-family: Helvetica, Helvetica;
+					font-weight: 600;
+					font-size: 32rpx;
+					color: #965538;
+					line-height: 44rpx;
+					text-align: center;
+					font-style: normal;
+					text-transform: none;
+				}
+				
+				.text2{
+					font-family: Source Han Sans CN, Source Han Sans CN;
+					font-weight: 400;
+					font-size: 24rpx;
+					color: #965538;
+					line-height: 36rpx;
+					text-align: center;
+					font-style: normal;
+					text-transform: none;
+					margin-top: 8rpx;
+				}
+			}
+			
+			.divider{
+				width: 2rpx;
+				height: 80rpx;
+				background: rgba(150, 85, 56, 0.2);
+			}
 		}
 	}
 	
 	.bottom1{
 		width: 690rpx;
-		margin: 0 auto;
-		background: #FFFCF8;
-		border-radius: 16rpx 16rpx 16rpx 16rpx;
-		border: 2rpx solid #965538;
+		height: 252rpx;
+		margin: 0 auto 20rpx;
+		background: #FFFFFF;
+		box-shadow: 0rpx 2rpx 12rpx 0rpx rgba(255,230,176,0.3);
+		border-radius: 24rpx 24rpx 24rpx 24rpx;
 		
 		.title{
-			font-family: Source Han Sans CN, Source Han Sans CN;
+			width: 128rpx;
+			height: 46rpx;
+			font-family: Source Han Sans-Bold, Source Han Sans;
 			font-weight: 700;
 			font-size: 32rpx;
-			color: #965538;
-			line-height: 48rpx;
+			color: #3D3834;
+			line-height: 46rpx;
 			text-align: left;
 			font-style: normal;
 			text-transform: none;
@@ -151,7 +155,8 @@
 		height: 82rpx;
 		background: #FF6927;
 		border-radius: 1076rpx 1076rpx 1076rpx 1076rpx;
-		border: 2rpx solid #965538;
+		border: none;
+		box-shadow: 0rpx 4rpx 12rpx 0rpx rgba(255, 105, 39, 0.3);
 		font-family: Source Han Sans CN, Source Han Sans CN;
 		font-weight: 500;
 		font-size: 32rpx;
@@ -162,37 +167,102 @@
 		text-transform: none;
 	}
 	
-	.bottom2{
-		margin: 30rpx auto;
+	.ad-banner{
 		width: 690rpx;
-		background: #FFFCF8;
-		border-radius: 16rpx 16rpx 16rpx 16rpx;
-		border: 2rpx solid #965538;
+		margin: 0 auto 20rpx;
+		display: flex;
+		align-items: center;
+		justify-content: center;
 		
-		.title{
-			font-family: Source Han Sans CN, Source Han Sans CN;
-			font-weight: 700;
-			font-size: 32rpx;
-			color: #965538;
-			line-height: 48rpx;
-			text-align: left;
-			font-style: normal;
-			text-transform: none;
+		.ad-image{
+			width: 690rpx;
+			height: 190rpx;
+			border-radius: 16rpx;
+		}
+	}
+	
+	.bottom2{
+		margin: 0 auto 30rpx;
+		width: 690rpx;
+		background: #FFFFFF;
+		border-radius: 16rpx 16rpx 16rpx 16rpx;
+		border: none;
+		box-shadow: 0rpx 4rpx 12rpx 0rpx rgba(0, 0, 0, 0.08);
+		padding: 0;
+		
+		.vertical-nav{
+			display: flex;
+			flex-direction: column;
+		}
+		
+		.nav-item-vertical{
+			border-bottom: 2rpx solid #E5E5E5;
+			
+			&:last-child{
+				border-bottom: none;
+			}
+		}
+		
+		.nav-content{
+			display: flex;
+			align-items: center;
+			padding: 30rpx 30rpx 30rpx 40rpx;
+			
+			image{
+				width: 48rpx;
+				height: 48rpx;
+				margin-right: 24rpx;
+			}
+			
+			.nav-title{
+				flex: 1;
+				width: 266rpx;
+				height: 46rpx;
+				font-family: Source Han Sans-Regular, Source Han Sans;
+				font-weight: 400;
+				font-size: 32rpx;
+				color: #3D3834;
+				line-height: 46rpx;
+				text-align: left;
+				font-style: normal;
+				text-transform: none;
+			}
+		}
+		
+		.nav-button{
+			width: 100%;
+			background-color: transparent;
+			border: none;
+			padding: 30rpx 30rpx 30rpx 40rpx;
+			display: flex;
+			align-items: center;
+			
+			&::after{
+				border: none;
+			}
 		}
 	}
 	
 	.bottom-nav{
 		display: flex;
 		width: 690rpx;
-		flex-wrap: wrap;
+		flex-wrap: nowrap;
 		margin: 0rpx auto;
+		align-items: center;
+		padding-left: 72rpx;
+		box-sizing: border-box;
+		gap: 72rpx;
 		
 		.bottom-nav-1{
-			width: calc(100% / 4);
 			display: flex;
 			flex-flow: column;
 			align-items: center;
 			margin: 25rpx 0;
+			flex: 0 0 auto;
+		}
+		
+		.ml-cart{
+			margin-left: 0;
 		}
 		
 		image{

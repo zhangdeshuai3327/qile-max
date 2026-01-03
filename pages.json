@@ -124,6 +124,13 @@
 			}
 		},
 		{
+			"path" : "pages/strangeMe/cancelAccount/cancelAccount",
+			"style" : 
+			{
+				"navigationBarTitleText" : ""
+			}
+		},
+		{
 			"path" : "pages/strangeWarehouse/gouwu/gouwu",
 			"style" : 
 			{
