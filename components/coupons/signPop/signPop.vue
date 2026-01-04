@@ -12,6 +12,11 @@
 			<view class="reward-list">
 				<view class="reward-item" v-for="(item,index) in info.sign_info" :key="index">
 					<view class="sign-card" :class="{'is-signed': item.is_sign == 1}">
+						<!-- 奖励金额 -->
+						<view class="reward-amount">
+							<text v-if="item.type == 1">{{item.zuanshi || '0.1'}}</text>
+							<text v-else class="price-text">¥{{item.amount || '10'}}</text>
+						</view>
 						<!-- 奖励图标区域 -->
 						<view class="reward-icon-wrapper">
 							<image v-if="item.type == 1" class="reward-icon" :src="$indexImg('img/k51.png')" mode="aspectFit"></image>
@@ -20,11 +25,7 @@
 							<image v-if="item.is_sign == 1" class="check-mark" :src="$indexImg('img/k62.png')" mode="aspectFit"></image>
 						</view>
 						
-						<!-- 奖励金额 -->
-						<view class="reward-amount">
-							<text v-if="item.type == 1">{{item.zuanshi || '0.1'}}</text>
-							<text v-else class="price-text">¥{{item.amount || '10'}}</text>
-						</view>
+						
 					</view>
 					<!-- 天数标签在卡片外部底部 -->
 					<view class="day-label">第{{index + 1}}天</view>
@@ -128,9 +129,10 @@
 				
 				.sign-card{
 					width: 100%;
-					background: #FFFFFF;
-					border-radius: 16rpx;
-					border: 2rpx solid #F0F0F0;
+					max-width: 140rpx;
+					height: 164rpx;
+					background: linear-gradient( 180deg, #F6F6F6 0%, #F3F3F3 99.29%);
+					border-radius: 12px 12px 12px 12px;
 					padding: 16rpx 8rpx;
 					display: flex;
 					flex-direction: column;
@@ -142,8 +144,7 @@
 					transition: all 0.3s ease;
 					
 					&.is-signed{
-						background: #FFF8ED;
-						border-color: #FFE4B8;
+						background: linear-gradient( 180deg, #FFC3A8 0%, #FFF1E4 99.29%);
 						box-shadow: 0 4rpx 12rpx rgba(255, 170, 71, 0.12);
 					}
 					
@@ -152,7 +153,7 @@
 						display: flex;
 						align-items: center;
 						justify-content: center;
-						margin-bottom: 12rpx;
+						margin-top: 10rpx;
 						min-height: 60rpx;
 						
 						.reward-icon{
@@ -169,8 +170,8 @@
 							position: absolute;
 							width: 32rpx;
 							height: 32rpx;
-							top: -8rpx;
-							right: -8rpx;
+							top: 80%;
+							left:100%;
 							z-index: 2;
 						}
 					}
@@ -213,23 +214,21 @@
 			align-items: center;
 			justify-content: center;
 			font-family: PingFang SC, Source Han Sans CN;
-			font-weight: 600;
-			font-size: 32rpx;
+			font-weight: 400;
+			font-size: 36rpx;
 			line-height: 48rpx;
 			text-align: center;
 			margin: 0 auto;
 			
 			&.active{
 				background: linear-gradient(90deg, #FFD89C 0%, #FFA84A 100%);
-				border: 3rpx solid #A65937;
 				color: #8B4E31;
 				box-shadow: 0 6rpx 20rpx rgba(255, 168, 74, 0.35);
 			}
 			
 			&.disabled{
-				background: #F5F5F5;
-				border: 3rpx solid #D8D8D8;
-				color: #AAAAAA;
+				background: #EEEEEE;
+				color: #A19F9D;
 			}
 		}
 		
