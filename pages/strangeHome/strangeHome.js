@@ -222,13 +222,16 @@ export default {
       }
     },
     goPath(item) {
-      if (this.navOne[this.navOneIndex].title == "无限赏") {
+			console.log('goPath',item)
+      const { type_id } = {...item}
+
+      if (type_id == 1) {
         this._A.go(
           "packageWuxian/wuxian_detail/wuxian_detail?draw_id=" +
             item.id +
             "&title=无限赏"
         );
-      } else if (this.navOne[this.navOneIndex].title == "一番赏") {
+      } else if (type_id == 2) {
         this._A.go(
           "packageWuxian/yifan_detail/yifan_detail?draw_id=" +
             item.id +
@@ -236,9 +239,9 @@ export default {
             "&num=" +
             item.xiangNum
         );
-      } else if (this.navOne[this.navOneIndex].title == "奇乐塔") {
+      } else if (type_id == 4) {
         this._A.go("packageClimb/climb/climb?id=" + item.id + "&title=奇乐塔");
-      } else if (this.navOne[this.navOneIndex].title == "对对碰") {
+      } else if (type_id == 3) {
         this._A.go(
           "packageButt/butt/butt?good_id=" + item.id + "&title=对对碰"
         );
