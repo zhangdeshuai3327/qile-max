@@ -1,6 +1,6 @@
 <template>
 	<view class="container">
-		<Header :immersive="true" backColor="#fff" titleColor='#fff' title=" "></Header>
+		<Header :immersive="true"  title=" "></Header>
 
 		<image style="width: 750rpx;" :src="detail.imgurl" mode="widthFix"></image>
 
@@ -17,7 +17,7 @@
 			</view>
 		</view>
 
-		<image :src="$indexImg('img/k229.png')" @click="_A.go('pages/strangeWarehouse/gouwu/gouwu')" class="card-btn"
+		<image :src="$indexImg('order-buy-car.png')" @click="_A.go('pages/strangeWarehouse/gouwu/gouwu')" class="card-btn"
 			style="" mode="">
 		</image>
 

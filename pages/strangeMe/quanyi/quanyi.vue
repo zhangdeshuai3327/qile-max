@@ -1,6 +1,6 @@
 <template>
 	<view>
-		<Header backColor="#fff" titleColor='#fff' title="权益中心"></Header>
+		<Header title="权益中心"></Header>
 		
 		<view class="box1 relative">
 			<image class="absolute image" :src="$indexImg('img/k102.png')" mode=""></image>

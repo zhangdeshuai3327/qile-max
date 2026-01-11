@@ -2,18 +2,18 @@
   background: #f6f6f6;
 }
 .card-btn {
-  width: 100rpx;
-  height: 100rpx;
+  width: 50rpx;
+  height: 50rpx;
   position: absolute;
   z-index: 7;
 
   /* #ifdef APP-PLUS */
-  top: 30px;
+  top: 60px;
   right: 20px;
   /* #endif */
 
   /* #ifdef MP-WEIXIN */
-  top: 30px;
+  top: 60px;
   right: 100px;
   /* #endif */
 }

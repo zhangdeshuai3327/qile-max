@@ -1,6 +1,6 @@
 <template>
 	<view>
-		<Header backColor="#fff" titleColor='#fff' title="购物车"></Header>
+		<Header title="购物车"></Header>
 		
 		<view class="f-j-c" style="padding: 0rpx 30rpx 20rpx;">
 			<view class="txt1">支付成功后，可前往【背包】查看赏品或申请发货</view>
