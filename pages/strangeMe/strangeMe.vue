@@ -16,12 +16,12 @@
 						<view class="f-c mr20">
 							<image style="width: 108rpx;height: 46rpx;" :src="$indexImg('img/k26.png')" mode=""></image>
 						</view>
-						<view style="font-size: 26rpx;">UID：{{ user_info.ID }}</view>
+						<view style="font-size: 26rpx;color: #A19F9D;">UID：{{ user_info.ID }}</view>
 					</view>
 				</view>
 			</view>
 			<view class="right">
-				<u-icon name="arrow-right" color="#3D3834" size="32"></u-icon>
+				<u-icon name="arrow-right" color="#A19F9D" size="32"></u-icon>
 			</view>
 		</view>
 		<!-- #endif -->
@@ -44,7 +44,7 @@
 				</view>
 			</view>
 			<view class="right">
-				<u-icon name="arrow-right" color="#3D3834" size="32"></u-icon>
+				<u-icon name="arrow-right" color="#A19F9D" size="32"></u-icon>
 			</view>
 		</view>
 		<!-- #endif -->
@@ -125,7 +125,7 @@
 					<view v-if="item.title == '客服中心'" @click="kefu" class="nav-content">						
 						<image :src="item.img" mode="aspectFit"></image>
 						<view class="nav-title">{{ item.title }}</view>
-						<u-icon name="arrow-right" color="#3D3834" size="32"></u-icon>
+						<u-icon name="arrow-right" color="#A19F9D" size="32"></u-icon>
 					</view>
 					<!-- #endif -->
 
@@ -134,20 +134,20 @@
 
 						<image :src="item.img" mode="aspectFit"></image>
 						<view class="nav-title">{{ item.title }}</view>
-						<u-icon name="arrow-right" color="#3D3834" size="32"></u-icon>
+						<u-icon name="arrow-right" color="#A19F9D" size="32"></u-icon>
 					</button>
 					<!-- #endif -->
 
 					<view v-else-if="item.title == '兑换码'" @click="$refs.duihuanPop.open()" class="nav-content">
 						<image :src="item.img" mode="aspectFit"></image>
 						<view class="nav-title">{{ item.title }}</view>
-						<u-icon name="arrow-right" color="#3D3834" size="32"></u-icon>
+						<u-icon name="arrow-right" color="#A19F9D" size="32"></u-icon>
 					</view>
 
 					<view v-else @click="_A.go(item.path)" class="nav-content">
 						<image :src="item.img" mode="aspectFit"></image>
 						<view class="nav-title">{{ item.title }}</view>
-						<u-icon name="arrow-right" color="#3D3834" size="32"></u-icon>
+						<u-icon name="arrow-right" color="#A19F9D" size="32"></u-icon>
 					</view>
 				</view>
 			</view>

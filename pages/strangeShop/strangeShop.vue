@@ -25,6 +25,17 @@
 					</view>
 				</view>
 
+				<!-- 二级分类 -->
+				<view v-if="navTwo.length > 1" class="tab2 f-c">
+					<view class="tab2-1" 
+						@click="changeNavTwoIndex(index)"
+						:class="{ 'act': navTwoIndex == index }" 
+						v-for="(item, index) in navTwo" 
+						:key="item.id || index">
+						{{ item.title }}
+					</view>
+				</view>
+
 				<view class="f-j-c">
 					<view></view>
 					<view class="tab2-right f-c">

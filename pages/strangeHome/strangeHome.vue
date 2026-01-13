@@ -119,7 +119,7 @@
 			</view>
 		</view>
 		<!-- 福利抽屉组件 -->
-		<mFuli />
+		<mFuli width="168rpx" height="168rpx" :zIndex="100" />
 		<enterGroup ref="groupPop" key="enterGroup-groupPop"></enterGroup>
 		<rulePopVue img='img/k63.png' ref="rulePop" key="rulePopVue-rulePop"></rulePopVue>
 		<collarCouponsPop ref="lingCouponsPop" key="collarCouponsPop-lingCouponsPop"></collarCouponsPop>

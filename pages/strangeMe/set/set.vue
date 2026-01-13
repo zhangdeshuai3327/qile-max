@@ -22,10 +22,12 @@
 			<view class="arrow-icon"></view>
 		</view>
 
-		<!-- 退出登录 -->
-		<view class="btn btn-logout f-c-c" @click="handleLogout">
-			退出登录
-		</view>
+	<!-- 退出登录 -->
+	<!-- #ifdef APP-PLUS -->
+	<view class="btn btn-logout f-c-c" @click="handleLogout">
+		退出登录
+	</view>
+	<!-- #endif -->
 
 		<!-- 账号注销申请 -->
 		<view class="btn btn-cancel f-c-c" @click="handleCancelApply">
@@ -113,7 +115,8 @@
 	
 	.container{
 		padding-top: 30rpx;
-		
+		background: #F6F6F6;
+    height: 100vh;
 		.item{
 			padding: 0 20rpx;
 			width: 690rpx;
