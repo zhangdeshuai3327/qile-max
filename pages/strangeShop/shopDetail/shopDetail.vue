@@ -1,6 +1,10 @@
 <template>
-	<view class="container">
-		<Header :immersive="true"  title=" "></Header>
+	<view class="container shop-detail-container">
+		<Header :immersive="true" class="shop-detail-header" title=" ">
+			<image :src="$indexImg('order-buy-car.png')" @click="_A.go('pages/strangeWarehouse/gouwu/gouwu')" class="card-btn"
+			style="" mode="">
+		</image>
+		</Header>
 
 		<image style="width: 750rpx;" :src="detail.imgurl" mode="widthFix"></image>
 
@@ -17,9 +21,7 @@
 			</view>
 		</view>
 
-		<image :src="$indexImg('order-buy-car.png')" @click="_A.go('pages/strangeWarehouse/gouwu/gouwu')" class="card-btn"
-			style="" mode="">
-		</image>
+		
 
 		<view class="box2 mt40 ">
 			<view class="t-l title mb20 pl20">商品详情</view>

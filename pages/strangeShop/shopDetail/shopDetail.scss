@@ -1,20 +1,26 @@
 .container {
   background: #f6f6f6;
 }
+
+.shop-detail-container{
+  .u-slot-content{
+    display: flex !important;
+      justify-content: flex-end !important;
+      padding-right: 40rpx !important;
+  }
+}
 .card-btn {
   width: 50rpx;
   height: 50rpx;
-  position: absolute;
+  float: right;
   z-index: 7;
-
+  
   /* #ifdef APP-PLUS */
-  top: 60px;
-  right: 20px;
+  margin-left: 90%;
   /* #endif */
 
   /* #ifdef MP-WEIXIN */
-  top: 60px;
-  right: 100px;
+  margin-left: 88%;
   /* #endif */
 }
 .box1 {
