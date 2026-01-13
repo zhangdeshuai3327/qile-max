@@ -76,6 +76,7 @@ export default {
 <style lang="scss" scoped>
 .shop-list {
 	width: 690rpx;
+	min-height: 60vh;
 	margin: 0 auto;
 	display: flex;
 	flex-wrap: wrap;
