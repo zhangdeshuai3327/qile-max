@@ -49,33 +49,6 @@
 		</view>
 		<!-- #endif -->
 
-
-
-		<!-- #ifndef MP-WEIXIN -->
-		<view class="middle-wrapper">
-			<view class="jin-container">
-				<view class="jin-box f-j-c">
-					<view @click="_A.go('pages/strangeMe/zuanshi/zuanshi')" class="jin-item">
-						<view class="text1">{{ user_info.yue }}</view>
-						<view class="text2">钻石</view>
-					</view>
-					<view class="divider"></view>
-					<view @click="_A.go('pages/strangeMe/kajuan/kajuan')" class="jin-item">
-						<view class="text1">{{ user_info.coupon_num }}</view>
-						<view class="text2">卡券</view>
-					</view>
-				</view>
-			</view>
-			<view class="quanyi" @click="_A.go('pages/strangeMe/quanyi/quanyi')">
-				<image class="quanyi-icon" :src="$indexImg('k26.png')" mode="aspectFit"></image>
-			</view>
-			<view class="zhanleng" @click="_A.go('packageBattleOrder/battleIndex/battleIndex')">
-				<image class="zhanleng-icon" :src="$indexImg('self-vip.png')" mode="aspectFit"></image>
-			</view>
-		</view>
-		<!-- #endif -->
-
-		<!-- #ifdef MP-WEIXIN -->
 		<view class="middle-wrapper">
 			<view class="jin-container">
 				<view class="jin-box f-j-c">
@@ -97,7 +70,6 @@
 				<image class="zhanleng-icon" :src="$indexImg('self-everyday-task.png')" mode="aspectFit"></image>
 			</view>
 		</view>
-		<!-- #endif -->
 
 		<view class="bottom1">
 			<view class="title mt30" style="margin-left: 40rpx;">我的订单</view>

@@ -76,39 +76,28 @@ export default {
 <style lang="scss" scoped>
 .shop-list {
 	width: 690rpx;
-	min-height: 60vh;
+	min-height: 80vh;
 	margin: 0 auto;
 	display: flex;
 	flex-wrap: wrap;
 	justify-content: space-between;
+	align-content: flex-start;
+	
+	// 设置子元素（ShopItem）的宽度为两列布局
+	::v-deep .shop-item {
+		width: 331rpx; // (690 - 28) / 2 = 331rpx
+		margin-bottom: 20rpx;
+	}
 }
 
-// 首页模式 - 瀑布流布局
-.shop-list.mode-home {
-	column-count: 2;
-	column-gap: 28rpx;
-	display: block;
-}
-
-// 商城模式
-.shop-list.mode-shop {
-	column-count: 2;
-	column-gap: 28rpx;
-	display: block;
-}
-
-// 搜索模式
-.shop-list.mode-search {
-	column-count: 2;
-	column-gap: 28rpx;
-	display: block;
-}
-
-// 更多列表模式
+// 所有模式统一使用两列水平对齐布局
+.shop-list.mode-home,
+.shop-list.mode-shop,
+.shop-list.mode-search,
 .shop-list.mode-more {
-	column-count: 2;
-	column-gap: 28rpx;
-	display: block;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
 }
 </style>
 

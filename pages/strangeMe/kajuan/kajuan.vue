@@ -49,8 +49,9 @@
 					eventChannel.emit('someEvent', item)
 					uni.navigateBack()
 				}else{
+					uni.navigateBack()
 					uni.navigateTo({
-						url:'/pages/strangeHome/moreList/moreList?title=无限赏&img=5'
+						url:'/pages/strangeHome/homeSearch/homeSearch'
 					})
 				}
 			},

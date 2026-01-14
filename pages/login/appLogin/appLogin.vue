@@ -25,7 +25,7 @@
 		</view>
 		
 		<view class="btn_1 f-c-c" @click="login">登录</view>
-		<view class="btn_1_1" @click="login1">本机号码一键登录</view>
+		<!-- <view class="btn_1_1" @click="login1">本机号码一键登录</view> -->
 		
 		<view class="btn_5">
 			<view class="f-c agreement-box">
