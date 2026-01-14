@@ -7,10 +7,10 @@ export default {
 	},
 	data() {
 		return {
-			navOne:'',
+			navOne:[],
 			navOneIndex:0,
 			// 二级分类数据
-			navTwo: [{ id: '', title: '全部' }],
+			navTwo: [],
 			// 二级分类索引
 			navTwoIndex: 0,
 			shopList:[],
@@ -31,6 +31,7 @@ export default {
 		},
 		changeNavOneIndex(index){
 			this.navOneIndex = index
+			this.navTwo = []
 			// 重置二级分类索引
 			this.navTwoIndex = 0
 			this.mescroll.resetUpScroll(true)
@@ -57,22 +58,20 @@ export default {
 				data: {
 					page: page.num,
 					sort: this.sort,
-					cate_id: currentSubCateId,
+					cate_id: currentSubCateId || currentCateId,
 				},
 				success: res => {
 					if(page.num == 1){
 						this.navOne = res.cate
 						let _navOne = res.cate
-						
+						console.log('_navOne', _navOne)
 						// 处理二级分类数据
 						if (_navOne && _navOne[this.navOneIndex] && _navOne[this.navOneIndex].children) {
-							this.navTwo = [{ id: _navOne[this.navOneIndex].id, title: '全部' }];
 							if (_navOne[this.navOneIndex].children.length > 0) {
 								this.navTwo.push(..._navOne[this.navOneIndex].children);
 							}
 						} else {
 							// 如果没有二级分类，重置为默认
-							this.navTwo = [{ id: _navOne[this.navOneIndex].id, title: '全部' }];
 						}
 						
 						this.shopList = res.product.list
