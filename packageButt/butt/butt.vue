@@ -66,11 +66,7 @@
 				<!-- 开始游戏 -->
 			</view>
 
-			<view class="box_tools fixed f-d-c z-20">
-				<!-- <zhan-wei></zhan-wei> -->
-				<image :src="$indexImg(musicStatus?'img/k114.png':'img/k113.png')" class="box_tool"
-					@click="changeMusicStatus">
-				</image>
+			<view class="box_tools fixed f-d-c z-20">			
 				<image :src="$indexImg('img/k117.png')" class="box_tool" @tap="$refs.rulePop.open(28)"></image>
 				<image :src="$indexImg('img/k115.png')" class="box_tool" @click="openRankPopup"></image>
 				<image :src="$indexImg('img/k116.png')" class="box_tool" @click="openPrizeGoods"></image>
@@ -197,7 +193,6 @@
 <script>
 	import ZhanWei from "../../components/zhanWei/zhanWei.vue";
 
-	const Audio = uni.createInnerAudioContext()
 	export default {
 		components: {
 			ZhanWei
@@ -208,7 +203,6 @@
 				swiperCurrent: 0,
 				sacleCurrent: 1,
 				swiperList: [],
-				musicStatus: false,
 				buttStatus: false,
 				detail: {},
 				couponInfo: {},
@@ -245,20 +239,7 @@
 				success: res => {
 					this.ruleBox = this.removeHtmlTags(res.content);
 				}
-			})
-			
-			// 创建音频上下文
-			this.audioContext = uni.createInnerAudioContext();
-								
-			// 设置音频地址（可以是网络地址或本地路径）
-			this.audioContext.src = 'https://xcx.xingyaomengwu.cn/static/img/unbelievable.wav'; // 替换为你的音乐链接
-								
-			// 是否自动播放
-			// this.audioContext.autoplay = false;
-								
-			// 是否循环播放
-			this.audioContext.loop = false;
-			
+			})			
 			
 		},
 		onReady() {
@@ -329,7 +310,7 @@
 							item.isSelect = false
 							item.isRotate = true
 						})
-						if (res.music) Audio.src = res.music
+						
 						this.detail = res
 						this.orderId = res.order_id
 						if (res.wish_status == 0 && res.order_id != 0) this.getWishList() // 已支付，未许愿
@@ -420,7 +401,7 @@
 			confirmPeng() {
 				const choose_id = this.detail.order_list_peng.filter(v => v.isSelect).map(v => v.id)
 				if (choose_id.length != 2) return
-				this.audioContext.play();
+				
 				this.$request({
 					url: 'do_peng',
 					data: {
@@ -455,12 +436,7 @@
 				this.sacleCurrent = e.detail.current == length - 1 ? 0 : e.detail.current + 1
 				this.getDetail()
 			},
-			changeMusicStatus() {
-				this.musicStatus = !this.musicStatus
-				if (!Audio.src) return this.musicStatus = false
-				if (this.musicStatus) Audio.play()
-				else Audio.pause()
-			},
+			
 			openRankPopup() {
 				this.$request({
 					url: 'shang_log',

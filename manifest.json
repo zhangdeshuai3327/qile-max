@@ -5,7 +5,7 @@
     "versionName" : "1.0.2",
     "versionCode" : 102,
     "transformPx" : false,
-    "sassImplementationName" : "node-sass",
+    "sassImplementationName" : "dart-sass",
     /* 5+App特有相关 */
     "app-plus" : {
         "usingComponents" : true,

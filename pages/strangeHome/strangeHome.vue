@@ -21,21 +21,23 @@
 					</view>
 				</view>
 			</Header>
-			
+
 			<!-- 入群组件 -->
 			<mFuli :hasDrawer="true" mainImage="join-group.png" :position="{ bottom: '14%', right: '0' }" width="200rpx"
 				height="172rpx" :zIndex="100" clickType="emit" clickEvent="openGroup" storageKey="groupDrawerOpen"
 				@openGroup="$refs.groupPop.open(groupImg)" />
 
 			<view class="box">
-			<!-- 二级分类轮播 -->
-			<view v-if="navOneIndex != 0  && navOne[navOneIndex].title != '福袋' " class="sub-type-swiper-container">
-				<swiper :class="{'sub-type-swiper-line' : topTwoPages.length <= 5 , 'sub-type-swiper':true }" :indicator-dots="topTwoPages.length > 1" :autoplay="false" :circular="false"
-					indicator-color="rgba(169, 159, 157, 0.3)" indicator-active-color="#ff8e5b">
-					<swiper-item v-for="(page, pageIndex) in topTwoPages" :key="pageIndex" class="sub-type-page">
-						<view class="sub-type-box">
-							<view v-for="(item, index) in page" :key="item.id || index" 
-								class="sub-type-item" 
+				<!-- 二级分类轮播 -->
+				<swiper v-if="navOneIndex != 0 && navOne[navOneIndex].title != '福袋'"
+					class="sub-type-swiper sub-type-swiper-container" :indicator-dots="topTwoPages.length > 1" :autoplay="false"
+					:circular="false" indicator-color="rgba(169, 159, 157, 0.3)" indicator-active-color="#ff8e5b"
+					:style="{ height: subTypeSwiperHeight }" @change="onSubTypeSwiperChange">
+					<swiper-item v-for="(page, pageIndex) in topTwoPages" :key="pageIndex"
+						:class="{ 'sub-type-page': true, 'sub-type-swiper-line': page.length <= 5, 'sub-type-swiper-double-line': page.length > 5 }"
+						:style="{ height: page.length > 5 ? '398rpx' : '198rpx' }">
+						<view :class="{ 'sub-type-box': true, }" :style="{ height: page.length > 5 ? '398rpx' : '198rpx' }">
+							<view v-for="(item, index) in page" :key="item.id || index" class="sub-type-item"
 								:class="{ 'active': navTwo[navTwoIndex] && navTwo[navTwoIndex].id === item.id }"
 								@click="onClickTopTwo(page[index])">
 								<image v-if="item.imgurl" class="sub-type-img" :src="item.imgurl" mode="aspectFit"></image>
@@ -44,7 +46,6 @@
 						</view>
 					</swiper-item>
 				</swiper>
-			</view>
 				<mescroll-body @init="mescrollInit" @down="downCallback" @up="init">
 
 					<view class="f-j-c home-top4" v-if="navOneIndex == 0">
@@ -76,45 +77,38 @@
 						<!-- <image class="icon-a_3" :src="$indexImg('img/k8.png')" /> -->
 					</view>
 
-						<!-- 类型tab -->
-						<view v-if="navOneIndex !== 0 && navOne[navOneIndex].title != '福袋' " class=" wh100 f-j-c sort-box tab2-right-box f-c">
-							<view class="f-c tab2-right">
-								<view @click="changePriceSort" class="tab2-right1 f-c">
-									<view>价格</view>
-									<view class="tab2-right1-img f-c">
-										<image v-if="sort == 3 || sort == 4" :style="{ transform: sort == 3 ? 'rotate(180deg)' : '' }"
-											class="wh100" :src="$indexImg('img/k12.png')" mode=""></image>
-										<image v-else :style="{ transform: sort == 3 ? 'rotate(180deg)' : '' }" class="wh100"
-											:src="$indexImg('img/paixu.png')" mode=""></image>
-									</view>
+					<!-- 类型tab -->
+					<view v-if="navOneIndex !== 0 && navOne[navOneIndex].title != '福袋'"
+						class=" wh100 f-j-c sort-box tab2-right-box f-c">
+						<view class="f-c tab2-right">
+							<view @click="changePriceSort" class="tab2-right1 f-c">
+								<view>价格</view>
+								<view class="tab2-right1-img f-c">
+									<image v-if="sort == 3 || sort == 4" :style="{ transform: sort == 3 ? 'rotate(180deg)' : '' }"
+										class="wh100" :src="$indexImg('img/k12.png')" mode=""></image>
+									<image v-else :style="{ transform: sort == 3 ? 'rotate(180deg)' : '' }" class="wh100"
+										:src="$indexImg('img/paixu.png')" mode=""></image>
 								</view>
-								<view @click="changeTimeSort" class="tab2-right2 f-c">
-									<view>时间</view>
-									<view class="tab2-right1-img f-c">
-										<image v-if="sort == 1 || sort == 2" :style="{ transform: sort == 1 ? 'rotate(180deg)' : '' }"
-											class="wh100" :src="$indexImg('img/k12.png')" mode=""></image>
-										<image v-else :style="{ transform: sort == 3 ? 'rotate(180deg)' : '' }" class="wh100"
-											:src="$indexImg('img/paixu.png')" mode=""></image>
-									</view>
+							</view>
+							<view @click="changeTimeSort" class="tab2-right2 f-c">
+								<view>时间</view>
+								<view class="tab2-right1-img f-c">
+									<image v-if="sort == 1 || sort == 2" :style="{ transform: sort == 1 ? 'rotate(180deg)' : '' }"
+										class="wh100" :src="$indexImg('img/k12.png')" mode=""></image>
+									<image v-else :style="{ transform: sort == 3 ? 'rotate(180deg)' : '' }" class="wh100"
+										:src="$indexImg('img/paixu.png')" mode=""></image>
 								</view>
 							</view>
 						</view>
+					</view>
 					<!-- 商品列表（非福袋分类） -->
-					<ShopList 
-						v-if="navOne[navOneIndex] && navOne[navOneIndex].title !== '福袋'"
-						:list="shopList" 
-						mode="home" 
-						:user-info="user_info"
-						:current-type="navOne[navOneIndex] ? navOne[navOneIndex].title : ''" 
-						price-style="home"
-						@item-click="goPath" 
-					/>
-					
+					<ShopList v-if="navOne[navOneIndex] && navOne[navOneIndex].title !== '福袋'" :list="shopList" mode="home"
+						:user-info="user_info" :current-type="navOne[navOneIndex] ? navOne[navOneIndex].title : ''"
+						price-style="home" @item-click="goPath" />
+
 					<!-- 福袋列表（福袋分类） -->
-					<LuckBagList 
-						v-if="navOne[navOneIndex] && navOne[navOneIndex].title === '福袋'"
-						:auto-load="navOne[navOneIndex] && navOne[navOneIndex].title === '福袋'"
-					/>
+					<LuckBagList v-if="navOne[navOneIndex] && navOne[navOneIndex].title === '福袋'"
+						:auto-load="navOne[navOneIndex] && navOne[navOneIndex].title === '福袋'" />
 				</mescroll-body>
 			</view>
 		</view>
@@ -127,7 +121,7 @@
 		<indexGong ref="shop" key="indexGong-shop"></indexGong>
 		<indexGong ref="chong" key="indexGong-chong"></indexGong>
 		<Tabbar :index="0" />
-		
+
 		<!-- #ifndef MP-WEIXIN -->
 		<up-app></up-app>
 		<!-- #endif -->

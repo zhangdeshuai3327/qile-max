@@ -8,7 +8,7 @@
 		</view>
 		
 		<mescroll-body @init="mescrollInit" @down="downCallback" @up="init">
-			<view class="item f-c" v-for="(item,index) in shopList" :key="index">
+			<view class="item f-c mb20" v-for="(item,index) in shopList" :key="index">
 				<image @click="checkIsCheck(item,index)" style="width: 35rpx;height: 35rpx;" class="ml20" :src="$indexImg(item.is_check? 'img/k31.png' : 'img/k30.png')" mode=""></image>
 				<image class="ml20 mr20" style="width: 180rpx;height: 180rpx;" :src="item.imgurl || $indexImg('img/logo.png')" mode=""></image>
 				<view class="item1">
@@ -402,9 +402,10 @@
 .list{
 	.item{
 		border: none;
+		margin-bottom: 20rpx;
 	}
 }
-	
+
 .item{
 	width: 690rpx;
 	margin: 0 auto;
@@ -412,6 +413,7 @@
 	background: #F0EBE4;
 	border-radius: 16rpx 16rpx 16rpx 16rpx;
 	border: 2rpx solid #965538;
+	margin-bottom: 20rpx;
 }
 
 .item1{
@@ -432,7 +434,7 @@
 .txt2{
 	font-weight: 350;
 	font-size: 24rpx;
-	color: #FFFFFF;
+	color: #3D3D3D;
 }
 
 .title{

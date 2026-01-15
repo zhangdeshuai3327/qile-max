@@ -1,3 +1,13 @@
+/*
+ * @Author: dreamworks.cnn@gmail.com
+ * @Date: 2025-11-13 11:01:33
+ * @LastEditors: dreamworks.cnn@gmail.com
+ * @LastEditTime: 2026-01-15 19:28:45
+ * @FilePath: /qile/pages/strangeShop/strangeShop.js
+ * @Description: 
+ * 
+ * Copyright (c) 2026 by ${git_name_email}, All Rights Reserved. 
+ */
 import ShopList from '@/components/shop-list/ShopList.vue';
 
 var vm;
@@ -32,6 +42,7 @@ export default {
 		changeNavOneIndex(index){
 			this.navOneIndex = index
 			this.navTwo = []
+			console.log('this.navTwo000', this.navTwo)
 			// 重置二级分类索引
 			this.navTwoIndex = 0
 			this.mescroll.resetUpScroll(true)
@@ -64,11 +75,10 @@ export default {
 					if(page.num == 1){
 						this.navOne = res.cate
 						let _navOne = res.cate
-						console.log('_navOne', _navOne)
 						// 处理二级分类数据
 						if (_navOne && _navOne[this.navOneIndex] && _navOne[this.navOneIndex].children) {
 							if (_navOne[this.navOneIndex].children.length > 0) {
-								this.navTwo.push(..._navOne[this.navOneIndex].children);
+								this.navTwo = _navOne[this.navOneIndex].children;
 							}
 						} else {
 							// 如果没有二级分类，重置为默认

@@ -18,7 +18,7 @@
 			{{ item.title }}
 		</view>
 		<view v-if="mode == 'shop'" class="shoped-num">
-			已售<text>{{ item.is_ys }}</text>件
+			已售<text>{{ item.sales }}</text>件
 		</view>
 
 		<!-- 商品标签和价格 -->

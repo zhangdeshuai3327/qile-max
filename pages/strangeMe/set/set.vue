@@ -94,7 +94,7 @@
 <style lang="scss">
 	
 	// 覆盖 Header 导航栏样式 - 使用全局样式
-	/deep/ .u-navbar {
+	::v-deep .u-navbar {
 		// 标题样式
 		.u-title {
 			font-size: 32rpx !important;

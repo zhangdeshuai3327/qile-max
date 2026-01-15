@@ -47,6 +47,7 @@ export default {
       platform: 0,
       user_info: "",
       groupImg: "",
+      subTypeSwiperCurrent: 0, // 当前显示的二级分类swiper页面索引
     };
   },
   computed: {
@@ -61,6 +62,18 @@ export default {
       }
       console.log("pages", pages);
       return pages;
+    },
+    // 计算swiper的高度
+    subTypeSwiperHeight() {
+      if (!this.topTwoPages || this.topTwoPages.length === 0) {
+        return '198rpx';
+      }
+      // 根据当前显示的页面计算高度
+      const currentPage = this.topTwoPages[this.subTypeSwiperCurrent];
+      if (currentPage && currentPage.length > 5) {
+        return '398rpx';
+      }
+      return '198rpx';
     },
   },
 
@@ -189,6 +202,8 @@ export default {
       if (children && children.length > 0) {
         this.navTwo.push(...children);
       }
+      // 重置swiper索引
+      this.subTypeSwiperCurrent = 0;
     },
 
     onClickTopTwo(item) {      
@@ -280,6 +295,10 @@ export default {
     changeSwiperIndex(e) {
       console.log(e);
       this.swiperIndex = e.detail.current;
+    },
+    // 处理二级分类swiper的change事件
+    onSubTypeSwiperChange(e) {
+      this.subTypeSwiperCurrent = e.detail.current;
     },
     init(page) {
       // 如果当前是福袋tab，不加载商品数据

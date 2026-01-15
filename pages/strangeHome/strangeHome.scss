@@ -249,13 +249,15 @@
   // 二级分类轮播区域
   .sub-type-swiper-container {
     width: 100%;
-    // margin-bottom: 20rpx;
-    border-radius: 20rpx;
+    padding-top: 10rpx;
     .sub-type-swiper {
       width: 100%;
     }
     .sub-type-swiper-line{
       height: 198rpx;
+    }
+    .sub-type-swiper-double-line{
+      height: 398rpx;
     }
     .sub-type-page {
       width: 100%;
@@ -293,6 +295,7 @@
         }
         
         .type-item-title {
+          margin-top: 10rpx;
           font-size: 22rpx;
           color: #333;
           text-align: center;
