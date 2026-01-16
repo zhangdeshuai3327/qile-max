@@ -63,17 +63,24 @@ export default {
       console.log("pages", pages);
       return pages;
     },
-    // 计算swiper的高度
+    // 计算swiper的高度 - 根据内容自适应
     subTypeSwiperHeight() {
       if (!this.topTwoPages || this.topTwoPages.length === 0) {
-        return '198rpx';
+        return 'auto';
       }
-      // 根据当前显示的页面计算高度
-      const currentPage = this.topTwoPages[this.subTypeSwiperCurrent];
-      if (currentPage && currentPage.length > 5) {
-        return '398rpx';
+      // 确保索引有效
+      const currentIndex = Math.min(this.subTypeSwiperCurrent, this.topTwoPages.length - 1);
+      const currentPage = this.topTwoPages[currentIndex];
+      if (!currentPage || currentPage.length === 0) {
+        return 'auto';
       }
-      return '198rpx';
+      // 每行5个元素（width: 20%）
+      // 每个元素高度：图片128rpx + padding上下20rpx + 文字高度约40rpx + margin-top 10rpx ≈ 198rpx
+      // 计算行数：Math.ceil(元素数量 / 5)
+      const rowCount = Math.ceil(currentPage.length / 5);
+      // 每行高度约198rpx，加上容器padding
+      const height = rowCount * 198 + 20; // 20rpx 为容器padding
+      return height + 'rpx';
     },
   },
 

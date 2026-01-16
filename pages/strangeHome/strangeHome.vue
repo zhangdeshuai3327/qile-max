@@ -34,9 +34,8 @@
 					:circular="false" indicator-color="rgba(169, 159, 157, 0.3)" indicator-active-color="#ff8e5b"
 					:style="{ height: subTypeSwiperHeight }" @change="onSubTypeSwiperChange">
 					<swiper-item v-for="(page, pageIndex) in topTwoPages" :key="pageIndex"
-						:class="{ 'sub-type-page': true, 'sub-type-swiper-line': page.length <= 5, 'sub-type-swiper-double-line': page.length > 5 }"
-						:style="{ height: page.length > 5 ? '398rpx' : '198rpx' }">
-						<view :class="{ 'sub-type-box': true, }" :style="{ height: page.length > 5 ? '398rpx' : '198rpx' }">
+						:class="{ 'sub-type-page': true, 'sub-type-swiper-line': page.length <= 5, 'sub-type-swiper-double-line': page.length > 5 }">
+						<view class="sub-type-box">
 							<view v-for="(item, index) in page" :key="item.id || index" class="sub-type-item"
 								:class="{ 'active': navTwo[navTwoIndex] && navTwo[navTwoIndex].id === item.id }"
 								@click="onClickTopTwo(page[index])">
