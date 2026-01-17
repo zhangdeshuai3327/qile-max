@@ -98,7 +98,7 @@
 
 <style lang="scss" scoped>
 	// 覆盖 Header 导航栏返回箭头样式
-	/deep/ .u-navbar {
+	::v-deep .u-navbar {
 		.u-icon-wrap {
 			position: relative;
 			width: 16rpx !important;

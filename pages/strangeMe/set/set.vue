@@ -22,10 +22,12 @@
 			<view class="arrow-icon"></view>
 		</view>
 
-		<!-- 退出登录 -->
-		<view class="btn btn-logout f-c-c" @click="handleLogout">
-			退出登录
-		</view>
+	<!-- 退出登录 -->
+	<!-- #ifdef APP-PLUS -->
+	<view class="btn btn-logout f-c-c" @click="handleLogout">
+		退出登录
+	</view>
+	<!-- #endif -->
 
 		<!-- 账号注销申请 -->
 		<view class="btn btn-cancel f-c-c" @click="handleCancelApply">
@@ -51,9 +53,9 @@
 						if (res.confirm) {
 							this.$store && this.$store.commit('deltUserInfo')
 							this._A
-								? this._A.go('pages/login/wxLogin/wxLogin')
+								? this._A.go('pages/login/appLogin/appLogin')
 								: uni.reLaunch({
-										url: '/pages/login/wxLogin/wxLogin'
+										url: '/pages/login/appLogin/appLogin'
 									})
 						}
 					}
@@ -92,7 +94,7 @@
 <style lang="scss">
 	
 	// 覆盖 Header 导航栏样式 - 使用全局样式
-	/deep/ .u-navbar {
+	::v-deep .u-navbar {
 		// 标题样式
 		.u-title {
 			font-size: 32rpx !important;
@@ -113,7 +115,8 @@
 	
 	.container{
 		padding-top: 30rpx;
-		
+		background: #F6F6F6;
+    height: 100vh;
 		.item{
 			padding: 0 20rpx;
 			width: 690rpx;

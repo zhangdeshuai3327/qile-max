@@ -1,6 +1,6 @@
 <!--
  * @Date: 2022-06-13 14:29:31
- * @LastEditTime: 2025-12-21 14:17:56
+ * @LastEditTime: 2026-01-15 19:32:52
  * @Description: 登录
 -->
 <template>
@@ -278,7 +278,7 @@ export default {
 		font-size: 24rpx;
 		font-weight: 400;
 		color: #A19F9D;
-
+		margin-top: 100rpx;
 		.is-show {
 			width: 32rpx;
 			height: 32rpx;

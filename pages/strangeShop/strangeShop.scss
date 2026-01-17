@@ -3,14 +3,14 @@
   // background-attachment: fixed;
   min-height: 100vh;
 
-	.strange-shop-content {
-		background: linear-gradient(180deg, #fff9e7 0%, #f6f6f6 100%) !important;
-		position: relative;
-		padding-top: 70rpx;
-		margin-top: 70rpx;
-		border-radius: 40rpx 40rpx 0 0;
-	}
-	
+  .strange-shop-content {
+    background: linear-gradient(180deg, #fff9e7 0%, #f6f6f6 100%) !important;
+    position: relative;
+    padding-top: 70rpx;
+    margin-top: 70rpx;
+    border-radius: 40rpx 40rpx 0 0;
+  }
+
   //导航栏
   .tab1 {
     width: 730rpx;
@@ -23,8 +23,8 @@
     color: rgba(255, 255, 255, 0.8);
     font-size: 30rpx;
     position: absolute;
-		top: -60rpx;
-		z-index: 11;
+    top: -60rpx;
+    z-index: 11;
     .tab1-1 {
       display: inline-flex; /* 改为 inline-flex 或 inline-block */
       flex-flow: column;
@@ -32,7 +32,7 @@
       margin-right: 25rpx;
       position: relative;
       padding: 5rpx 10rpx;
-
+      color: #3D3834;
       .title {
         width: 100rpx;
         text-align: center;
@@ -87,12 +87,45 @@
     }
   }
 
+  // 二级分类
+  .tab2 {
+    width: 730rpx;
+    margin-left: 20rpx;
+    margin-top: 50rpx;
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+    color: #3D3834;
+    font-size: 25rpx;
+
+    .tab2-1 {
+      display: inline-flex;
+      width: fit-content;
+      margin-right: 20rpx;
+      position: relative;
+      padding: 5rpx 20rpx;
+      font-size: 25rpx;
+      border-radius: 8rpx 8rpx 8rpx 8rpx;
+      display: flex;
+      justify-content: center;
+    }
+
+    .act {
+      color: #fff;
+      font-weight: bold;
+      border-radius: 40rpx;
+      text-align: center;
+      height: 42rpx;
+      background: linear-gradient(270deg, #ffd54b 0%, #ff6927 100%);
+    }
+  }
+
   .tab2-right {
-		font-family: Source Han Sans, Source Han Sans;
-		font-weight: 400;
-		font-size: 20rpx;
-		color: #A19F9D;
-		margin: 30rpx 20rpx 20rpx 0;
+    font-family: Source Han Sans, Source Han Sans;
+    font-weight: 400;
+    font-size: 20rpx;
+    color: #a19f9d;
+    margin: 30rpx 20rpx 20rpx 0;
     .tab2-right1-img {
       width: 34rpx;
       height: 36rpx;

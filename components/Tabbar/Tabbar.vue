@@ -1,6 +1,6 @@
 <!--
  * @Date: 2022-06-28 10:24:32
- * @LastEditTime: 2025-12-28 16:51:51
+ * @LastEditTime: 2026-01-14 21:44:36
  * @Description: 自定义tabbar
 -->
 <template>
@@ -37,28 +37,28 @@
 				list: [{
 						id: 0,
 						icon: 'tab1.png',
-						actIcon: 'tab1_act.png',
+						actIcon: 'tab1-act.png',
 						title: '首页',
 						path: 'pages/strangeHome/strangeHome'
 					},
 					{
 						id: 1,
 						icon: 'tab2.png',
-						actIcon: 'tab2_act.png',
+						actIcon: 'tab2-act.png',
 						title: '商城',
 						path: 'pages/strangeShop/strangeShop'
 					},
 					{
 						id: 2,
 						icon: 'tab3.png',
-						actIcon: 'tab3_act.png',
+						actIcon: 'tab3-act.png',
 						title: '盒柜',
 						path: 'pages/strangeWarehouse/strangeWarehouse'
 					},
 					{
 						id: 3,
 						icon: 'tab4.png',
-						actIcon: 'tab4_act.png',
+						actIcon: 'tab4-act.png',
 						title: '我的',
 						path: 'pages/strangeMe/strangeMe'
 					}

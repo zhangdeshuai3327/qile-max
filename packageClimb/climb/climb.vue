@@ -56,10 +56,7 @@
 			<view class="box3_icon mb34" @click="init(true)">
 				<!-- 刷新 -->
 				<image :src="$indexImg('img/k145.png')" class="wh100"></image>
-			</view>
-			<view class="box3_icon  mb34 " @click="isPLayMusic?pauseMusic():pLayMusic()">
-				<image :src="$indexImg(isPLayMusic?'img/k146.png':'img/k148.png')" class="wh100"></image>
-			</view>
+			</view>			
 			
 			<!-- #ifdef MP-WEIXIN -->
 			<view class="box3_icon mb34">
@@ -152,23 +149,20 @@
 </template>
 
 <script>
-	var _A, vm, audio;
+	var _A, vm;
 	export default {
 		data() {
 			return {
 				climbList: [],
-				isPLayMusic: false,
 				isShowRefresh: false,
 				keyNum: 0,
 				luckNum: 0,
-				musicUrl: '',
 				detail: {},
 				rankList: [],
 				currentFirst: [],
 				currentFloor: 0,
 				id: 0,
 				previewData: {},
-				audioCtx:'',
 				saiji:'',
 				saijiAll:'',
 				userInfo:''
@@ -192,7 +186,6 @@
 			vm.id = opt.id
 		},
 		onShow() {
-			vm.isPLayMusic = uni.getStorageSync('isPLayMusic') || false
 			vm.init()
 			
 			this.$request({
@@ -203,19 +196,7 @@
 				}
 			})
 		},
-		onUnload() {
-		    // 页面卸载时停止播放并释放资源
-		    if (this.audioCtx) {
-		      this.audioCtx.stop();
-		      this.audioCtx.destroy();
-		    }
-		  },
-		onHide() {
-		  // 页面隐藏时暂停播放
-		  if (this.audioCtx) {
-		    this.audioCtx.pause();
-		  }
-		},
+		
 		methods: {
 			chongxin(){
 				let _this = this;
@@ -258,32 +239,14 @@
 						
 						vm.climbList = res.result.reverse()
 						vm.currentFloor = res.barrier_num
-						// vm.musicUrl = res.data.bgk_music
 						vm.detail = res.climb
 						vm.rankList = res.rank
 						vm.saiji = res.sailist
 						vm.saijiAll = res.sailistAll
-						// if (vm.isPLayMusic) vm.pLayMusic()
 					}
 				})
 			},
-			// 播放音乐
-			pLayMusic() {
-				// 创建音频上下文
-				    this.audioCtx = uni.createInnerAudioContext();
-				    this.audioCtx.src = '/static/img/open.mp3'; // 设置音频源
-				    this.audioCtx.loop = true; // 循环播放
-				    this.audioCtx.play(); // 开始播放
-					vm.isPLayMusic = true
-			},
-			// 暂停音乐
-			pauseMusic() {
-				// 页面隐藏时暂停播放
-				if (this.audioCtx) {
-				  this.audioCtx.pause();
-				}
-				vm.isPLayMusic = false
-			},
+			
 			goClimbDetail(item) {
 				if (item.is_dao === 2) {
 					uni.navigateTo({
@@ -342,15 +305,7 @@
 
 				this.$refs.previewPop.open()
 			},
-		},
-		onHide() {
-			uni.setStorageSync('isPLayMusic', vm.isPLayMusic)
-			vm.pauseMusic()
-		},
-		onUnload() {
-			uni.setStorageSync('isPLayMusic', vm.isPLayMusic)
-			vm.pauseMusic()
-		}
+		},		
 	}
 </script>
 

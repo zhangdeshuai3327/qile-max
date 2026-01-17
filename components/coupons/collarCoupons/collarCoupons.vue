@@ -157,7 +157,8 @@ export default {
 		background: #EEEEEE;
 		border-radius: 1076rpx 1076rpx 1076rpx 1076rpx;
 		border: 1rpx solid #CCCCCC;
-
+		text-align: center;
+		line-height: 88rpx;
 		font-family: Source Han Sans CN, Source Han Sans CN;
 		font-weight: 400;
 		font-size: 36rpx;

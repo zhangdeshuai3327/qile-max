@@ -281,4 +281,290 @@
 			text-transform: none;
 		}
 	}
+
+.container{
+	// background:url($img1 + 'img/k1_1.png') no-repeat 0 0 / 100% auto,#2F2013;
+	// background-attachment: fixed;
+	min-height: 100vh;
+	background: linear-gradient(180deg, #FFD88A 0%, #FFEDBE 30%, #F5F5F5 60%, #FFFFFF 100%);
+	
+	.info-box{
+		width: 690rpx;
+		margin: 0 auto;
+		
+		.avatar{
+			width: 138rpx;
+			height: 138rpx;
+			background:url($img1 + 'img/k18.png') no-repeat 0 0 / 100% 100%;
+			border-radius: 45px;
+			
+			image{
+				width: 118rpx;
+				height: 118rpx;
+				border-radius: 45px;
+			}
+		}
+		
+		.info{
+			color: #fff;
+			
+			.nickname{
+				font-family: Source Han Sans, Source Han Sans;
+				font-weight: 500;
+				font-size: 40rpx;
+				color: #3D3834;
+				line-height: 54rpx;
+				text-align: left;
+				font-style: normal;
+				text-transform: none;
+			}
+		}
+		
+		.right{
+			display: flex;
+			align-items: center;
+			justify-content: center;
+		}
+	}
+	
+	.middle-wrapper{
+		width: 690rpx;
+		margin: 30rpx auto 20rpx;
+		display: flex;
+		align-items: center;
+		gap: 16rpx;
+	}
+	
+	.quanyi{
+		width: 180rpx;
+		height: 180rpx;
+		flex-shrink: 0;
+		border-radius: 24rpx;
+		overflow: hidden;
+		margin-left: -20rpx;
+		margin-top: -6rpx;
+		.quanyi-icon{
+			width: 110%;
+			height: 110%;
+		}
+	}
+	
+	.zhanleng{
+		width: 180rpx;
+		height: 180rpx;
+		flex-shrink: 0;
+		border-radius: 24rpx;
+		overflow: hidden;
+		margin-left: -10rpx;
+		margin-top: -6rpx;
+		.zhanleng-icon{
+			width: 110%;
+			height: 110%;
+		}
+	}
+	
+	.jin-container{
+		position: relative;
+		
+		.jin-box{
+			width: 336rpx;
+			height: 160rpx;
+			background: #FFFEF0;
+			box-shadow: 0rpx 4rpx 12rpx 0rpx rgba(175,160,130,0.48);
+			border-radius: 24rpx 24rpx 24rpx 24rpx;
+			padding: 0 20rpx;
+			
+			.jin-item{
+				flex: 1;
+				display: flex;
+				flex-direction: column;
+				justify-content: center;
+				align-items: center;
+				
+				.text1{
+					font-family: Helvetica, Helvetica;
+					font-weight: 600;
+					font-size: 32rpx;
+					color: #965538;
+					line-height: 44rpx;
+					text-align: center;
+					font-style: normal;
+					text-transform: none;
+				}
+				
+				.text2{
+					font-family: Source Han Sans CN, Source Han Sans CN;
+					font-weight: 400;
+					font-size: 24rpx;
+					color: #965538;
+					line-height: 36rpx;
+					text-align: center;
+					font-style: normal;
+					text-transform: none;
+					margin-top: 8rpx;
+				}
+			}
+			
+			.divider{
+				width: 2rpx;
+				height: 80rpx;
+				background: rgba(150, 85, 56, 0.2);
+			}
+		}
+	}
+	
+	.bottom1{
+		width: 690rpx;
+		height: 252rpx;
+		margin: 0 auto 20rpx;
+		background: #FFFFFF;
+		box-shadow: 0rpx 2rpx 12rpx 0rpx rgba(255,230,176,0.3);
+		border-radius: 24rpx 24rpx 24rpx 24rpx;
+		
+		.title{
+			width: 128rpx;
+			height: 46rpx;
+			font-family: Source Han Sans-Bold, Source Han Sans;
+			font-weight: 700;
+			font-size: 32rpx;
+			color: #3D3834;
+			line-height: 46rpx;
+			text-align: left;
+			font-style: normal;
+			text-transform: none;
+		}
+	}
+	
+	.btn{
+		width: 400rpx;
+		margin: 80rpx auto;
+		height: 82rpx;
+		background: #FF6927;
+		border-radius: 1076rpx 1076rpx 1076rpx 1076rpx;
+		border: none;
+		box-shadow: 0rpx 4rpx 12rpx 0rpx rgba(255, 105, 39, 0.3);
+		font-family: Source Han Sans CN, Source Han Sans CN;
+		font-weight: 500;
+		font-size: 32rpx;
+		color: #FFFFFF;
+		line-height: 54rpx;
+		text-align: center;
+		font-style: normal;
+		text-transform: none;
+	}
+	
+	.ad-banner{
+		width: 690rpx;
+		margin: 0 auto 20rpx;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		
+		.ad-image{
+			width: 690rpx;
+			height: 190rpx;
+			border-radius: 16rpx;
+		}
+	}
+	
+	.bottom2{
+		margin: 0 auto 30rpx;
+		width: 690rpx;
+		background: #FFFFFF;
+		border-radius: 16rpx 16rpx 16rpx 16rpx;
+		border: none;
+		box-shadow: 0rpx 4rpx 12rpx 0rpx rgba(0, 0, 0, 0.08);
+		padding: 0;
+		
+		.vertical-nav{
+			display: flex;
+			flex-direction: column;
+		}
+		
+		.nav-item-vertical{
+			
+			&:last-child{
+				border-bottom: none;
+			}
+		}
+		
+		.nav-content{
+			display: flex;
+			align-items: center;
+			padding: 30rpx 30rpx 30rpx 40rpx;
+			
+			image{
+				width: 48rpx;
+				height: 48rpx;
+				margin-right: 24rpx;
+			}
+			
+			.nav-title{
+				flex: 1;
+				width: 266rpx;
+				height: 46rpx;
+				font-family: Source Han Sans-Regular, Source Han Sans;
+				font-weight: 400;
+				font-size: 32rpx;
+				color: #3D3834;
+				line-height: 46rpx;
+				text-align: left;
+				font-style: normal;
+				text-transform: none;
+			}
+		}
+		
+		.nav-button{
+			width: 100%;
+			background-color: transparent;
+			border: none;
+			padding: 30rpx 30rpx 30rpx 40rpx;
+			display: flex;
+			align-items: center;
+			
+			&::after{
+				border: none;
+			}
+		}
+	}
+	
+	.bottom-nav{
+		display: flex;
+		width: 690rpx;
+		flex-wrap: nowrap;
+		margin: 0rpx auto;
+		align-items: center;
+		padding-left: 72rpx;
+		box-sizing: border-box;
+		gap: 72rpx;
+		
+		.bottom-nav-1{
+			display: flex;
+			flex-flow: column;
+			align-items: center;
+			margin: 25rpx 0;
+			flex: 0 0 auto;
+		}
+		
+		.ml-cart{
+			margin-left: 0;
+		}
+		
+		image{
+			width: 70rpx;
+			height: 70rpx;
+		}
+		
+		.title1{
+			font-family: Source Han Sans CN, Source Han Sans CN;
+			font-weight: 400;
+			font-size: 26rpx;
+			color: #965538;
+			line-height: 40rpx;
+			text-align: center;
+			font-style: normal;
+			text-transform: none;
+		}
+	}
+>>>>>>> dev/v1.1.0
 }

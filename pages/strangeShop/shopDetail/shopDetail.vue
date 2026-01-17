@@ -1,40 +1,44 @@
 <template>
-	<view class="container">
-		<Header :immersive="true" backColor="#fff" titleColor='#fff' title="商城"></Header>
-		
+	<view class="container shop-detail-container">
+		<Header :immersive="true" class="shop-detail-header" title=" ">
+			<image :src="$indexImg('order-buy-car.png')" @click="_A.go('pages/strangeWarehouse/gouwu/gouwu')" class="card-btn"
+			style="" mode="">
+		</image>
+		</Header>
+
 		<image style="width: 750rpx;" :src="detail.imgurl" mode="widthFix"></image>
-	
+
 		<view class="box1 f-c">
-			<view style="width: 750rpx;">
+			<view class="box1-content" style="width: 750rpx;">
 				<view class="f-j-c">
-					<view class="price">¥ {{detail.price}}</view>
-					<view class="f-c">
-						<view class="mr20">库存：{{detail.stock}}</view>
-						<view>销量：{{detail.sales}}</view>
-					</view>
+					<view class="price">¥ {{ detail.price }}</view>
 				</view>
-				<view class="mt20 title">{{detail.title}}</view>
+				<view class=" title">{{ detail.title }}</view>
+				<view class="f-c box1-desc">
+					<view class="mr20"><text>库存：</text>{{ detail.stock }}</view>
+					<view><text>销量：</text>{{ detail.sales }}</view>
+				</view>
 			</view>
 		</view>
+
 		
-		<image :src="$indexImg('img/k229.png')" @click="_A.go('pages/strangeWarehouse/gouwu/gouwu')" style="width: 100rpx;height: 100rpx;position: absolute;top: 50%;z-index: 7;right: 20rpx;" mode=""></image>
-		
-		<view class="box2 mt40">
-			<view class="t-c title mt20 mb20">商品详情</view>
+
+		<view class="box2 mt40 ">
+			<view class="t-l title mb20 pl20">商品详情</view>
 			<scroll-view scroll-y="true" style="padding: 0 20rpx;">
 				<u-parse :html="detail.content"></u-parse>
 			</scroll-view>
 		</view>
-		
-		<view class="fixed fixedbto f-j-c">			
+
+		<view class="fixed fixedbto f-j-c">
 			<view class="btn1 f-c-c" @click="pay(1)">加入购物车</view>
 			<view class="btn f-c-c" @click="pay(0)">立即购买</view>
 		</view>
-		
+
 		<uni-popup ref="gouwuPop" type="bottom">
 			<view class="gouwupop">
 				<view class="top1">
-					
+
 				</view>
 				<view class="gouwupop1 f-j-c">
 					<view class="close"></view>
@@ -48,24 +52,24 @@
 						<image :src="$indexImg('img/k49.png')" mode=""></image>
 					</view>
 				</view>
-				
+
 				<view class="gouwupop2 f-c">
 					<view class="gouwupop1-img">
 						<image :src="detail.imgurl" mode=""></image>
 					</view>
 					<view class="gouwupop1-title ml20">
 						<view>
-							<view class="tex1">{{detail.title}}</view>
-							<view class="mt10 tex2">库存：{{detail.stock}}</view>
+							<view class="tex1">{{ detail.title }}</view>
+							<view class="mt10 tex2">库存：{{ detail.stock }}</view>
 						</view>
-						<view class="price mb5">￥{{detail.price}}</view>
+						<view class="price mb5">￥{{ detail.price }}</view>
 					</view>
 				</view>
-				
+
 				<view class="gouwupop3">
 					<view class="gouwupop3-1 f-j-c">
 						<view>订单价格</view>
-						<view class="price">￥{{Number(detail.price * detail.selnum).toFixed(2)}}</view>
+						<view class="price">￥{{ Number(detail.price * detail.selnum).toFixed(2) }}</view>
 					</view>
 					<view class="gouwupop3-1 f-j-c">
 						<view>兑换数量</view>
@@ -73,15 +77,17 @@
 							<view @click="jian()" class="f-c">
 								<image :src="$indexImg('img/k21.png')" mode=""></image>
 							</view>
-							<view class="f-c">{{detail.selnum}}</view>
+							<view class="f-c">{{ detail.selnum }}</view>
 							<view @click="jia()" class="f-c">
 								<image :src="$indexImg('img/k22.png')" mode=""></image>
 							</view>
 						</view>
 					</view>
 				</view>
-				
-				<view @click="payImgIndex == 1 ? addshopping() : _A.go('pages/strangeShop/shopDetailPay/shopDetailPay?id=' + detail.id + '&selnum=' + detail.selnum),$refs.gouwuPop.close()" class="btn f-c-c">
+
+				<view
+					@click="payImgIndex == 1 ? addshopping() : _A.go('pages/strangeShop/shopDetailPay/shopDetailPay?id=' + detail.id + '&selnum=' + detail.selnum), $refs.gouwuPop.close()"
+					class="btn f-c-c">
 					确认
 				</view>
 			</view>
@@ -90,95 +96,95 @@
 </template>
 
 <script>
-	export default {
-		data() {
-			return {
-				payImgIndex:0,
-				detail:{}
+export default {
+	data() {
+		return {
+			payImgIndex: 0,
+			detail: {}
+		}
+	},
+	onLoad(option) {
+		this.$request({
+			url: 'product_detail',
+			data: {
+				product_id: option.id
+			},
+			success: res => {
+				this.detail = res.product
+				this.$set(this.detail, 'selnum', 1)
 			}
-		},
-		onLoad(option) {
+		})
+	},
+	onReady() {
+
+	},
+	methods: {
+		addshopping() {
 			this.$request({
-				url: 'product_detail',
+				url: 'product_cart_add',
 				data: {
-					product_id:option.id
+					product_id: this.detail.id,
+					num: this.detail.selnum
 				},
 				success: res => {
-					this.detail = res.product
-					this.$set(this.detail,'selnum',1)
+					uni.showToast({
+						icon: 'none',
+						title: '加入成功',
+						success() {
+							this.$refs.gouwuPop.close()
+						}
+					})
+				}, error: res => {
+					this.$refs.gouwuPop.close()
 				}
 			})
 		},
-		onReady() {
-			
-		},
-		methods: {
-			addshopping(){
+		pay(i) {
+			this.payImgIndex = i
+
+			if (i == 0) {
 				this.$request({
-					url: 'product_cart_add',
+					url: 'product_order_info',
 					data: {
-						product_id:this.detail.id,
-						num:this.detail.selnum
+						product_id: this.detail.id,
+						buy_num: 1,
+						pay_type: 1,
+						is_yue: 1
 					},
 					success: res => {
-						uni.showToast({
-							icon:'none',
-							title:'加入成功',
-							success() {
-								this.$refs.gouwuPop.close()
-							}
-						})
-					},error:res => {
-						this.$refs.gouwuPop.close()
+						this.$refs.gouwuPop.open()
 					}
 				})
-			},
-			pay(i){
-				this.payImgIndex = i
-				
-				if(i == 0){
-					this.$request({
-						url: 'product_order_info',
-						data: {
-							product_id:this.detail.id,
-							buy_num:1,
-							pay_type:1,
-							is_yue:1
-						},
-						success: res => {
-							this.$refs.gouwuPop.open()
-						}
-					})
-				}else{
-					this.$refs.gouwuPop.open()
-				}
-			},
-			jian(){
-				if(this.detail.selnum == 1){
-					uni.showToast({
-						icon:'none',
-						title:'数量不能低于1'
-					})
-					
-					this.detail.selnum
-				}
-				this.detail.selnum = this.detail.selnum - 1
-			},
-			jia(){
-				
-				if(this.detail.selnum == this.detail.stock){
-					uni.showToast({
-						icon:'none',
-						title:'数量不能大于库存'
-					})
-					return
-				}
-				this.detail.selnum = this.detail.selnum + 1
+			} else {
+				this.$refs.gouwuPop.open()
 			}
+		},
+		jian() {
+			if (this.detail.selnum == 1) {
+				uni.showToast({
+					icon: 'none',
+					title: '数量不能低于1'
+				})
+
+				this.detail.selnum
+			}
+			this.detail.selnum = this.detail.selnum - 1
+		},
+		jia() {
+
+			if (this.detail.selnum == this.detail.stock) {
+				uni.showToast({
+					icon: 'none',
+					title: '数量不能大于库存'
+				})
+				return
+			}
+			this.detail.selnum = this.detail.selnum + 1
 		}
 	}
+}
 </script>
 
 <style lang="scss" scoped>
-	@import 'shopDetail.scss';
+@import 'shopDetail.scss';
 </style>

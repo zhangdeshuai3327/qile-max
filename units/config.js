@@ -2,13 +2,14 @@
  * @Author: dreamworks.cnn@gmail.com
  * @Date: 2025-10-28 15:06:04
  * @LastEditors: dreamworks.cnn@gmail.com
- * @LastEditTime: 2025-12-16 14:25:58
+ * @LastEditTime: 2026-01-14 21:48:11
  * @FilePath: /qile/units/config.js
  * @Description: 
  * 
  * Copyright (c) 2025 by ${git_name_email}, All Rights Reserved. 
  */
 // 环境配置：dev-开发环境, test-测试环境, prod-生产环境
+// const env = 'prod'; // 修改此处可切换环境
 const env = 'test'; // 修改此处可切换环境
 
 // const base = 'https://app.cheertoys.cn'; //生产环境

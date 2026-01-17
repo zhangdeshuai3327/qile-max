@@ -1,16 +1,35 @@
 .container {
   background: #f6f6f6;
 }
-.box1 {
-  padding: 0 30rpx;
-  width: 95%;
-  height: 172rpx;
 
+.shop-detail-container{
+  .u-slot-content{
+    display: flex !important;
+      justify-content: flex-end !important;
+      padding-right: 40rpx !important;
+  }
+}
+.card-btn {
+  width: 50rpx;
+  height: 50rpx;
+  float: right;
+  z-index: 7;
+  
+  /* #ifdef APP-PLUS */
+  margin-left: 88%;
+  /* #endif */
+
+  /* #ifdef MP-WEIXIN */
+  margin-left: 88%;
+  /* #endif */
+}
+.box1 {
+  padding:  20rpx 20rpx;
+  width: 95%;
   background: #f0ebe4;
   background: #fffdfd;
   box-shadow: 0px 1px 6px 0px rgba(255, 230, 176, 0.3);
   border-radius: 12px 12px 12px 12px;
-
   margin: 0 auto;
   margin-top: 40rpx;
   z-index: 2;
@@ -23,7 +42,10 @@
   line-height: 36rpx;
   font-style: normal;
   text-transform: none;
-
+  
+  .box1-content{
+    // padding: 30rpx 0rpx;
+  }
   .price {
     font-family: Source Han Sans CN, Source Han Sans CN;
     font-weight: 500;
@@ -39,12 +61,29 @@
     font-weight: 500;
     font-size: 32rpx;
     color: #232323;
+    text-align: left;
+    margin-top: 16rpx;
+  }
+
+  .box1-desc {
+    font-family: Source Han Sans, Source Han Sans;
+    font-weight: 400;
+    font-size: 24rpx;
+    color: #ff6927;
+    margin-top: 16rpx;
+
+    text {
+      color: #a19f9d;
+    }
   }
 }
 .box2 {
   width: 95%;
   margin: 0 auto;
   min-height: 300rpx;
+  padding-top: 24rpx;
+  padding-left: 24rpx;
+  margin-top: 40rpx;
   padding-bottom: 180rpx;
   background: #ffffff;
   box-shadow: 0px 2px 4px 0px rgba(221, 214, 243, 0.45);

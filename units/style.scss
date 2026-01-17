@@ -214,16 +214,16 @@ uni-scroll-view .uni-scroll-view::-webkit-scrollbar {
 		
 	// }
 	.mt#{$i} {
-	  margin-top: $i#{$unit};
+	  margin-top: #{$i}#{$unit};
 	}
 	.mr#{$i} {
-	  margin-right: $i#{$unit};
+	  margin-right: #{$i}#{$unit};
 	}
 	.mb#{$i} {
-	  margin-bottom: $i#{$unit};
+	  margin-bottom: #{$i}#{$unit};
 	}
 	.ml#{$i} {
-	  margin-left: $i#{$unit};
+	  margin-left: #{$i}#{$unit};
 	}
 	.z-#{$i} {
 	  z-index: $i;

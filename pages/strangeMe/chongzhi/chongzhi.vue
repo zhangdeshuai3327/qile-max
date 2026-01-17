@@ -20,7 +20,7 @@
 			<view class="list">
 				<view @click="check_num = index" v-for="(item,index) in result.res" class="item mt30 relative" :class="{'act':index == check_num}">
 					<image class="item-zuan" :src="$indexImg('img/k20' + Number(index + 1) + '.png')" mode="heightFix"></image>
-					<view class="money">{{item.money}}</view>
+					<view class="money">{{item.diamonds}}</view>
 					<view v-if="check_num == index" class="absolute back f-c-c">当前选择</view>
 				</view>
 			</view>
@@ -113,7 +113,10 @@
 		},
 		computed:{
 			price(){
-				return this.check_num == 8 ? (this.money == '' ? 0 : this.money) : (this.result.res ? this.result.res[this.check_num].money : 0)
+				const  proportion = this?.result?.userinfo?.proportion || 1
+				console.log('proportion', proportion)
+				return this.check_num == 8 ? (this.money == '' ? 0 : this.money / proportion) : 
+					(this.result.res ? this.result.res[this.check_num].money : 0)
 			}
 		},
 		methods: {
