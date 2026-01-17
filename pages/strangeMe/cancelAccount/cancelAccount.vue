@@ -5,7 +5,12 @@
 		<view class="content">
 			<!-- 警告图标 -->
 			<view class="warning-icon">
-				<image :src="warningIcon" mode="widthFix" class="warning-image"></image>
+				<image 
+					:src="warningIcon" 
+					mode="widthFix" 
+					class="warning-image"
+					@error="handleImageError"
+				></image>
 			</view>
 			
 			<!-- 警告文字 -->
@@ -35,6 +40,11 @@
 <script>
 	// 常量定义
 	const TOAST_DURATION = 1500
+	
+	const API_URL = {
+		CANCEL_ACCOUNT: 'cancellation'
+	}
+	
 	const LOGIN_ROUTES = {
 		// #ifdef MP-WEIXIN
 		weixin: 'pages/login/wxLogin/wxLogin',
@@ -44,14 +54,36 @@
 		// #endif
 	}
 	
+	const MESSAGES = {
+		MODAL: {
+			TITLE: '提示',
+			CONTENT: '确认注销账号吗？注销后将无法恢复',
+			CONFIRM_TEXT: '确认',
+			CANCEL_TEXT: '取消'
+		},
+		LOADING: {
+			SUBMITTING: '提交中...'
+		},
+		TOAST: {
+			SUCCESS: '已提交注销申请',
+			FAILED: '提交失败，请稍后重试'
+		}
+	}
+	
 	export default {
 		data() {
 			return {
 				warningIcon: require('@/public/images/warning-icon.png'),
 				isSubmitting: false,
 				warningMessage: '注销账号将永久失效且不可恢复,并将放弃该账号下的所有权益资产与服务',
-				confirmMessage: '本人自愿申请注销名下平台账户,确认已结清所有相关商品,并配合完成注销手续'
+				confirmMessage: '本人自愿申请注销名下平台账户,确认已结清所有相关商品,并配合完成注销手续',
+				redirectTimer: null // 定时器引用
 			}
+		},
+		
+		// 页面卸载时清理定时器
+		onUnload() {
+			this.clearRedirectTimer()
 		},
 		
 		methods: {
@@ -64,10 +96,10 @@
 				}
 				
 				uni.showModal({
-					title: '提示',
-					content: '确认注销账号吗？注销后将无法恢复',
-					confirmText: '确认',
-					cancelText: '取消',
+					title: MESSAGES.MODAL.TITLE,
+					content: MESSAGES.MODAL.CONTENT,
+					confirmText: MESSAGES.MODAL.CONFIRM_TEXT,
+					cancelText: MESSAGES.MODAL.CANCEL_TEXT,
 					success: (res) => {
 						if (res.confirm) {
 							this.submitCancel()
@@ -76,46 +108,47 @@
 				})
 			},
 			
-		/**
-		 * 提交注销申请
-		 */
-		async submitCancel() {
-			this.isSubmitting = true
-			
-			// 显示加载提示
-			uni.showLoading({
-				title: '提交中...',
-				mask: true
-			})
-			
-			this.$request({
-				url: 'cancellation',
-				data: {},
-				success: (res) => {
-					uni.hideLoading()
-					
-					uni.showToast({
-						title: '已提交注销申请',
-						icon: 'success',
-						duration: TOAST_DURATION
-					})
-					
-					setTimeout(() => {
-						this.handleLogoutAndRedirect()
-					}, TOAST_DURATION)
-				},
-				fail: (err) => {
-					uni.hideLoading()
-					this.isSubmitting = false
-					
-					const errorMsg = err?.message || '提交失败，请稍后重试'
-					uni.showToast({
-						title: errorMsg,
-						icon: 'none'
-					})
-				}
-			})
-		},
+			/**
+			 * 提交注销申请
+			 */
+			async submitCancel() {
+				this.isSubmitting = true
+				
+				// 显示加载提示
+				uni.showLoading({
+					title: MESSAGES.LOADING.SUBMITTING,
+					mask: true
+				})
+				
+				this.$request({
+					url: API_URL.CANCEL_ACCOUNT,
+					data: {},
+					success: (res) => {
+						uni.hideLoading()
+						
+						uni.showToast({
+							title: MESSAGES.TOAST.SUCCESS,
+							icon: 'success',
+							duration: TOAST_DURATION
+						})
+						
+						// 保存定时器引用，便于清理
+						this.redirectTimer = setTimeout(() => {
+							this.handleLogoutAndRedirect()
+						}, TOAST_DURATION)
+					},
+					fail: (err) => {
+						uni.hideLoading()
+						this.isSubmitting = false
+						
+						const errorMsg = err?.message || MESSAGES.TOAST.FAILED
+						uni.showToast({
+							title: errorMsg,
+							icon: 'none'
+						})
+					}
+				})
+			},
 			
 			/**
 			 * 清空用户信息并跳转登录页
@@ -158,12 +191,41 @@
 						url: `/${route}`
 					})
 				}
+			},
+			
+			/**
+			 * 清理重定向定时器
+			 */
+			clearRedirectTimer() {
+				if (this.redirectTimer) {
+					clearTimeout(this.redirectTimer)
+					this.redirectTimer = null
+				}
+			},
+			
+			/**
+			 * 图片加载失败处理
+			 */
+			handleImageError(e) {
+				console.warn('警告图标加载失败', e)
+				// 可以设置默认图标或隐藏图标
 			}
 		}
 	}
 </script>
 
 <style lang="scss" scoped>
+	// 样式变量定义
+	$bg-color: #F6F6F6;
+	$text-color: #3D3834;
+	$primary-color: #FF7029;
+	$white: #FFFFFF;
+	$black: #000000;
+	
+	$page-padding: 40rpx;
+	$icon-size: 120rpx;
+	$btn-height: 96rpx;
+	
 	// 覆盖 Header 导航栏返回箭头样式
 	::v-deep .u-navbar {
 		.u-icon-wrap {
@@ -183,7 +245,7 @@
 				left: 0;
 				width: 20rpx;
 				height: 4rpx;
-				background: #000000;
+				background: $black;
 				transform-origin: left center;
 			}
 			
@@ -199,20 +261,20 @@
 	
 	.container {
 		min-height: 100vh;
-		background: #F6F6F6;
+		background: $bg-color;
 		padding-bottom: 100rpx;
 	}
 	
 	.content {
-		padding: 96rpx 40rpx 0;
+		padding: 96rpx $page-padding 0;
 		display: flex;
 		flex-direction: column;
 		align-items: center;
 	}
 	
 	.warning-icon {
-		width: 120rpx;
-		height: 120rpx;
+		width: $icon-size;
+		height: $icon-size;
 		margin-bottom: 34rpx;
 	}
 	
@@ -226,7 +288,7 @@
 		margin-bottom: 68rpx;
 		font-weight: 500;
 		font-size: 32rpx;
-		color: #3D3834;
+		color: $text-color;
 		line-height: 56rpx;
 		text-align: center;
 	}
@@ -234,7 +296,7 @@
 	.confirm-text {
 		max-width: 638rpx;
 		font-size: 28rpx;
-		color: #3D3834;
+		color: $text-color;
 		line-height: 40rpx;
 		text-align: justify;
 	}
@@ -243,16 +305,16 @@
 		margin-top: 758rpx;
 		display: flex;
 		justify-content: center;
-		padding: 0 40rpx;
+		padding: 0 $page-padding;
 	}
 	
 	.confirm-btn {
 		width: 686rpx;
-		height: 96rpx;
-		background: linear-gradient(90deg, #FFC947 0%, #FF7029 100%);
+		height: $btn-height;
+		background: linear-gradient(90deg, #FFC947 0%, $primary-color 100%);
 		border-radius: 500rpx;
 		font-size: 36rpx;
-		color: #FFFFFF;
+		color: $white;
 		line-height: 48rpx;
 		text-align: center;
 		box-shadow: 0 4rpx 12rpx rgba(255, 105, 39, 0.3);
