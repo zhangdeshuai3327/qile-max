@@ -4,10 +4,10 @@
 		
 		<view class="content">
 			<!-- 警告图标 -->
-			<view class="warning-icon">
+			<view class="warning-icon" v-if="!imageLoadError || currentIcon">
 				<image 
-					:src="warningIcon" 
-					mode="widthFix" 
+					:src="currentIcon" 
+					mode="aspectFit" 
 					class="warning-image"
 					@error="handleImageError"
 				></image>
@@ -38,46 +38,35 @@
 </template>
 
 <script>
-	// 常量定义
-	const TOAST_DURATION = 1500
-	
-	const API_URL = {
-		CANCEL_ACCOUNT: 'cancellation'
-	}
-	
-	const LOGIN_ROUTES = {
-		// #ifdef MP-WEIXIN
-		weixin: 'pages/login/wxLogin/wxLogin',
-		// #endif
-		// #ifdef APP-PLUS
-		app: 'pages/login/appLogin/appLogin'
-		// #endif
-	}
-	
-	const MESSAGES = {
-		MODAL: {
-			TITLE: '提示',
-			CONTENT: '确认注销账号吗？注销后将无法恢复',
-			CONFIRM_TEXT: '确认',
-			CANCEL_TEXT: '取消'
-		},
-		LOADING: {
-			SUBMITTING: '提交中...'
-		},
-		TOAST: {
-			SUCCESS: '已提交注销申请',
-			FAILED: '提交失败，请稍后重试'
-		}
-	}
+	import { CANCEL_ACCOUNT_CONFIG } from '@/units/constants.js'
 	
 	export default {
 		data() {
 			return {
+				// 使用配置文件中的图片路径
 				warningIcon: require('@/public/images/warning-icon.png'),
+				// 图片加载失败标识
+				imageLoadError: false,
+				// 提交状态
 				isSubmitting: false,
-				warningMessage: '注销账号将永久失效且不可恢复,并将放弃该账号下的所有权益资产与服务',
-				confirmMessage: '本人自愿申请注销名下平台账户,确认已结清所有相关商品,并配合完成注销手续',
-				redirectTimer: null // 定时器引用
+				// 定时器引用
+				redirectTimer: null
+			}
+		},
+		
+		computed: {
+			// 从配置中获取文案
+			warningMessage() {
+				return CANCEL_ACCOUNT_CONFIG.MESSAGES.WARNING
+			},
+			confirmMessage() {
+				return CANCEL_ACCOUNT_CONFIG.MESSAGES.CONFIRM
+			},
+			// 动态获取图片源（支持兜底）
+			currentIcon() {
+				return this.imageLoadError 
+					? CANCEL_ACCOUNT_CONFIG.IMAGES.FALLBACK_ICON 
+					: this.warningIcon
 			}
 		},
 		
@@ -95,11 +84,12 @@
 					return
 				}
 				
+				const { MODAL } = CANCEL_ACCOUNT_CONFIG.MESSAGES
 				uni.showModal({
-					title: MESSAGES.MODAL.TITLE,
-					content: MESSAGES.MODAL.CONTENT,
-					confirmText: MESSAGES.MODAL.CONFIRM_TEXT,
-					cancelText: MESSAGES.MODAL.CANCEL_TEXT,
+					title: MODAL.TITLE,
+					content: MODAL.CONTENT,
+					confirmText: MODAL.CONFIRM_TEXT,
+					cancelText: MODAL.CANCEL_TEXT,
 					success: (res) => {
 						if (res.confirm) {
 							this.submitCancel()
@@ -114,20 +104,23 @@
 			async submitCancel() {
 				this.isSubmitting = true
 				
+				const { LOADING, TOAST } = CANCEL_ACCOUNT_CONFIG.MESSAGES
+				const { TOAST_DURATION } = CANCEL_ACCOUNT_CONFIG.TIMING
+				
 				// 显示加载提示
 				uni.showLoading({
-					title: MESSAGES.LOADING.SUBMITTING,
+					title: LOADING.SUBMITTING,
 					mask: true
 				})
 				
 				this.$request({
-					url: API_URL.CANCEL_ACCOUNT,
+					url: CANCEL_ACCOUNT_CONFIG.API.CANCEL_ACCOUNT,
 					data: {},
 					success: (res) => {
 						uni.hideLoading()
 						
 						uni.showToast({
-							title: MESSAGES.TOAST.SUCCESS,
+							title: TOAST.SUCCESS,
 							icon: 'success',
 							duration: TOAST_DURATION
 						})
@@ -141,7 +134,7 @@
 						uni.hideLoading()
 						this.isSubmitting = false
 						
-						const errorMsg = err?.message || MESSAGES.TOAST.FAILED
+						const errorMsg = err?.message || TOAST.FAILED
 						uni.showToast({
 							title: errorMsg,
 							icon: 'none'
@@ -168,16 +161,18 @@
 			 * 获取登录页路由
 			 */
 			getLoginRoute() {
+				const routes = CANCEL_ACCOUNT_CONFIG.LOGIN_ROUTES
+				
 				// #ifdef MP-WEIXIN
-				return LOGIN_ROUTES.weixin
+				return routes.WEIXIN
 				// #endif
 				
 				// #ifdef APP-PLUS
-				return LOGIN_ROUTES.app
+				return routes.APP
 				// #endif
 				
-				// 默认返回微信登录页
-				return LOGIN_ROUTES.weixin || LOGIN_ROUTES.app
+				// 默认返回微信登录页（根据平台动态返回）
+				return routes.WEIXIN || routes.APP
 			},
 			
 			/**
@@ -204,11 +199,18 @@
 			},
 			
 			/**
-			 * 图片加载失败处理
+			 * 图片加载失败处理 - 使用兜底图标
 			 */
 			handleImageError(e) {
-				console.warn('警告图标加载失败', e)
-				// 可以设置默认图标或隐藏图标
+				console.warn('警告图标加载失败，使用兜底图标', e)
+				this.imageLoadError = true
+				
+				// 可选：显示提示
+				// uni.showToast({
+				// 	title: '图片加载失败',
+				// 	icon: 'none',
+				// 	duration: 1000
+				// })
 			}
 		}
 	}
