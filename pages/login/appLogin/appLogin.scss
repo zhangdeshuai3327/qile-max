@@ -244,4 +244,78 @@
 		margin: 32rpx auto 0;
 	}
 	
+	// 协议弹窗样式
+	.agreement-popup {
+		background: #FFFFFF;
+		padding: 40rpx 32rpx;
+		padding-bottom: calc(40rpx + env(safe-area-inset-bottom));
+		
+		.popup-header {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			margin-bottom: 40rpx;
+			
+			.popup-title {
+				font-family: Source Han Sans, Source Han Sans;
+				font-weight: 500;
+				font-size: 32rpx;
+				color: #3D3834;
+				line-height: 48rpx;
+			}
+			
+			.popup-close {
+				width: 48rpx;
+				height: 48rpx;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+			}
+		}
+		
+		.popup-content {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			margin-bottom: 60rpx;
+			flex-wrap: wrap;
+			
+			.agreement-link {
+				font-family: Source Han Sans, Source Han Sans;
+				font-weight: 400;
+				font-size: 28rpx;
+				color: #FF3B30;
+				line-height: 40rpx;
+			}
+			
+			.agreement-text-normal {
+				font-family: Source Han Sans, Source Han Sans;
+				font-weight: 400;
+				font-size: 28rpx;
+				color: #3D3834;
+				line-height: 40rpx;
+				margin: 0 8rpx;
+			}
+		}
+		
+		.popup-footer {
+			width: 100%;
+			
+			.popup-btn {
+				width: 100%;
+				height: 88rpx;
+				background: linear-gradient(90deg, #FF7029 0%, #FF3B30 100%);
+				border-radius: 44rpx;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				font-family: PingFang SC, PingFang SC;
+				font-weight: 400;
+				font-size: 32rpx;
+				color: #FFFFFF;
+				line-height: 48rpx;
+			}
+		}
+	}
+	
 }
