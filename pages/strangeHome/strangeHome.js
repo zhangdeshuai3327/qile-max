@@ -78,8 +78,8 @@ export default {
       // 每个元素高度：图片128rpx + padding上下20rpx + 文字高度约40rpx + margin-top 10rpx ≈ 198rpx
       // 计算行数：Math.ceil(元素数量 / 5)
       const rowCount = Math.ceil(currentPage.length / 5);
-      // 每行高度约198rpx，加上容器padding
-      const height = rowCount * 198 + 20; // 20rpx 为容器padding
+      // 每行高度约198rpx，内容自然撑开，不需要额外padding
+      const height = rowCount * 190;
       return height + 'rpx';
     },
   },
