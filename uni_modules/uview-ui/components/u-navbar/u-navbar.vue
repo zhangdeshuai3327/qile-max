@@ -4,7 +4,7 @@
 			<view class="u-status-bar" :style="{ height: statusBarHeight + 'px' }"></view>
 			<view class="u-navbar-inner" :style="[navbarInnerStyle]">
 				<view class="u-back-wrap" v-if="isBack" @tap="goBack">
-					<view class="u-icon-wrap">
+					<view class="u-icon-wrap u-icon-bold">
 						<u-icon :name="backIconName" :color="backIconColor" :size="backIconSize"></u-icon>
 					</view>
 					<view class="u-icon-wrap u-back-text u-line-1" v-if="backText" :style="[backTextStyle]">{{ backText }}</view>
@@ -319,5 +319,13 @@
 		flex: 1;
 		@include vue-flex;
 		align-items: center;
+	}
+	
+	.u-icon-bold {
+		/deep/ .u-icon__icon {
+			-webkit-text-stroke: 4rpx currentColor;
+			text-stroke: 4rpx currentColor;
+			font-weight: bold;
+		}
 	}
 </style>

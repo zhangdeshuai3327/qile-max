@@ -81,7 +81,33 @@ export default {
 			uni.login({
 				provider: 'weixin',
 				success: (res) => {
-					if (res.code) this.params.loginCode = res.code;
+					if (res.code && res.code !== 'the code is a mock one') {
+						this.params.loginCode = res.code;
+					}
+				}
+			})
+			// #endif
+		},
+		
+		/**
+			@desc: 获取真实的登录code（排除模拟值）
+			@param: callback 回调函数，参数为获取到的code
+		*/
+		getLoginCode(callback) {
+			// #ifdef MP-WEIXIN
+			uni.login({
+				provider: 'weixin',
+				success: (res) => {
+					if (res.code && res.code !== 'the code is a mock one') {
+						// 获取到真实的code
+						callback(res.code);
+					} else {
+						// 如果是模拟值，返回空字符串，避免使用模拟值
+						callback('');
+					}
+				},
+				fail: () => {
+					callback('');
 				}
 			})
 			// #endif
@@ -127,21 +153,41 @@ export default {
 			Object.keys(this.phoneObj).forEach(key => {
 				this.phoneObj[key] = data[key]
 			})
-			this.$request({
-				url: 'wx_and_mobile',
-				token: true,
-				data: {
-					phoneCode: this.phoneObj.code,
-					...this.params,
-					token: uni.getStorageSync('token')
-				},
-				success: res => {
-					uni.setStorageSync('token', res.token)
-					console.log(res);
-					this._A.toast('登录成功', 'none', () => {
-						this._A.go('pages/strangeMe/strangeMe', 4)
-					})
+			
+			// 重新获取登录code，确保使用真实的code而不是模拟值
+			this.getLoginCode((code) => {
+				// 如果获取到真实的code，则更新；如果是空字符串或模拟值，则设置为空字符串
+				if (code && code !== 'the code is a mock one') {
+					this.params.loginCode = code;
+				} else {
+					// 即使获取不到真实code，也要设置为空字符串，确保参数存在
+					this.params.loginCode = '';
 				}
+				
+				// 准备请求数据，确保包含所有必需参数
+				const requestData = {
+					phoneCode: this.phoneObj.code,
+					loginCode: this.params.loginCode || '', // 确保loginCode参数存在，即使为空
+					nickname: this.params.nickname,
+					headimg: this.params.headimg,
+					pid: this.params.pid,
+					token: uni.getStorageSync('token')
+				};
+				
+				console.log('this.params',this.params)
+				console.log('requestData',requestData)
+				this.$request({
+					url: 'wx_and_mobile',
+					token: true,
+					data: requestData,
+					success: res => {
+						uni.setStorageSync('token', res.token)
+						console.log(res);
+						this._A.toast('登录成功', 'none', () => {
+							this._A.go('pages/strangeMe/strangeMe', 4)
+						})
+					}
+				})
 			})
 		} else {
 			// 数据不完整
@@ -185,19 +231,41 @@ export default {
 			@desc: 登录
 		*/
 		login() {
-			this.$request({
-				url: 'wx_and_mobile',
-				Loading: true,
-				data: this.params,
-				success: res => {
-					// 存储token
-					uni.setStorageSync('token', res.token);
-					// 存储用户信息
-					this._A.user(res => {
-						this._A.go('', 5)
-					});
+			// #ifdef MP-WEIXIN
+			// 重新获取登录code，确保使用真实的code而不是模拟值
+			this.getLoginCode((code) => {
+				// 如果获取到真实的code，则更新；如果是空字符串或模拟值，则设置为空字符串
+				if (code && code !== 'the code is a mock one') {
+					this.params.loginCode = code;
+				} else {
+					// 即使获取不到真实code，也要设置为空字符串，确保参数存在
+					this.params.loginCode = '';
 				}
+				
+				// 准备请求数据，确保包含所有必需参数
+				const requestData = {
+					loginCode: this.params.loginCode || '', // 确保loginCode参数存在
+					nickname: this.params.nickname || this.params.name || '微信用户',
+					headimg: this.params.headimg || this.$indexImg('img/default_user.png'),
+					pid: this.params.pid || 0,
+					token: uni.getStorageSync('token') || ''
+				};
+				
+				this.$request({
+					url: 'wx_and_mobile',
+					Loading: true,
+					data: requestData,
+					success: res => {
+						// 存储token
+						uni.setStorageSync('token', res.token);
+						// 存储用户信息
+						this._A.user(res => {
+							this._A.go('', 5)
+						});
+					}
+				})
 			})
+			// #endif
 		}
 
 	}

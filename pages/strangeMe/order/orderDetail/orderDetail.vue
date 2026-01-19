@@ -1,6 +1,6 @@
 <template>
 	<view class="container">
-		<Header backColor="#fff" titleColor='#fff' title="订单详情"></Header>
+		<Header backColor="#000000" titleColor='#fff' title="订单详情"></Header>
 		
 		<!-- <view class="box3 f-j-c">
 			<view>暂无地址</view>
@@ -10,20 +10,20 @@
 		<view class="box3 f-j-c">
 			<view>
 				<view class="f-c">
-					<view>{{detail.name}}</view>
-					<view class="ml30">{{detail.mobile}}</view>
+					<view class="receiver-name">{{detail.name}}</view>
+					<view class="receiver-phone">{{detail.mobile}}</view>
 				</view>
-				<view class="mt10">
+				<view class="address-text mt10">
 					{{detail.province}}{{detail.city}}{{detail.county}}{{detail.address}}
 				</view>
 			</view>
 			<view><image style="width: 30rpx;height: 30rpx;" :src="$indexImg('img/k84.png')" mode=""></image></view>
 		</view>
 		
-		<view v-if="detail.order_list.length > 1" :style="{height:navIndex == 2 ? '326rpx' : '326rpx'}" class="item relative">
+		<view v-if="detail.order_list.length > 1" class="item relative">
 			<view class="f-j-c">
 				<view>申请时间：{{detail.addtime}}</view>
-				<view>{{detail.status == 2 ? '待收货' : detail.status == 3 ? '待收货' : '已完成'}}</view>
+				<view class="order-status-text">{{detail.status == 2 ? '待发货' : detail.status == 3 ? '待收货' : '已完成'}}</view>
 			</view>
 			<scroll-view scroll-x="true" style="margin-top: 23rpx;">
 				<view class="con-list f-c">
@@ -41,10 +41,10 @@
 			</scroll-view>
 		</view>
 		
-		<view v-else :style="{height:navIndex == 2 ? '326rpx' : '286rpx'}" class="item relative">
+		<view v-else class="item relative">
 			<view class="f-j-c">
 				<view>申请时间：{{detail.addtime}}</view>
-				<view>{{detail.status == 2 ? '待收货' : detail.status == 3 ? '待收货' : '已完成'}}</view>
+				<view class="order-status-text">{{detail.status == 2 ? '待发货' : detail.status == 3 ? '待收货' : '已完成'}}</view>
 			</view>
 			<view class="con-list-1 flex">
 				<view class="image2 relative">
@@ -67,8 +67,8 @@
 		
 		<view class="box4 f-j-c">
 			<view>
-				<view class="f-c">订单编号：{{detail.order_num}} <image style="width: 28rpx;height: 32rpx;margin-left: 12rpx;" :src="$indexImg('img/k125.png')" mode=""></image> </view>
-				<view class="mt12">订单时间：{{detail.addtime}}</view>
+				<view class="order-info-text f-c">订单编号：{{detail.order_num}} <image style="width: 28rpx;height: 32rpx;margin-left: 12rpx;" :src="$indexImg('img/k125.png')" mode=""></image> </view>
+				<view class="order-info-text mt12">订单时间：{{detail.addtime}}</view>
 			</view>
 		</view>
 	</view>
@@ -104,38 +104,106 @@
 
 <style lang="scss" scoped>
 	.container{
-		background:url($img1 + 'img/k1_1.png') no-repeat 0 0 / 100% auto,#2F2013;
-		background-attachment: fixed;
+		background: linear-gradient(to bottom, rgba(255, 236, 220, 0.77) 0, rgba(255, 236, 220, 0.77) 548rpx, #F6F6F6 548rpx, #F6F6F6 100%);
+		backdrop-filter: blur(266rpx);
 		min-height: 100vh;
 		
 		.box3{
 			padding: 30rpx 25rpx;
 			width: 690rpx;
+			height: 140rpx;
 			margin: 0 auto 20rpx;
-			background: #FFFCF8;
-			border-radius: 16rpx 16rpx 16rpx 16rpx;
+			background: #FFFFFF;
+			box-shadow: 0rpx 4rpx 12rpx 0rpx rgba(196, 196, 196, 0.1216);
+			border-radius: 24rpx;
+			
+			.receiver-name{
+				width: 96rpx;
+				height: 46rpx;
+				font-family: Source Han Sans, Source Han Sans;
+				font-weight: 500;
+				font-size: 32rpx;
+				color: #3D3834;
+				line-height: 46rpx;
+				text-align: left;
+				font-style: normal;
+				text-transform: none;
+			}
+			
+			.receiver-phone{
+				width: 170rpx;
+				height: 40rpx;
+				margin-left: 20rpx;
+				font-family: Source Han Sans, Source Han Sans;
+				font-weight: 350;
+				font-size: 28rpx;
+				color: #A19F9D;
+				line-height: 40rpx;
+				text-align: left;
+				font-style: normal;
+				text-transform: none;
+			}
+			
+			.address-text{
+				width: 422rpx;
+				height: 34rpx;
+				font-family: Source Han Sans, Source Han Sans;
+				font-weight: 350;
+				font-size: 24rpx;
+				color: #A19F9D;
+				line-height: 34rpx;
+				text-align: left;
+				font-style: normal;
+				text-transform: none;
+			}
 		}
 		
 		.box4{
 			padding: 30rpx 25rpx;
 			width: 690rpx;
+			height: 138rpx;
 			margin: 0 auto 20rpx;
-			background: #FFFCF8;
-			border-radius: 16rpx 16rpx 16rpx 16rpx;
-			border: 2rpx solid #965538;
+			background: #FFFFFF;
+			box-shadow: 0rpx 4rpx 12rpx 0rpx rgba(196, 196, 196, 0.1216);
+			border-radius: 24rpx;
+			
+			.order-info-text{
+				font-family: Source Han Sans, Source Han Sans;
+				font-weight: 400;
+				font-size: 24rpx;
+				color: #3D3834;
+				line-height: 34rpx;
+				text-align: left;
+				font-style: normal;
+				text-transform: none;
+			}
 		}
 		
 		.item{
 			width: 690rpx;
+			height: 212rpx;
 			margin: 20rpx auto;
 			padding: 20rpx 30rpx;
-			background: #FFFCF8;
-			border-radius: 16rpx 16rpx 16rpx 16rpx;
-			border: 2rpx solid #965538;
+			background: #FFFFFF;
+			box-shadow: 0rpx 4rpx 12rpx 0rpx rgba(196, 196, 196, 0.1216);
+			border-radius: 24rpx;
 			font-family: Source Han Sans CN, Source Han Sans CN;
 			font-weight: 400;
 			font-size: 24rpx;
 			color: #666666;
+			
+			.order-status-text{
+				width: 96rpx;
+				height: 46rpx;
+				font-family: Source Han Sans, Source Han Sans;
+				font-weight: 500;
+				font-size: 32rpx;
+				color: #000000;
+				line-height: 46rpx;
+				text-align: center;
+				font-style: normal;
+				text-transform: none;
+			}
 			
 			.bot{
 				position: absolute;

@@ -1,25 +1,27 @@
 <template>
 	<view class="container">
-		<Header backColor="#fff" titleColor='#fff' title="我的订单"></Header>
+		<Header backColor="#000000" titleColor='#000000' title="我的订单"></Header>
 		
 		<mescroll-body ref="mescrollRef" @init="mescrollInit" @down="downCallback" @up="init" :down="downOption"
 			:up="upOption">
 			
 			<view class="top1 f-c">
-				<view @click="changeCurrent(1)" class="top1-1" :class="{'act':current == 1}">赏品</view>
-				<view @click="changeCurrent(2)" class="top1-1" :class="{'act':current == 2}">商城</view>
+				<view @click="changeNavIndex(index)" class="top1-1" :class="{'act':navIndex == index}" v-for="(item,index) in tabNav">
+					{{item.title}}
+				</view>
 			</view>
-			<view class="tab">
-				<view @click="changeNavIndex(index)" class="tab-1 f-c-c" :class="{'act':navIndex == index}" v-for="(item,index) in tabNav">
+			
+			<view class="top2 f-c">
+				<view @click="changeCategory(index)" class="top2-1" :class="{'act2':categoryIndex == index}" v-for="(item,index) in categoryList" :key="index">
 					{{item.title}}
 				</view>
 			</view>
 			
 			<view v-for="(item,index) in shopList" :key="index">
-				<view v-if="item.order_list.length>1" :style="{height:navIndex == 2 ? '326rpx' : '406rpx'}" class="item relative">
+				<view v-if="item.order_list.length>1" class="item relative" :style="{height: categoryIndex == 0 ? '370rpx' : '400rpx'}">
 					<view class="f-j-c">
 						<view>申请时间：{{item.addtime}}</view>
-						<view>待收货</view>
+						<view class="order-status" :style="{color: navIndex == 2 ? '#A19F9D' : '#FF7029'}">{{tabNav[navIndex].title}}</view>
 					</view>
 					<scroll-view scroll-x="true" style="margin-top: 23rpx;">
 						<view class="con-list f-c">
@@ -40,10 +42,10 @@
 					</view>
 				</view>
 				
-				<view v-else :style="{height:navIndex == 2 ? '326rpx' : '406rpx'}" class="item relative">
+				<view v-else class="item relative" :style="{height: categoryIndex == 0 ? '370rpx' : '400rpx'}">
 					<view class="f-j-c">
 						<view>申请时间：{{item.addtime}}</view>
-						<view>待收货</view>
+						<view class="order-status" :style="{color: navIndex == 2 ? '#A19F9D' : '#FF7029'}">{{tabNav[navIndex].title}}</view>
 					</view>
 					<view class="con-list-1 flex">
 						<view class="image2 relative">
@@ -77,36 +79,102 @@
 	export default {
 		data() {
 			return {
-				current:1,
 				tabNav:[{title:'待发货',id:2},{title:'待收货',id:3},{title:'已完成',id:4}],
 				navIndex:0,
+				categoryList:[{title:'盒库',id:1},{title:'商城',id:2},{title:'许愿',id:3}],
+				categoryIndex:1,
 				shopList:[]
 			}
 		},
 		onLoad(option) {
-			this.navIndex = option.type
+			this.navIndex = option.type || 0
 		},
 		methods: {
-			changeCurrent(i){
-				this.current = i
-				this.mescroll.resetUpScroll(true)
-			},
 			changeNavIndex(i){
 				this.navIndex = i
 				this.mescroll.resetUpScroll(true)
 			},
+			changeCategory(i){
+				this.categoryIndex = i
+				this.mescroll.resetUpScroll(true)
+			},
 			init(page){
-				this.$request({
-					url:'myorder',
-					data: {
-						type:this.tabNav[this.navIndex].id,order_type:this.current == 1 ? 2 : 1
-					},
-					success: res => {
-						this.shopList = res.order.list
-						
-						this.mescroll.endBySize(res.order.list.length, res.order.count)
+				// 开发调试用的模拟数据
+				const mockData = {
+					order: {
+						list: [
+							{
+								id: 1,
+								addtime: '2024-04-18 12:00:00',
+								order_list: [
+									{
+										imgurl: 'https://via.placeholder.com/172',
+										num: 6,
+										order_type: 2,
+										shang_id: 10,
+										title: '万代RG突击自由强袭红异端高达',
+										price: '59.9'
+									}
+								]
+							},
+							{
+								id: 2,
+								addtime: '2024-04-17 10:30:00',
+								order_list: [
+									{
+										imgurl: 'https://via.placeholder.com/172',
+										num: 3,
+										order_type: 2,
+										shang_id: 15,
+										title: '高达模型套装',
+										price: '89.9'
+									},
+									{
+										imgurl: 'https://via.placeholder.com/172',
+										num: 2,
+										order_type: 3,
+										shang_id: 5,
+										title: '限定版手办',
+										price: '129.9'
+									}
+								]
+							},
+							{
+								id: 3,
+								addtime: '2024-04-16 15:20:00',
+								order_list: [
+									{
+										imgurl: 'https://via.placeholder.com/172',
+										num: 1,
+										order_type: 2,
+										shang_id: 8,
+										title: '机动战士高达',
+										price: '199.9'
+									}
+								]
+							}
+						],
+						count: 3
 					}
-				})
+				};
+				
+				// 使用模拟数据（调试用）
+				this.shopList = mockData.order.list;
+				this.mescroll.endBySize(mockData.order.list.length, mockData.order.count);
+				
+				// 生产环境取消下面的注释，注释掉上面的模拟数据
+				// this.$request({
+				// 	url:'myorder',
+				// 	data: {
+				// 		type:this.tabNav[this.navIndex].id,
+				// 		order_type:this.categoryList[this.categoryIndex].id
+				// 	},
+				// 	success: res => {
+				// 		this.shopList = res.order.list
+				// 		
+				// 		this.mescroll.endBySize(res.order.list.length, res.order.count)
+				// 	}
+				// })
 			}
 		}
 	}
@@ -114,84 +182,133 @@
 
 <style lang="scss" scoped>
 	.container{
-		background:url($img1 + 'img/k1_1.png') no-repeat 0 0 / 100% auto,#2F2013;
-		background-attachment: fixed;
+		position: relative;
+		background: linear-gradient(180deg, #FFECDC 0%, #FFECDC 400rpx, #F6F6F6 548rpx, #F6F6F6 100%);
 		min-height: 100vh;
+		
+		&::before{
+			content: '';
+			position: absolute;
+			top: 0;
+			left: 0;
+			right: 0;
+			height: 548rpx;
+			background: linear-gradient(180deg, rgba(255, 236, 220, 0.8) 0%, rgba(246, 246, 246, 0) 100%);
+			filter: blur(266rpx);
+			z-index: 0;
+		}
+		
+		/deep/ mescroll-body{
+			position: relative;
+			z-index: 1;
+		}
+		
+		/deep/ .u-navbar{
+			position: relative;
+			z-index: 1;
+		}
 		
 		.top1{
 			width: 690rpx;
-			margin: 0 auto;
+			margin: 44rpx auto 0 auto;
 			height: 68rpx;
-			background: #F0EBE4;
-			border-radius: 12rpx 12rpx 12rpx 12rpx;
-			border: 2rpx solid #965538;
 			padding:0 5rpx;
+			gap: 60rpx;
+			position: relative;
+			z-index: 1;
 			
 			.top1-1{
-				width: 50%;
-				height: 60rpx;
-				line-height: 60rpx;
-				text-align: center;
-				font-family: Source Han Sans CN, Source Han Sans CN;
-				font-weight: 500;
+				width: 96rpx;
+				height: 54rpx;
+				line-height: 40rpx;
+				text-align: left;
+				font-family: Alimama ShuHeiTi, Alimama ShuHeiTi;
+				font-weight: 700;
 				font-size: 32rpx;
-				color: #965538;
-				text-align: center;
+				color: #A19F9D;
 				font-style: normal;
 				text-transform: none;
+				position: relative;
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				justify-content: flex-start;
 			}
 			
 			.act{
-				width: 50%;
-				height: 60rpx;
-				text-align: center;
-				background: #FF6927;
-				border-radius: 10rpx 10rpx 10rpx 10rpx;
-				color: #fff;
+				color: #000000;
+				
+				&::after{
+					content: '';
+					position: absolute;
+					bottom: 0;
+					left: 50%;
+					transform: translateX(-50%);
+					width: 48rpx;
+					height: 8rpx;
+					background: linear-gradient(90deg, #FFC947 0%, #FF7029 100%);
+					border-radius: 0rpx;
+				}
 			}
 		}
 		
-		.tab{
+		.top2{
 			width: 690rpx;
-			margin: 30rpx auto;
-			display: flex;
-			justify-content: space-between;
+			margin: 24rpx auto 0 auto;
+			height: 68rpx;
+			padding:0 5rpx;
+			gap: 24rpx;
+			position: relative;
+			z-index: 1;
 			
-			.tab-1{
-				width: 226rpx;
-				height: 72rpx;
-				background: #FFFCF8;
-				border-radius: 12rpx 12rpx 12rpx 12rpx;
-				border: 2rpx solid #965538;
+			.top2-1{
+				width: 96rpx;
+				height: 42rpx;
+				line-height: 42rpx;
+				text-align: center;
 				font-family: Source Han Sans CN, Source Han Sans CN;
 				font-weight: 500;
 				font-size: 28rpx;
-				color: #965538;
-				line-height: 36rpx;
-				text-align: center;
-				font-style: normal;
-				text-transform: none;
+				color: #666666;
+				background: #FFFFFF;
+				border-radius: 1182rpx;
 			}
 			
-			.act{
-				background: #FFCD6A;
-				box-shadow: inset 0rpx -4rpx 0rpx 0rpx #F2A66A;
-				border-radius: 10rpx 10rpx 10rpx 10rpx;
+			.act2{
+				background: linear-gradient(270deg, #FFD54B 0%, #FF6927 100%);
+				box-shadow: 0rpx 4rpx 12rpx 0rpx rgba(255, 105, 39, 0.3);
 				color: #FFFFFF;
+				font-weight: 600;
 			}
 		}
 		
 		.item{
 			width: 690rpx;
-			margin: 20rpx auto;
+			height: 400rpx;
+			margin: 16rpx auto;
 			padding: 20rpx 30rpx;
-			background: #FFFCF8;
-			border-radius: 16rpx 16rpx 16rpx 16rpx;
-			border: 2rpx solid #965538;
+			background: #FFFFFF;
+			box-shadow: 0rpx 4rpx 12rpx 0rpx rgba(196, 196, 196, 0.1216);
+			border-radius: 24rpx;
 			font-family: Source Han Sans CN, Source Han Sans CN;
 			font-weight: 400;
 			font-size: 24rpx;
 			color: #666666;
+			position: relative;
+			z-index: 1;
+			
+			.order-status{
+				width: 72rpx;
+				height: 34rpx;
+				font-family: Source Han Sans, Source Han Sans;
+				font-weight: 500;
+				font-size: 24rpx;
+				color: #FF7029;
+				line-height: 34rpx;
+				text-align: left;
+				font-style: normal;
+				text-transform: none;
+			}
 			
 			.bot{
 				position: absolute;
@@ -199,27 +316,33 @@
 				bottom: 20rpx;
 				
 				.btn{
-					width: 164rpx;
-					height: 60rpx;
-					background: #FFE5A7;
-					border-radius: 1076rpx 1076rpx 1076rpx 1076rpx;
-					border: 2rpx solid #965538;
-					font-family: Source Han Sans CN, Source Han Sans CN;
-					font-weight: 500;
+					width: 160rpx;
+					height: 50rpx;
+					background: #EEEEEE;
+					border-radius: 644rpx;
+					font-family: Source Han Sans, Source Han Sans;
+					font-weight: 400;
 					font-size: 24rpx;
-					color: #965538;
+					color: #3D3834;
+					line-height: 34rpx;
+					text-align: center;
+					font-style: normal;
+					text-transform: none;
 				}
 				
 				.btn1{
-					font-family: Source Han Sans CN, Source Han Sans CN;
-					font-weight: 500;
+					width: 160rpx;
+					height: 50rpx;
+					background: #FFE8DC;
+					border-radius: 644rpx;
+					font-family: Source Han Sans, Source Han Sans;
+					font-weight: 400;
 					font-size: 24rpx;
-					color: #FFFFFF;
-					width: 164rpx;
-					height: 60rpx;
-					background: #FF6927;
-					border-radius: 1076rpx 1076rpx 1076rpx 1076rpx;
-					border: 2rpx solid #965538;
+					color: #FF7029;
+					line-height: 34rpx;
+					text-align: center;
+					font-style: normal;
+					text-transform: none;
 				}
 			}
 			
