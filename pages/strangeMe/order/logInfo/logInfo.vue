@@ -3,8 +3,8 @@
 		<view class="container">
 			<Header titleColor="#000000" backColor="#000000" title="物流详情"></Header>
 
-			<!-- 订单卡片 - 显示多个商品 -->
-			<view class="order-card">
+			<!-- 盒库订单卡片 - 显示多个商品 -->
+			<view v-if="type === 0" class="order-card">
 				<!-- 顶部：共X件 状态 -->
 				<view class="order-header">
 					<view>
@@ -45,6 +45,29 @@
 					<view class="logistics-number">
 						<text class="label">快递单号：</text>
 						<text class="value">{{order.courier_number}}</text>
+						<image class="copy-icon" :src="copyIcon" mode="aspectFit" @tap="_A.copy(order.courier_number)"></image>
+					</view>
+				</view>
+			</view>
+			
+			<!-- 商城订单卡片 - 显示单个商品图片 -->
+			<view v-else class="card w100 f-c mb15">
+				<view class="img img-center mr25 relative" :style="{backgroundImage:`url(${order.imgurl})`}">
+				</view>
+
+				<view class="info f1">
+					<view class="info_a mb37">
+						<text>物流状态：</text>
+						<text>运输中</text>
+					</view>
+					<view class="info_b mb37">
+						<text>
+							快递公司：{{order.courier_name}}
+						</text>
+					</view>
+
+					<view class="info_b f-c">
+						<text>快递单号：{{order.courier_number}}</text>
 						<image class="copy-icon" :src="copyIcon" mode="aspectFit" @tap="_A.copy(order.courier_number)"></image>
 					</view>
 				</view>
@@ -109,6 +132,7 @@
 			return {
 				copyIcon: require('@/public/images/copy.png'),
 				showAll: false,
+				type: 1,  // 来源类型：0=盒库（多商品），1=商城（单商品）
 				// 测试数据 - 用于UI验收
 				tracesData: [
 					{
@@ -163,12 +187,16 @@
 				],
 				id: '',
 				order: {
+					// 商城订单数据
+					imgurl: 'https://via.placeholder.com/160',
+					courier_name: '中通快递',
+					courier_number: '75338194411234',
+					status: 3,  // 测试数据：3=待收货，会显示确认收货按钮
+					
+					// 盒库订单数据
 					totalCount: 3,  // 商品总数
 					statusText: '已完成',  // 订单状态文本
-					courier_name: '顺丰快递',
-					courier_number: '254841569641548',
-					status: 3,  // 测试数据：3=待收货，会显示确认收货按钮
-					order_list: [  // 商品列表
+					order_list: [  // 商品列表（盒库用）
 						{
 							imgurl: 'https://via.placeholder.com/160/FF6927/FFFFFF?text=商品1',
 							title: '赏品名称商品名称赏品名称',
@@ -192,9 +220,11 @@
 			_A = this._A;
 			if (options.id) {
 				this.id = options.id;
-				this.init()
 			}
-
+			if (options.type !== undefined) {
+				this.type = Number(options.type);  // 0=盒库（多商品），1=商城（单商品）
+			}
+			this.init()
 		},
 		onShow() {
 
@@ -207,57 +237,8 @@
 				@desc: 初始化
 			*/
 			init() {
-				// ========== 当前使用测试数据，待后端接口修复后启用以下代码 ==========
-				// console.log('传递给接口的 order_id:', this.id)
-				// 
-				// this.$request({
-				// 	url: 'express_detail',
-				// 	data: {
-				// 		order_id: this.id
-				// 	},
-				// 	success: res => {
-				// 		this.order = res.order
-				// 		
-				// 		// 计算商品总数：遍历 order_list，累加每个商品的 num
-				// 		if (this.order.order_list && this.order.order_list.length > 0) {
-				// 			this.order.totalCount = this.order.order_list.reduce((total, item) => {
-				// 				return total + (item.num || 0)
-				// 			}, 0)
-				// 		}
-				// 		
-				// 		// 根据 status 映射订单状态文本
-				// 		// status = 2: 待发货, status = 3: 待收货, 其他: 已完成
-				// 		if (this.order.status == 2) {
-				// 			this.order.statusText = '待发货'
-				// 		} else if (this.order.status == 3) {
-				// 			this.order.statusText = '待收货'
-				// 		} else {
-				// 			this.order.statusText = '已完成'
-				// 		}
-				// 		
-				// 		// 处理物流轨迹数据，转换字段名
-				// 		const list = res.express?.result?.list || []
-				// 		this.tracesData = list.map((trace) => {
-				// 			return {
-				// 				status: trace.AcceptStation || trace.status || '',
-				// 				node_time: trace.AcceptTime || trace.node_time || '',
-				// 				phone: trace.phone || '',
-				// 				statusName: trace.statusName || '',
-				// 				isDelivered: false
-				// 			}
-				// 		})
-				// 		
-				// 		// 判断第一条物流信息是否为已送达
-				// 		if (this.tracesData.length > 0) {
-				// 			const deliveredKeywords = ['签收', '已送达', '已签收', '已妥投', '已收货', '派送', '投递', '收件人']
-				// 			const firstStatus = this.tracesData[0].status
-				// 			this.tracesData[0].isDelivered = deliveredKeywords.some(keyword => firstStatus.includes(keyword))
-				// 		}
-				// 	}
-				// })
-				// ========== 接口代码结束 ==========
-				
-				console.log('当前使用测试数据展示UI效果')
+				// 当前使用测试数据展示UI效果
+				// 待后端接口完善后，可以在这里调用真实接口
 			},
 			
 			/**
@@ -271,55 +252,46 @@
 				@desc: 确认收货
 			*/
 			confirmReceipt() {
-				// 测试模式下的确认收货
 				uni.showModal({
 					title: '提示',
-					content: '当前为测试模式，确认收货功能待后端接口修复后启用',
-					showCancel: false
+					content: '确认收货后将无法撤销，确定已收到货物吗？',
+					success: (res) => {
+						if (res.confirm) {
+							uni.showLoading({
+								title: '处理中...',
+								mask: true
+							})
+							
+							this.$request({
+								url: 'confirm_receipt',
+								data: {
+									order_id: this.id
+								},
+								success: res => {
+									uni.hideLoading()
+									uni.showToast({
+										title: '确认收货成功',
+										icon: 'success',
+										duration: 2000
+									})
+									setTimeout(() => {
+										uni.navigateBack({
+											delta: 1
+										})
+									}, 2000)
+								},
+								fail: err => {
+									uni.hideLoading()
+									uni.showToast({
+										title: '操作失败，请重试',
+										icon: 'none',
+										duration: 2000
+									})
+								}
+							})
+						}
+					}
 				})
-				
-				// ========== 待后端接口修复后启用以下代码 ==========
-				// uni.showModal({
-				// 	title: '提示',
-				// 	content: '确认收货后将无法撤销，确定已收到货物吗？',
-				// 	success: (res) => {
-				// 		if (res.confirm) {
-				// 			uni.showLoading({
-				// 				title: '处理中...',
-				// 				mask: true
-				// 			})
-				// 			
-				// 			this.$request({
-				// 				url: 'confirm_receipt',
-				// 				data: {
-				// 					order_id: this.id
-				// 				},
-				// 				success: res => {
-				// 					uni.hideLoading()
-				// 					uni.showToast({
-				// 						title: '确认收货成功',
-				// 						icon: 'success',
-				// 						duration: 2000
-				// 					})
-				// 					setTimeout(() => {
-				// 						uni.navigateBack({
-				// 							delta: 1
-				// 						})
-				// 					}, 2000)
-				// 				},
-				// 				fail: err => {
-				// 					uni.hideLoading()
-				// 					uni.showToast({
-				// 						title: '操作失败，请重试',
-				// 						icon: 'none',
-				// 						duration: 2000
-				// 					})
-				// 				}
-				// 			})
-				// 		}
-				// 	}
-				// })
-				// ========== 接口代码结束 ==========
 			}
 		}
 	}
@@ -352,7 +324,59 @@
 		backdrop-filter: blur(266rpx);
 		min-height: 100vh;
 		
-		// 订单卡片 - 新样式
+		// 商城订单卡片 - 单商品样式
+		.card {
+			width: 690rpx;
+			height: 212rpx;
+			padding: 30rpx;
+			background: #FFFFFF;
+			box-shadow: 0rpx 4rpx 12rpx 0rpx rgba(196, 196, 196, 0.1216);
+			border-radius: 24rpx;
+			margin: 0 auto 30rpx;
+
+			.img {
+				width: 160rpx;
+				height: 160rpx;
+				border-radius: 10rpx;
+				background-size: cover;
+				background-position: center;
+			}
+
+			.info {
+				.info_a {
+					font-size: 28rpx;
+					font-weight: 400;
+					line-height: 1;
+
+					text:nth-child(1) {
+						color: #333;
+					}
+
+					text:nth-child(2) {
+						color: #FF6927;
+					}
+				}
+
+				.info_b {
+					font-family: Source Han Sans, Source Han Sans;
+					font-weight: 400;
+					font-size: 24rpx;
+					color: #3D3834;
+					line-height: 34rpx;
+					text-align: left;
+					font-style: normal;
+					text-transform: none;
+
+					.copy-icon {
+						width: 32rpx;
+						height: 32rpx;
+						margin-left: 12rpx;
+					}
+				}
+			}
+		}
+		
+		// 盒库订单卡片 - 多商品样式
 		.order-card {
 			width: 690rpx;
 			margin: 0 auto 30rpx;

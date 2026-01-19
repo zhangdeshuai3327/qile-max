@@ -37,7 +37,7 @@
 						</view>
 					</scroll-view>
 					<view v-if="navIndex != 2" class="bot f-c">
-						<view @tap.stop="_A.go(`pages/strangeMe/order/logInfo/logInfo?id=${item.id}`)" v-if="navIndex == 1" class="btn f-c-c ml20">查看物流</view>
+						<view @tap.stop="_A.go(`pages/strangeMe/order/logInfo/logInfo?id=${item.id}&type=${categoryIndex}`)" v-if="navIndex == 1" class="btn f-c-c ml20">查看物流</view>
 						<view @click="_A.go('pages/strangeMe/order/orderDetail/orderDetail?order_id=' + item.id)" class="btn1 f-c-c ml20">查看详情</view>
 					</view>
 				</view>
@@ -66,7 +66,7 @@
 						</view>
 					</view>
 					<view v-if="navIndex != 2" class="bot f-c">
-						<view @tap.stop="_A.go(`pages/strangeMe/order/logInfo/logInfo?id=${item.id}`)" v-if="navIndex == 1" class="btn f-c-c ml20">查看物流</view>
+						<view @tap.stop="_A.go(`pages/strangeMe/order/logInfo/logInfo?id=${item.id}&type=${categoryIndex}`)" v-if="navIndex == 1" class="btn f-c-c ml20">查看物流</view>
 						<view @click="_A.go('pages/strangeMe/order/orderDetail/orderDetail?order_id=' + item.id)" class="btn1 f-c-c ml20">查看详情</view>
 					</view>
 				</view>
