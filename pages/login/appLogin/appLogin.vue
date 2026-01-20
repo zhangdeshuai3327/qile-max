@@ -29,7 +29,7 @@
 		
 		<view class="btn_5">
 			<view class="f-c agreement-box">
-				<view @click="zzz=!zzz" class="checkbox-wrapper">
+				<view @click="showAgreementPopup" class="checkbox-wrapper">
 					<image :src="$indexImg('img/k31.png')" v-if="zzz" />
 					<image :src="$indexImg('img/k30.png')" v-else />
 				</view>
@@ -38,6 +38,26 @@
 				</view>
 			</view>
 		</view>
+		
+		<!-- 协议确认弹窗 -->
+		<u-popup v-model="showPopup" mode="bottom" :mask-close-able="false" :border-radius="24" :safe-area-inset-bottom="true" @close="handlePopupClose">
+			<view class="agreement-popup">
+				<view class="popup-header">
+					<view class="popup-title">请阅读并同意以下条款</view>
+					<view class="popup-close" @click="closePopup">
+						<u-icon name="close" color="#999999" size="20"></u-icon>
+					</view>
+				</view>
+				<view class="popup-content">
+					<text class="agreement-link" @click="_A.go('packageRule/battle/battle?id=1&title=用户协议')">《用户协议》</text>
+					<text class="agreement-text-normal">与</text>
+					<text class="agreement-link" @click="_A.go('packageRule/battle/battle?id=2&title=隐私政策')">《用户隐私条款》</text>
+				</view>
+				<view class="popup-footer">
+					<view class="popup-btn" @click="agreeAndContinue">同意并继续</view>
+				</view>
+			</view>
+		</u-popup>
 	</view>
 </template>
 
@@ -46,6 +66,7 @@
 		data() {
 			return {
 				zzz: false,
+				showPopup: false, // 控制协议弹窗显示
 				/*当前秒数*/
 				second: 60,
 				send_btn_txt: '获取',
@@ -74,6 +95,24 @@
 			});
 		},
 		methods: {
+			// 显示协议弹窗
+			showAgreementPopup() {
+				this.showPopup = true;
+			},
+			// 关闭弹窗（不勾选）
+			closePopup() {
+				this.showPopup = false;
+			},
+			// 处理弹窗关闭事件
+			handlePopupClose() {
+				// 弹窗关闭时，如果用户没有点击"同意并继续"，则不做任何操作
+				// zzz 的值保持不变
+			},
+			// 同意并继续（关闭弹窗并勾选）
+			agreeAndContinue() {
+				this.zzz = true;
+				this.showPopup = false;
+			},
 			sendyzm() {
 				if(this.zzz){
 					let that = this;
