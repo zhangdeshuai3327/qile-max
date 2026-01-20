@@ -53,6 +53,9 @@
 			<!-- 商城订单卡片 - 显示单个商品图片 -->
 			<view v-else class="card w100 f-c mb15">
 				<view class="img img-center mr25 relative" :style="{backgroundImage:`url(${order.imgurl})`}">
+					<!-- <view class="count absolute f-c j-c">
+						共计1件
+					</view> -->
 				</view>
 
 				<view class="info f1">
@@ -68,6 +71,8 @@
 
 					<view class="info_b f-c">
 						<text>快递单号：{{order.courier_number}}</text>
+
+						<!-- 按钮-复制 -->
 						<image class="copy-icon" :src="copyIcon" mode="aspectFit" @tap="_A.copy(order.courier_number)"></image>
 					</view>
 				</view>
@@ -75,7 +80,7 @@
 
 			<!-- 物流 -->
 			<view class="log w100 " v-if="tracesData.length > 0">
-				<view class="content w100">
+				<view class="content w100 ">
 					<template v-for="(item, index) in tracesData">
 						<!-- 第一个已送达节点使用自定义样式 -->
 						<view v-if="(showAll || index < 4) && index === 0 && item.isDelivered === true" :key="'custom-' + index" class="custom-delivered-node">
@@ -109,13 +114,6 @@
 				</view>
 			</view>
 			<u-empty v-else text="暂无物流信息" mode="data"></u-empty>
-			
-			<!-- 确认收货按钮 - 只在待收货状态(status=3)时显示 -->
-			<view v-if="order && order.status === 3" class="confirm-btn-wrapper">
-				<view class="confirm-btn" @tap="confirmReceipt">
-					确认收货
-				</view>
-			</view>
 
 		</view>
 	</view>
@@ -131,16 +129,15 @@
 		data() {
 			return {
 				copyIcon: require('@/public/images/copy.png'),
-				showAll: false,
+				showAll: false,  // 控制查看更多/收起
 				type: 1,  // 来源类型：0=盒库（多商品），1=商城（单商品）
-				// 测试数据 - 用于UI验收
 				tracesData: [
 					{
 						status: '【郑州市】快件已签收【郑州金水一部】',
 						node_time: '2025-07-07 12:20:30',
 						phone: '',
-						statusName: '',
-						isDelivered: true  // 测试已送达状态
+						statusName: '已签收',
+						isDelivered: true  // 标记为已送达
 					},
 					{
 						status: '【郑州市】快件离开【郑州中专】已发往【郑州金水】',
@@ -185,13 +182,13 @@
 						isDelivered: false
 					}
 				],
+
 				id: '',
 				order: {
 					// 商城订单数据
 					imgurl: 'https://via.placeholder.com/160',
 					courier_name: '中通快递',
 					courier_number: '75338194411234',
-					status: 3,  // 测试数据：3=待收货，会显示确认收货按钮
 					
 					// 盒库订单数据
 					totalCount: 3,  // 商品总数
@@ -199,17 +196,17 @@
 					order_list: [  // 商品列表（盒库用）
 						{
 							imgurl: 'https://via.placeholder.com/160/FF6927/FFFFFF?text=商品1',
-							title: '赏品名称商品名称赏品名称',
+							title: '商品名称商品名称',
 							num: 1
 						},
 						{
 							imgurl: 'https://via.placeholder.com/160/FFC947/FFFFFF?text=商品2',
-							title: '赏品名称商品名称赏品名称',
+							title: '商品名称商品名称',
 							num: 1
 						},
 						{
 							imgurl: 'https://via.placeholder.com/160/FF7029/FFFFFF?text=商品3',
-							title: '赏品名称商品名称赏品名称',
+							title: '商品名称商品名称',
 							num: 1
 						}
 					]
@@ -237,8 +234,48 @@
 				@desc: 初始化
 			*/
 			init() {
-				// 当前使用测试数据展示UI效果
-				// 待后端接口完善后，可以在这里调用真实接口
+				this.$request({
+					url: 'express_detail',
+					data: {
+						order_id: this.id
+					},
+					success: res => {
+						const orderData = res.order
+						
+						// 处理订单基础信息
+						this.order = {
+							...orderData,
+							// 商城订单数据
+							imgurl: orderData.order_list && orderData.order_list.length > 0 ? orderData.order_list[0].imgurl : '',
+							courier_name: orderData.courier_name || '',
+							courier_number: orderData.courier_number || '',
+							
+							// 盒库订单数据
+							totalCount: orderData.order_list ? orderData.order_list.reduce((sum, item) => sum + (item.num || 0), 0) : 0,
+							statusText: this.getStatusText(orderData.status),
+							order_list: orderData.order_list || []
+						}
+						
+						// 处理物流轨迹数据，标记第一个节点是否为已送达
+						const list = res.express.result.list || []
+						this.tracesData = list.map((item, index) => ({
+							...item,
+							isDelivered: index === 0 && (item.statusName === '已签收' || item.status.includes('已签收'))
+						}))
+					}
+				})
+			},
+			
+			/**
+				@desc: 根据状态值获取状态文本
+			*/
+			getStatusText(status) {
+				const statusMap = {
+					2: '待发货',
+					3: '待收货',
+					4: '已完成'
+				}
+				return statusMap[status] || '未知状态'
 			},
 			
 			/**
@@ -246,59 +283,13 @@
 			*/
 			toggleShowAll() {
 				this.showAll = !this.showAll
-			},
-			
-			/**
-				@desc: 确认收货
-			*/
-			confirmReceipt() {
-				uni.showModal({
-					title: '提示',
-					content: '确认收货后将无法撤销，确定已收到货物吗？',
-					success: (res) => {
-						if (res.confirm) {
-							uni.showLoading({
-								title: '处理中...',
-								mask: true
-							})
-							
-							this.$request({
-								url: 'confirm_receipt',
-								data: {
-									order_id: this.id
-								},
-								success: res => {
-									uni.hideLoading()
-									uni.showToast({
-										title: '确认收货成功',
-										icon: 'success',
-										duration: 2000
-									})
-									setTimeout(() => {
-										uni.navigateBack({
-											delta: 1
-										})
-									}, 2000)
-								},
-								fail: err => {
-									uni.hideLoading()
-									uni.showToast({
-										title: '操作失败，请重试',
-										icon: 'none',
-										duration: 2000
-									})
-								}
-							})
-						}
-					}
-				})
 			}
 		}
 	}
 </script>
 
 <style lang="scss" scoped>
-	/deep/ .u-navbar-title {
+	::v-deep .u-navbar-title {
 		width: 128rpx !important;
 		height: 46rpx !important;
 		font-family: Source Han Sans, Source Han Sans !important;
@@ -311,7 +302,7 @@
 		text-transform: none !important;
 	}
 	
-	/deep/ .u-line-1 {
+	::v-deep .u-line-1 {
 		font-family: Source Han Sans, Source Han Sans !important;
 		font-weight: 500 !important;
 		font-size: 32rpx !important;
@@ -324,7 +315,6 @@
 		backdrop-filter: blur(266rpx);
 		min-height: 100vh;
 		
-		// 商城订单卡片 - 单商品样式
 		.card {
 			width: 690rpx;
 			height: 212rpx;
@@ -338,8 +328,19 @@
 				width: 160rpx;
 				height: 160rpx;
 				border-radius: 10rpx;
-				background-size: cover;
-				background-position: center;
+
+				.count {
+					left: 0;
+					bottom: 0;
+					width: 160rpx;
+					height: 36rpx;
+					background: rgba(0, 0, 0, 0.6);
+					border-radius: 0rpx 0rpx 10rpx 10rpx;
+					font-size: 20rpx;
+					font-weight: 400;
+					color: #222;
+					line-height: 1;
+				}
 			}
 
 			.info {
@@ -553,19 +554,19 @@
 
 		.content {
 			width: 690rpx;
-			min-height: 774rpx;
-			margin: 0 auto 30rpx;
+			margin: 0 auto;
 			padding: 30rpx;
-			background: #FFFFFF;
-			box-shadow: 0rpx 4rpx 12rpx 0rpx rgba(196, 196, 196, 0.1216);
-			border-radius: 24rpx;
+			background: #FFFCF8;
+			border-radius: 16rpx 16rpx 16rpx 16rpx;
+			border: 2rpx solid #965538;
+			border-radius: 20rpx 20rpx 20rpx 20rpx;
 			
-			/deep/ .total-wrap:not(:last-child) .node-container {
+			::v-deep .total-wrap:not(:last-child) .node-container {
 				border-bottom: 1rpx solid #F5F5F5;
 				padding-bottom: 20rpx;
 			}
 			
-			/deep/ .node-desc {
+			::v-deep .node-desc {
 				font-family: Source Han Sans, Source Han Sans;
 				font-weight: 350;
 				font-size: 28rpx;
@@ -639,7 +640,6 @@
 				}
 			}
 			
-			
 			// 查看更多物流信息节点样式
 			.view-more-node {
 				display: flex;
@@ -686,28 +686,6 @@
 						}
 					}
 				}
-			}
-		}
-		
-		
-		.confirm-btn-wrapper {
-			width: 100%;
-			display: flex;
-			justify-content: center;
-			padding: 40rpx 0;
-			
-			.confirm-btn {
-				width: 344rpx;
-				height: 92rpx;
-				background: #FF6927;
-				border-radius: 1076rpx;
-				display: flex;
-				align-items: center;
-				justify-content: center;
-				font-size: 32rpx;
-				font-weight: 500;
-				color: #FFFFFF;
-				cursor: pointer;
 			}
 		}
 	}

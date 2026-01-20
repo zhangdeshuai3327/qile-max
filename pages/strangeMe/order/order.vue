@@ -17,8 +17,8 @@
 				</view>
 			</view>
 			
-			<view v-for="(item,index) in shopList" :key="index">
-				<view v-if="item.order_list.length>1" class="item relative" :style="{height: categoryIndex == 0 ? '370rpx' : '400rpx'}">
+		<view v-for="(item,index) in shopList" :key="index">
+			<view v-if="item.order_list.length>1" class="item relative" :style="{minHeight: categoryIndex == 0 ? '310rpx' : '400rpx'}" @click="(categoryIndex == 0 && navIndex == 0) || navIndex == 2 ? _A.go('pages/strangeMe/order/orderDetail/orderDetail?order_id=' + item.id + '&status=' + tabNav[navIndex].id) : ''">
 					<view class="f-j-c">
 						<view>申请时间：{{item.addtime}}</view>
 						<view class="order-status" :style="{color: navIndex == 2 ? '#A19F9D' : '#FF7029'}">{{tabNav[navIndex].title}}</view>
@@ -36,41 +36,43 @@
 							</view>
 						</view>
 					</scroll-view>
-					<view v-if="navIndex != 2" class="bot f-c">
+					<!-- 底部按钮：仅待发货-盒库不显示按钮，其他都显示 -->
+					<view v-if="navIndex != 2 && !(categoryIndex == 0 && navIndex == 0)" class="bot f-c">
 						<view @tap.stop="_A.go(`pages/strangeMe/order/logInfo/logInfo?id=${item.id}&type=${categoryIndex}`)" v-if="navIndex == 1" class="btn f-c-c ml20">查看物流</view>
-						<view @click="_A.go('pages/strangeMe/order/orderDetail/orderDetail?order_id=' + item.id)" class="btn1 f-c-c ml20">查看详情</view>
+						<view @click.stop="_A.go('pages/strangeMe/order/orderDetail/orderDetail?order_id=' + item.id + '&status=' + tabNav[navIndex].id)" class="btn1 f-c-c ml20">查看详情</view>
 					</view>
 				</view>
-				
-				<view v-else class="item relative" :style="{height: categoryIndex == 0 ? '370rpx' : '400rpx'}">
-					<view class="f-j-c">
-						<view>申请时间：{{item.addtime}}</view>
-						<view class="order-status" :style="{color: navIndex == 2 ? '#A19F9D' : '#FF7029'}">{{tabNav[navIndex].title}}</view>
+		
+		<view v-else class="item relative" :style="{minHeight: categoryIndex == 0 ? '310rpx' : '400rpx'}" @click="(categoryIndex == 0 && navIndex == 0) || navIndex == 2 ? _A.go('pages/strangeMe/order/orderDetail/orderDetail?order_id=' + item.id + '&status=' + tabNav[navIndex].id) : ''">
+				<view class="f-j-c">
+					<view>申请时间：{{item.addtime}}</view>
+					<view class="order-status" :style="{color: navIndex == 2 ? '#A19F9D' : '#FF7029'}">{{tabNav[navIndex].title}}</view>
+				</view>
+				<view class="con-list-1 flex">
+					<view class="image2 relative">
+						<!-- {{$indexImg('img/w' + item.order_list[0].shang_id + '.png')}} -->
+						<image :src="item.order_list[0].imgurl" mode=""></image>
+						<image v-if="item.order_list[0].order_type == 2"  :class="item.order_list[0].shang_id >= 14 ? 'image3_2' : 'image3_1' " class="absolute" :src="$indexImg('img/w' + item.order_list[0].shang_id + '.png')" mode=""></image>
+						<image v-if="item.order_list[0].order_type == 3" class="image3 absolute" :src="$indexImg('img/p' + item.order_list[0].shang_id + '.png')" mode=""></image>
 					</view>
-					<view class="con-list-1 flex">
-						<view class="image2 relative">
-							<!-- {{$indexImg('img/w' + item.order_list[0].shang_id + '.png')}} -->
-							<image :src="item.order_list[0].imgurl" mode=""></image>
-							<image v-if="item.order_list[0].order_type == 2"  :class="item.order_list[0].shang_id >= 14 ? 'image3_2' : 'image3_1' " class="absolute" :src="$indexImg('img/w' + item.order_list[0].shang_id + '.png')" mode=""></image>
-							<image v-if="item.order_list[0].order_type == 3" class="image3 absolute" :src="$indexImg('img/p' + item.order_list[0].shang_id + '.png')" mode=""></image>
+					<view class="con-list-right">
+						<view>
+							<view class="tex1">{{item.order_list[0].title}}</view>
+							<view class="tex2 mt12">品类:高达</view>
 						</view>
-						<view class="con-list-right">
-							<view>
-								<view class="tex1">{{item.order_list[0].title}}</view>
-								<view class="tex2 mt12">品类:高达</view>
-							</view>
-							<view class="f-j-c">
-								<view class="tex3">￥{{item.order_list[0].price}}</view>
-								<view class="tex2">x1</view>
-							</view>
+						<view class="f-j-c">
+							<view class="tex3">{{item.order_list[0].price}}积分</view>
+							<view class="tex2">x{{item.order_list[0].num || 1}}</view>
 						</view>
 					</view>
-					<view v-if="navIndex != 2" class="bot f-c">
-						<view @tap.stop="_A.go(`pages/strangeMe/order/logInfo/logInfo?id=${item.id}&type=${categoryIndex}`)" v-if="navIndex == 1" class="btn f-c-c ml20">查看物流</view>
-						<view @click="_A.go('pages/strangeMe/order/orderDetail/orderDetail?order_id=' + item.id)" class="btn1 f-c-c ml20">查看详情</view>
-					</view>
+				</view>
+				<!-- 底部按钮：仅待发货-盒库不显示按钮，其他都显示 -->
+				<view v-if="navIndex != 2 && !(categoryIndex == 0 && navIndex == 0)" class="bot f-c">
+					<view @tap.stop="_A.go(`pages/strangeMe/order/logInfo/logInfo?id=${item.id}&type=${categoryIndex}`)" v-if="navIndex == 1" class="btn f-c-c ml20">查看物流</view>
+					<view @click.stop="_A.go('pages/strangeMe/order/orderDetail/orderDetail?order_id=' + item.id + '&status=' + tabNav[navIndex].id)" class="btn1 f-c-c ml20">查看详情</view>
 				</view>
 			</view>
+		</view>
 		</mescroll-body>
 	</view>
 </template>
@@ -282,20 +284,21 @@
 			}
 		}
 		
-		.item{
-			width: 690rpx;
-			height: 400rpx;
-			margin: 16rpx auto;
-			padding: 20rpx 30rpx;
-			background: #FFFFFF;
-			box-shadow: 0rpx 4rpx 12rpx 0rpx rgba(196, 196, 196, 0.1216);
-			border-radius: 24rpx;
-			font-family: Source Han Sans CN, Source Han Sans CN;
-			font-weight: 400;
-			font-size: 24rpx;
-			color: #666666;
-			position: relative;
-			z-index: 1;
+	.item{
+		width: 690rpx;
+		min-height: 310rpx;
+		margin: 16rpx auto;
+		padding: 20rpx 30rpx 80rpx 30rpx;  // 增加底部padding为按钮留出空间
+		background: #FFFFFF;
+		box-shadow: 0rpx 4rpx 12rpx 0rpx rgba(196, 196, 196, 0.1216);
+		border-radius: 24rpx 24rpx 24rpx 24rpx;
+		font-family: Source Han Sans CN, Source Han Sans CN;
+		font-weight: 400;
+		font-size: 24rpx;
+		color: #666666;
+		position: relative;
+		z-index: 1;
+		box-sizing: border-box;
 			
 			.order-status{
 				width: 72rpx;
