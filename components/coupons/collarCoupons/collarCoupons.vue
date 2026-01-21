@@ -6,7 +6,7 @@
 					<scroll-view scroll-y="true" style="height: 500rpx;">
 						<view class="list">
 							<view v-for="(item, index) in info.coupon" class="item f-c">
-								<view class="price">¥<text>{{ item.money }}</text></view>
+								<view class="price">¥<text>{{ parseInt(item.money) }}</text></view>
 								<view class="card-right">
 									<view class="mb10 title">{{ item.title }}</view>
 									<view class="title1">全场通用券，有效期至{{ item.day }}</view>
