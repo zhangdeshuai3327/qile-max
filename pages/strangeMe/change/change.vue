@@ -71,6 +71,16 @@
 					return;
 				}
 				
+				// 检查是否包含空格
+				if (nickname.includes(' ') || /\s/.test(nickname)) {
+					uni.showToast({
+						title: '昵称不能包含空格',
+						icon: 'none',
+						duration: 2000
+					});
+					return;
+				}
+				
 				// 长度检查 - 最少2个字符
 				if (nickname.length < 2) {
 					uni.showToast({
