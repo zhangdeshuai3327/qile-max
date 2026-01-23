@@ -1,17 +1,19 @@
 <template>
 	<view class="container">
-		
 		<mescroll-body ref="mescrollRef" @init="mescrollInit" @down="downCallback" @up="init" :down="downOption"
 			:up="upOption">
-			<Header backColor="#fff" titleColor='#fff' title="充值"></Header>
+			<Header backColor="#000000" titleColor='#000000' title="钻石充值"></Header>
 			<view class="box1 f-j-c" v-if="result">
 				<view class="left">
-					<view class="txt1 mt25">当前余额</view>
-					<view class="txt2 mt20">{{result.userinfo.yue}}</view>
+					<view class="txt1 mt25">钻石余额</view>
+					<view class="txt2 mt20">{{result.userinfo.yue}}
+						<image class="diamond-icon" src="/static/images/diamond.png" mode="widthFix"></image>
+					</view>
+					
 				</view>
 				<view class="right">
 					<view class="zuanshi"></view>
-					<view class="bac3 f-c-c mt20" @click="_A.go('pages/strangeMe/zuanshi/zuanshi')">钻石明细</view>
+					<view class="bac3 f-c-c mt20" @click="_A.go('pages/strangeMe/zuanshi/zuanshi')">钻石明细>></view>
 				</view>
 			</view>
 			
@@ -19,21 +21,21 @@
 			
 			<view class="list">
 				<view @click="check_num = index" v-for="(item,index) in result.res" class="item mt30 relative" :class="{'act':index == check_num}">
-					<image class="item-zuan" :src="$indexImg('img/k20' + Number(index + 1) + '.png')" mode="heightFix"></image>
-					<view class="money">{{item.diamonds}}</view>
-					<view v-if="check_num == index" class="absolute back f-c-c">当前选择</view>
+					<view class="item-box">
+						<image class="item-zuan" :src="$indexImg('img/k20' + Number(index + 1) + '.png')" mode="heightFix"></image>
+						<view class="money-text">{{item.diamonds}}<text style="font-size: 20rpx; color: #1BCBFF;">钻石</text></view>
+					</view>
+					<view class="money">￥{{item.diamonds}}</view>
+					
 				</view>
 			</view>
 			
 			<view @click="check_num = 8" class="zidingyi f-j-c relative" :class="{'act':check_num == 8}">
-				<input v-model="money" maxlength="8" placeholder-style="color:rgba(150, 85, 56, 0.6)" type="number" placeholder="自行填写充值金额"/>
+				<input v-model="money" maxlength="8" placeholder-style="color:#A19F9D" type="number" placeholder="自行填写充值金额"/>
 				<image class="zuan1" :src="$indexImg('img/k207.png')" mode="heightFix"></image>
-				<view v-if="check_num == 8" class="absolute back f-c-c">当前选择</view>
 			</view>
 		</mescroll-body>
-		
-		
-		
+			
 		<view class="fixed bto">
 			<view class="flex">
 				<view @click="is_check = !is_check" class="mt2 mr15">
@@ -61,9 +63,16 @@
 					</view>
 				</view>
 			</view>
+
+
+
+
+
+
+
 			<view class="f-j-c">
 				<view class="ty1">
-					共计：￥ <text>{{price}}</text>
+					共计：<text>{{price}}</text>
 				</view>
 				<view class="btn f-c-c" @tap="$u.throttle(payment, 1000)">立即支付</view>
 			</view>
@@ -80,7 +89,8 @@
 				result:'',
 				money:'',
 				check_num:0,
-				platform:1
+				platform:1,
+				showMorePay: false 	// 控制支付方式折叠状态
 			}
 		},
 		onLoad() {			
@@ -156,7 +166,11 @@
 					    console.log('充值请求失败', err) 
 					  }
 				})
+			},
+			toggleMorePay() {
+				this.showMorePay = !this.showMorePay;
 			}
+
 			
 		}
 	}
@@ -164,12 +178,15 @@
 
 <style lang="scss">
 	.container{
-		height: 2000rpx;
+		
+		width: 750rpx;
+		min-height: 100vh;
+		background:linear-gradient(180deg, #FFD88A 0%, #FFEDBE 282rpx, #F5F5F5 282rpx, #FFFFFF 100%);
 	}
 	
 	.pay{
 		margin: 0 auto 20rpx;
-		background: #F0EBE4;
+		background: linear-gradient( 180deg, #FFF2ED 0%, #FFFFFF 100%);
 		border-radius: 24rpx 24rpx 24rpx 24rpx;
 		
 		.pay1{
@@ -192,11 +209,19 @@
 	}
 	
 	.bto{
+		font-family: Source Han Sans, Source Han Sans;
+		font-weight: 400;
+		font-size: 24rpx;
+		color: #666666;
+		line-height: 34rpx;
+		text-align: left;
+		font-style: normal;
+		text-transform: none;
 		padding: 30rpx;
 		line-height: 36rpx;
 		bottom: 0;
 		width: 750rpx;
-		background: #F0EBE4;
+		background: linear-gradient( 180deg, #FFF2ED 0%, #FFFFFF 100%);
 		border-radius: 32rpx 32rpx 0rpx 0rpx;
 		
 		.btn{
@@ -219,6 +244,7 @@
 				font-weight: 500;
 				font-size: 36rpx;
 				color: #FF6927;
+				border-radius: 1076rpx 1076rpx 1076rpx 1076rpx;
 			}
 		}
 	}
@@ -228,31 +254,27 @@
 		padding: 0 40rpx;
 		margin: 40rpx auto;
 		height: 184rpx;
-		background: #F0EBE4;
+		background: linear-gradient( 180deg, #FFFFFF 0%, #F6F6F6 100%);
 		border-radius: 16rpx 16rpx 16rpx 16rpx;
-		
+		border: 2rpx solid #DDDDDD;
+		font-family: Source Han Sans, Source Han Sans;
+		font-weight: 400;
+		font-size: 32rpx;
+		line-height: 46rpx;
+		text-align: left;
+		font-style: normal;
+		text-transform: none;
+		margin-top: 22rpx;
 		.zuan1{
 			width: 104.54rpx;
 			height: 96.32rpx;
 		}
 		
-		.back{
-			width: 128rpx;
-			height: 40rpx;
-			background: #FFB640;
-			border-radius: 0rpx 8rpx 0rpx 16rpx;
-			border: 2rpx solid #965538;
-			
-			top: 0;
-			right: 0;
-			
-			font-size: 24rpx;
-			color: #FFFFFF;
-		}
+
 	}
 	
 	.act{
-		border: 8rpx solid #965538;
+		background: linear-gradient( 180deg, #FFF7E4 0%, #FFE3D6 100%) !important;
 	}
 	
 	.list{
@@ -264,42 +286,55 @@
 		.item{
 			width: 334rpx;
 			height: 184rpx;
-			background: #F0EBE4;
+			background: linear-gradient( 180deg, #FFFFFF 0%, #F6F6F6 100%);
 			border-radius: 16rpx 16rpx 16rpx 16rpx;
-			
+			border: 2rpx solid #DDDDDD;
 			display: flex;
 			flex-flow: column;
 			justify-content: center;
 			align-items: center;
-			
+			margin-top: 20rpx;
+			//让图片和文字水平排列
+			.item-box{
+				display: flex;
+				align-items: center;
+				margin-top: 32rpx;
+			//让文字和价格垂直排列	
+				.money-text{
+					display: flex ;
+					flex-direction: column;
+					align-items: center;
+					margin-left: 4rpx;
+					font-size: 40rpx;
+					color: #1BCBFF;
+				}
+			}
+
 			.item-zuan{
 				height: 96rpx;
+				
 			}
 			
 			.money{
+				margin-top: 6rpx;
 				font-family: DIN, DIN;
 				font-weight: 700;
-				font-size: 36rpx;
-				color: #965538;
+				font-size: 32rpx;
+				color: #979797;
+				text-align: center;
+				border-radius: 0rpx 0rpx 22rpx 22rpx;
+				width: 100%;
+				height:56rpx;
+				background: #EEEEEE;
+				border-radius: 0rpx 0rpx 22rpx 22rpx;
 			}
-			
-			.back{
-				width: 128rpx;
-				height: 40rpx;
-				background: #FFB640;
-				border-radius: 0rpx 8rpx 0rpx 16rpx;
-				border: 2rpx solid #965538;
-				
-				top: 0;
-				right: 0;
-				
-				font-size: 24rpx;
-				color: #FFFFFF;
-			}
+
+
 		}
 		
 		.act{
-			border: 8rpx solid #965538;
+			//修改选择后的背景颜色
+			border: 2rpx solid #FF6927;
 		}
 	}
 	
@@ -308,49 +343,83 @@
 		height: 208rpx;
 		margin: 0 auto;
 		padding: 20rpx 40rpx 0;
-		background: url($indexImg + 'img/k52.png') no-repeat 0 0 / 100% 100%;
+		background: linear-gradient( 90deg, #FFC947 0%, #FF7029 100%);
+		border-radius: 24rpx 24rpx 24rpx 24rpx;
 		text-align: center;
 
 		.left{
 			.txt1{
-				font-size: 28rpx;
-				color: #965538;
-			}
-			
-			.txt2{
-				font-family: HelloFont WenYiHei, HelloFont WenYiHei;
+				width: 112rpx;
+				height: 38rpx;
+				font-family: Source Han Sans, Source Han Sans;
 				font-weight: 400;
-				font-size: 36rpx;
-				color: #965538;
+				font-size:28rpx;
+				color: #FFFFFF;
+				line-height: 37rpx;
+				text-align: right;
+				font-style: normal;
+				text-transform: none;
+				display: flex;
+				flex-direction: column;
+				margin-top: 8rpx;
+			}
+			.txt2{
+				width: 300rpx;
+				height: 68rpx;
+				font-family: D-DIN, D-DIN;	
+				font-weight: 700;
+				font-size: 60rpx;
+				color: #FFFFFF;
+				line-height: 72rpx;
+				text-align: left;
+				font-style: normal;
+				text-transform: none;
+				display: flex;
+				align-items: center;
+
+				
+			}
+			.diamond-icon {
+				width: 48rpx;
+				height: 48rpx;
+				margin-left: 4rpx;
 			}
 		}
 		
 		.right{
-			.zuanshi{
-				width: 72rpx;
-				margin: 0 auto;
-				height: 72rpx;
-				background: url($indexImg + 'img/k51.png') no-repeat 0 0 / 100% 100%;
-			}
 			
 			.bac3{
-				width: 136rpx;
-				height: 48rpx;
-				background: #FF6927;
-				border-radius: 1076rpx 1076rpx 1076rpx 1076rpx;
-				border: 2rpx solid #965538;
-				
-				font-size: 24rpx;
+				display: flex;
+				flex-direction: column;
+				width: 152rpx;
+				height: 38rpx;
+				font-family: Source Han Sans, Source Han Sans;
+				font-weight: 400;
+				font-size:28rpx;
 				color: #FFFFFF;
+				line-height: 37rpx;
+				text-align: right;
+				font-style: normal;
+				text-transform: none;
+				letter-spacing: 2rpx;
+				margin-top: 86rpx !important;
 			}
+
 		}
 		
 		
 	}
 	
 	.title{
-		font-weight: 700;
+		width: 256rpx;
+		height: 38rpx;
+		font-family: Source Han Sans, Source Han Sans;
+		font-weight: 500;
 		font-size: 32rpx;
-		color: #FFFFFF;
+		color: #3D3D3D;
+		line-height: 37rpx;
+		text-align: right;
+		font-style: normal;
+		text-transform: none;
 	}
 </style>
