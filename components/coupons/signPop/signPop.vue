@@ -16,8 +16,8 @@
 							<!-- 奖励金额 -->
 							<view class="reward-amount">
 								<view>
-								<text v-if="item.type == 1">{{ item.zuanshi || '0.1' }}</text>
-								<text v-else class="price-text">¥{{ item.amount || '10' }}</text>
+								<text v-if="item.type == 1">{{ item.zuanshi }}</text>
+								<text v-else class="price-text">¥{{ item.money }}</text>
 
 								<view v-if="index == 6" class="last-reward-text">
 									<view v-if="item.type == 1" class="diamond-text">钻石</view>
