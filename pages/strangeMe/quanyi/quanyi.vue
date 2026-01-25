@@ -36,7 +36,7 @@
 			<view class="avatar">头像框</view>
 			<view class="biaoshi">标识</view>
 			<view class="jiangli">奖励</view>
-			<view class="jingyan">所需经验值</view>
+			<view class="jingyan">所需经验</view>
 		</view>
 		
 		<view v-for="(item,index) in lever" :key="index" class="box3 f-c mt20">
@@ -202,7 +202,7 @@
 		font-family: Source Han Sans CN, Source Han Sans CN;
 		font-weight: 400;
 		font-size: 32rpx;
-		color: #FFFFFF;
+		color:  #3D3834;
 		
 		.dengji{
 			width: 100rpx;

@@ -2,7 +2,9 @@
 	// background:url($img1 + 'img/k1_1.png') no-repeat 0 0 / 100% auto,#2F2013;
 	background-attachment: fixed;
 	min-height: 100vh;
-	
+	.shop-list{
+		margin-top: 20rpx;
+	}
 	.header-title {
 		padding: 0 30rpx;
 		font-family: ZhenyanGB, ZhenyanGB;
@@ -39,4 +41,5 @@
 			margin: 0 10rpx 0 20rpx;
 		}
 	}
+	
 }

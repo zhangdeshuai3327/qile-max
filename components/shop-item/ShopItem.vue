@@ -125,11 +125,11 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-.shop-item:first-child {
-	margin-top: 14rpx;
-}
+// .shop-item:first-child {
+// 	margin-top: 14rpx;
+// }
 .shop-item {
-	width: 336rpx;
+	width: 334rpx !important;
 	padding-bottom: 20rpx;
 	background: #F0EBE4;
 	border-radius: 16rpx 16rpx 16rpx 16rpx;
@@ -153,9 +153,9 @@ export default {
 	}
 
 	.shop-item-img {
-		width: 320rpx;
+		width: 100%;
 		height: 320rpx;
-		margin: 8rpx auto;
+		margin: 0 auto 8rpx auto ;
 		border-radius: 16rpx 16rpx 16rpx 16rpx;
 		overflow: hidden;
 	}
@@ -171,6 +171,7 @@ export default {
 		text-align: left;
 		font-style: normal;
 		text-transform: none;
+		min-height: 80rpx;
 	}
 
 	.shoped-num {
@@ -292,6 +293,7 @@ export default {
 	box-shadow: 0px 1px 6px 0px rgba(255, 230, 176, 0.9);
 	border-radius: 12px 12px 12px 12px;
 	border: none;
+	padding: 8rpx;
 }
 
 // 首页样式

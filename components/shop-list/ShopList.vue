@@ -85,7 +85,7 @@ export default {
 	
 	// 设置子元素（ShopItem）的宽度为两列布局
 	::v-deep .shop-item {
-		width: 331rpx; // (690 - 28) / 2 = 331rpx
+		width: 361rpx; // (690 - 28) / 2 = 331rpx
 		margin-bottom: 20rpx;
 	}
 }

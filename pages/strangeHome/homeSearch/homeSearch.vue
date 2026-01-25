@@ -11,7 +11,7 @@
 			</view>
 		</Header>
 		
-		<mescroll-body ref="mescrollRef" @init="mescrollInit" @down="downCallback" @up="init" :down="downOption"
+		<mescroll-body class="search-shop-list" ref="mescrollRef" @init="mescrollInit" @down="downCallback" @up="init" :down="downOption"
 			:up="upOption">
 			
 			<!-- 商品 -->

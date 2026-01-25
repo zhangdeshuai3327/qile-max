@@ -30,7 +30,7 @@
               </view>
             </view>
 
-            <!-- 日消费满额福袋 -->
+            <!-- 月消费满额福袋 -->
             <view v-if="navIndex == 1" class="content-wrapper">
               <view class="item-title">{{ item.title }}</view>
               <view class="item-price"><text class="item-price-symbol">¥</text>{{ item.price }}</view>
@@ -86,7 +86,7 @@ export default {
     return {
       tabNav: [
         { title: '新人福袋', cateId: 3 },
-        { title: '日消费满额福袋', cateId: 1 },
+        { title: '月消费满额福袋', cateId: 1 },
         { title: '活动福袋', cateId: 2 }
       ],
       navIndex: 0,

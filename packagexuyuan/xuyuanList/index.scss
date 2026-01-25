@@ -43,9 +43,9 @@
 			display: inline-block;     /* 防止内容撑开整列 */
 			
 			.shop-item-img{
-				width: 320rpx;
+				width: 100%;
 				height: 320rpx;
-				margin: 8rpx auto;
+				margin: 0 auto 8rpx auto ;
 				border-radius: 16rpx 16rpx 16rpx 16rpx;
 				overflow: hidden;
 			}
@@ -61,6 +61,7 @@
 				text-align: left;
 				font-style: normal;
 				text-transform: none;
+				min-height: 88rpx;
 			}
 			
 			.shop-item-type{
