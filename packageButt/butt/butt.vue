@@ -191,12 +191,9 @@
 </template>
 
 <script>
-	import ZhanWei from "../../components/zhanWei/zhanWei.vue";
 
 	export default {
-		components: {
-			ZhanWei
-		},
+		
 		data() {
 			return {
 				swiperId: 0,

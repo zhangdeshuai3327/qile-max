@@ -1,6 +1,6 @@
 <template>
 	<view class="container">
-		<Header backColor="#fff" titleColor='#fff' title="我的卡劵"></Header>
+		<Header backColor="#000000" titleColor='#000000' title="我的卡劵"></Header>
 		
 		<view class="tab">
 			<view @click="changeNavIndex(index)" class="tab-1 f-c-c" :class="{'act':navIndex == index}" v-for="(item,index) in tabNav">
@@ -8,18 +8,28 @@
 			</view>
 		</view>
 		
-		<view :key="index" v-for="(item,index) in list" class="item f-j-c">
-			<view class="f-c">
-				<view class="text1">{{item.money}}</view>
-				
-				<view class="ml40">
-					<view>{{item.title}}</view>
-					<view>{{item.end_time}}</view>
-				</view>
-				
-				
+		<view :key="index" v-for="(item,index) in list" class="item">
+			<image class="item-bg" src="/static/images/kajuan.png" mode="aspectFill"></image>
+			
+			<!-- 左侧价格 -->
+			<view class="left-price">
+				<view class="text1">￥{{parseInt(item.money)}}</view>
 			</view>
-			<view v-if="navIndex == 0" @click="shiyong(item)" class="btn f-c-c mr30">立即使用</view>
+			
+			<!-- 右侧内容 -->
+			<view class="right-content">
+				<view class="title">{{item.title}}</view>
+				<view class="time">{{item.end_time}}</view>
+			</view>
+			
+			<!-- 立即使用按钮 -->
+			<view v-if="navIndex == 0" @click="shiyong(item)" class="btn f-c-c">立即使用</view>
+			
+			<!-- 已使用按钮 -->
+			<view v-if="navIndex == 1" class="btn-used f-c-c">已使用</view>
+			
+			<!-- 已过期标识 -->
+			<image v-if="navIndex == 2" class="expired-img" :src="require('@/static/images/expired.png')" mode="aspectFit"></image>
 		</view>
 	</view>
 </template>
@@ -75,68 +85,159 @@
 		.tab{
 			width: 690rpx;
 			margin: 0 auto;
+			margin-bottom: 64rpx;
 			display: flex;
-			justify-content: space-between;
+			justify-content: flex-start;
+			gap: 60rpx;
+			padding: 0 30rpx;
 			
 			.tab-1{
-				width: 226rpx;
-				height: 72rpx;
-				background: #FFFCF8;
-				border-radius: 12rpx 12rpx 12rpx 12rpx;
-				border: 2rpx solid #965538;
-				font-family: Source Han Sans CN, Source Han Sans CN;
-				font-weight: 500;
-				font-size: 28rpx;
-				color: #965538;
-				line-height: 36rpx;
-				text-align: center;
+				position: relative;
+				width: 96rpx;
+				height: 40rpx;
+				font-family: Alimama ShuHeiTi, Alimama ShuHeiTi;
+				font-weight: 700;
+				font-size: 32rpx;
+				color: #A19F9D;
+				line-height: 40rpx;
+				text-align: left;
 				font-style: normal;
 				text-transform: none;
 			}
 			
 			.act{
-				background: #FFCD6A;
-				box-shadow: inset 0rpx -4rpx 0rpx 0rpx #F2A66A;
-				border-radius: 10rpx 10rpx 10rpx 10rpx;
-				color: #FFFFFF;
+				color: #3D3834;
+				
+				// 下划线
+				&::after{
+					content: '';
+					position: absolute;
+					left: 50%;
+					transform: translateX(-50%);
+					bottom: -8rpx;
+					width: 48rpx;
+					height: 8rpx;
+					background: linear-gradient(90deg, #FFC947 0%, #FF7029 100%);
+					border-radius: 0rpx;
+				}
 			}
 		}
 		
 		.item{
-			padding: 0 0rpx;
+			position: relative;
 			width: 690rpx;
-			margin: 20rpx auto;
-			margin: 30rpx auto 0;
-			height: 168rpx;
-			background: url($indexImg + 'img/k182.png') no-repeat 0 0 / 100% 100%;
+			height: 160rpx;
+			margin: 0 auto;
+			margin-top: 12rpx;
+			overflow: hidden;
+			border-radius: 24rpx;
+			display: flex;
+			align-items: center;
+			padding: 0 30rpx;
 			
-			.text1{
-				width: 160rpx;
-				text-align: center;
-				font-weight: 700;
-				font-size: 48rpx;
-				color: #B65E1E;
+			&:first-child{
+				margin-top: 0;
 			}
 			
-			.text2{
-				
+			.item-bg{
+				position: absolute;
+				top: 0;
+				left: 0;
+				width: 100%;
+				height: 100%;
+				z-index: 0;
+				border-radius: 24rpx;
 			}
 			
-			.text3{
+			> view{
+				position: relative;
+				z-index: 1;
+			}
+			
+			// 左侧价格区域
+			.left-price{
+				width: 100rpx;
+				flex-shrink: 0;
+				display: flex;
+				align-items: center;
+				justify-content: flex-start;
 				
+				.text1{
+					font-family: D-DIN, D-DIN;
+					font-weight: 700;
+					font-size: 56rpx;
+					color: #FF6927;
+					line-height: 1;
+					text-align: left;
+				}
+			}
+			
+			// 右侧内容
+			.right-content{
+				flex: 1;
+				display: flex;
+				flex-direction: column;
+				justify-content: center;
+				gap: 8rpx;
+				margin-left: 30rpx;
+				
+				.title{
+					font-family: Source Han Sans, Source Han Sans;
+					font-weight: 500;
+					font-size: 32rpx;
+					color: #3D3834;
+					line-height: 44rpx;
+				}
+				
+				.time{
+
+					font-family: Source Han Sans, Source Han Sans;
+					font-weight: 400;
+					font-size: 24rpx;
+					color: #A19F9D;
+					line-height: 34rpx;
+				}
 			}
 			
 			.btn{
 				width: 132rpx;
 				height: 50rpx;
 				background: #FF6927;
-				border-radius: 1076rpx 1076rpx 1076rpx 1076rpx;
-				border: 2rpx solid #965538;
+				border-radius: 1076rpx;
+				flex-shrink: 0;
+				margin-left: 20rpx;
 				
 				font-family: Source Han Sans CN, Source Han Sans CN;
 				font-weight: 350;
 				font-size: 24rpx;
 				color: #FFFFFF;
+				line-height: 34rpx;
+				text-align: center;
+			}
+			
+			.btn-used{
+				width: 132rpx;
+				height: 50rpx;
+				background: #EEEEEE;
+				border-radius: 1076rpx;
+				flex-shrink: 0;
+				margin-left: 20rpx;
+				
+				font-family: Source Han Sans, Source Han Sans;
+				font-weight: 350;
+				font-size: 24rpx;
+				color: #A19F9D;
+				line-height: 34rpx;
+				text-align: center;
+				font-style: normal;
+				text-transform: none;
+			}
+			
+			.expired-img{
+				width: 132rpx;
+				height: 132rpx;
+				flex-shrink: 0;
+				margin-left: 20rpx;
 			}
 		}
 	}

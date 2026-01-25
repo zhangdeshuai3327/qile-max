@@ -12,7 +12,7 @@
 	<view>
 		<u-navbar :isFixed="isFixed" :is-back="isBack" :back-icon-color="backColor" :title="title" :title-color="titleColor"
 			:immersive="immersive" :background="{backgroundColor:backgroundColor}" :border-bottom="false"
-			:custom-back="customBack" :title-bold="titleBold">
+			@back="customBack" :title-bold="titleBold">
 			<slot></slot>
 		</u-navbar>
 	</view>
@@ -54,13 +54,24 @@
 				@desc: 自定义返回
 			*/
 			customBack() {
-				console.log("111111")
+				console.log("Header 返回按钮被点击")
 				var pages = getCurrentPages();
-				console.log(pages)
-				if (pages.length <= 1) {
-					this._A.go('/pages/strangeHome/strangeHome', 4)
+				console.log('当前页面栈:', pages)
+				
+				// 直接使用 uni.navigateBack 返回上一页
+				if (pages.length > 1) {
+					console.log('返回上一页');
+					uni.navigateBack({
+						delta: 1,
+						fail: (err) => {
+							console.log('返回失败:', err);
+						}
+					});
 				} else {
-					this._A.go('', 5)
+					console.log('当前是第一页，跳转到首页');
+					uni.redirectTo({
+						url: '/pages/strangeHome/strangeHome'
+					});
 				}
 			},
 		}
