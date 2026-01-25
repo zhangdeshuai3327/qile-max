@@ -64,7 +64,7 @@
 				<view class="pay1 f-j-c">
 					<view class="close"></view>
 					<view class="title">
-						<image class="wh100" :src="$indexImg('img/k50.png')" mode=""></image>
+						<background-image :src="require('@/static/images/title.png')" mode="">订单确认</background-image>
 					</view>
 					<view @click="$refs.payPop.close()" class="close f-c-c">
 						<image :src="$indexImg('img/k49.png')" mode=""></image>
@@ -92,12 +92,12 @@
 						<view>￥{{orderDetail.total}}</view>
 					</view>
 				</view>
-				<view class="pay2">
+				<!--<view class="pay2">
 					<view class="f-j-c">
 						<view>订单数量</view>
 						<view>x{{orderDetail.cart.length}}</view>
 					</view>
-				</view>
+				</view>-->
 				<view class="pay3">
 					<view>选择支付方式</view>
 					
@@ -148,9 +148,9 @@
 							</view>
 							<view class="ml10">钻石抵扣{{orderDetail.result.use_yue}}钻石(钻石：￥{{yue}})</view>
 						</view>
-						<view class="check f-c">
-							<!--<image :src="$indexImg(is_yue == 0 ? 'img/k30.png' : 'img/k62.png')" mode=""></image>-->
-						</view>
+						<!--<view class="check f-c">
+							<image :src="$indexImg(is_yue == 0 ? 'img/k30.png' : 'img/k62.png')" mode=""></image>
+						</view>-->
 					</view>
 				</view>
 				<!----<view class="pay4 f-c mt20">
@@ -166,7 +166,7 @@
 				</view> -->
 				
 				<view class="btn" @tap="$u.throttle(payment, 1000)">
-					确定支付
+					支付
 				</view>
 			</view>
 		</uni-popup>
@@ -497,9 +497,39 @@
 	}
 	
 .list{
+	padding: 20rpx;
+	box-sizing: border-box;
 	.item{
+		gap: 38rpx 0;
+		display: flex;
 		border: none;
-		margin-bottom: 20rpx;
+		margin-bottom: 32rpx;
+		display: block;
+		min-height: 180rpx;
+		&:last-child{
+			margin-bottom: 0;
+		}
+		.item1{
+			display: flex;
+			flex-direction: column;
+			justify-content: space-between;
+			margin-bottom: 20rpx;
+			.title{
+				font-family: Source Han Sans, Source Han Sans;
+				font-weight: 500;
+				font-size: 28rpx;
+				color: #333333;
+				line-height: 40rpx;
+				text-align: left;
+				font-style: normal;
+				text-transform: none;
+			}
+			.image{
+				width: 180rpx;
+				height: 180rpx;
+				border-radius: 10rpx 10rpx 10rpx 10rpx
+			}
+		}
 	}
 }
 
@@ -763,9 +793,8 @@
 
 
 .pay{
-	background: #F0EBE4;
+	background: linear-gradient( 180deg, #FFFFFF 0%, #FFFFFF 100%);
 	border-radius: 40rpx 40rpx 0rpx 0rpx;
-	border: 4rpx solid #965538;
 	padding-bottom: 30rpx;
 	
 	.top1{
@@ -779,11 +808,24 @@
 	}
 	
 	.pay1{
-		
+
+		background: linear-gradient( 89deg, #EBFFC2 0%, #FFF6BC 35.47%, #FFD5A1 100%);
+		border-radius: 24rpx 24rpx 0 0;
 		.title{
 			
-			width: 160rpx;
-			height: 50rpx;
+			width: 700rpx;
+			height: 136rpx;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			font-family: Alimama ShuHeiTi, Alimama ShuHeiTi;
+			font-weight: 700;
+			font-size: 32rpx;
+			color: #3D3834;
+			line-height: 40rpx;
+			text-align: left;
+			font-style: normal;
+			text-transform: none;
 		}
 		
 		.close{
@@ -818,14 +860,15 @@
 	}
 	
 	.pay3{
-		padding-top: 30rpx;
-		width: 690rpx;
-		margin: 0 auto;
-		font-family: Source Han Sans CN, Source Han Sans CN;
-		font-weight: 500;
+		font-family: Source Han Sans, Source Han Sans;
+		font-weight: 400;
 		font-size: 28rpx;
-		color: #232323;
-		
+		color: #3D3834;
+		line-height: 40rpx;
+		text-align: left;
+		font-style: normal;
+		text-transform: none;
+		margin-left: 40rpx;
 		.tubiao{
 			
 			image{
@@ -839,6 +882,7 @@
 			image{
 				width: 35rpx;
 				height: 35rpx;
+				margin-right: 42rpx;
 			}
 		}
 	}
@@ -863,19 +907,22 @@
 	
 	.btn{
 		width: 650rpx;
-		margin: 0 auto;
 		height: 92rpx;
-		background: #FF6927;
-		border-radius: 1076rpx 1076rpx 1076rpx 1076rpx;
-		border: 2rpx solid #965538;
-		font-family: Source Han Sans CN, Source Han Sans CN;
+		background: linear-gradient( 90deg, #FFC947 0%, #FF7029 100%);
+		border-radius: 500rpx 500rpx 500rpx 500rpx;
+		font-family: Source Han Sans, Source Han Sans;
 		font-weight: 500;
 		font-size: 36rpx;
 		color: #FFFFFF;
-		line-height: 92rpx;
+		line-height: 52rpx;
 		text-align: center;
 		font-style: normal;
 		text-transform: none;
+		margin-left: 40rpx;
+		margin-top: 44rpx;
+		display: flex;
+		justify-content: center;
+		align-items: center;
 	}
 }
 </style>
