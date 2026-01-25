@@ -200,12 +200,12 @@
 			z-index: 0;
 		}
 		
-		/deep/ mescroll-body{
+		::v-deep mescroll-body{
 			position: relative;
 			z-index: 1;
 		}
 		
-		/deep/ .u-navbar{
+		::v-deep .u-navbar{
 			position: relative;
 			z-index: 1;
 		}

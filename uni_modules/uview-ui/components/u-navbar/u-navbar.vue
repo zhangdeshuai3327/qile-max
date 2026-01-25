@@ -322,7 +322,7 @@
 	}
 	
 	.u-icon-bold {
-		/deep/ .u-icon__icon {
+		::v-deep .u-icon__icon {
 			-webkit-text-stroke: 4rpx currentColor;
 			text-stroke: 4rpx currentColor;
 			font-weight: bold;
