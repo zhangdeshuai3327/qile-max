@@ -104,58 +104,7 @@
 				// 开发调试用的模拟数据
 				const mockData = {
 					order: {
-						list: [
-							{
-								id: 1,
-								addtime: '2024-04-18 12:00:00',
-								order_list: [
-									{
-										imgurl: 'https://via.placeholder.com/172',
-										num: 6,
-										order_type: 2,
-										shang_id: 10,
-										title: '万代RG突击自由强袭红异端高达',
-										price: '59.9'
-									}
-								]
-							},
-							{
-								id: 2,
-								addtime: '2024-04-17 10:30:00',
-								order_list: [
-									{
-										imgurl: 'https://via.placeholder.com/172',
-										num: 3,
-										order_type: 2,
-										shang_id: 15,
-										title: '高达模型套装',
-										price: '89.9'
-									},
-									{
-										imgurl: 'https://via.placeholder.com/172',
-										num: 2,
-										order_type: 3,
-										shang_id: 5,
-										title: '限定版手办',
-										price: '129.9'
-									}
-								]
-							},
-							{
-								id: 3,
-								addtime: '2024-04-16 15:20:00',
-								order_list: [
-									{
-										imgurl: 'https://via.placeholder.com/172',
-										num: 1,
-										order_type: 2,
-										shang_id: 8,
-										title: '机动战士高达',
-										price: '199.9'
-									}
-								]
-							}
-						],
+						list: [],
 						count: 3
 					}
 				};
