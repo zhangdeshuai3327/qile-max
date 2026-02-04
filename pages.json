@@ -19,154 +19,165 @@
 		{
 			"path" : "pages/strangeMe/strangeMe",
 			"style" : {}
-		},
-		{
-			"path" : "pages/strangeHome/homeSearch/homeSearch",
-			"style" :{}
-		},
-		{
-			"path" : "pages/login/appLogin/appLogin",
-			"style" :{}
-		},
-		{
-			"path" : "pages/login/wxLogin/wxLogin",
-			"style" : 
-			{
-				"navigationBarTitleText" : ""
-			}
-		},
-		{
-			"path" : "pages/strangeHome/moreList/moreList",
-			"style" : 
-			{
-				"navigationBarTitleText" : ""
-			}
-		},
-		{
-			"path" : "pages/strangeShop/shopDetail/shopDetail",
-			"style" : 
-			{
-				"navigationBarTitleText" : ""
-			}
-		},
-		{
-			"path" : "pages/strangeShop/shopDetailPay/shopDetailPay",
-			"style" : 
-			{
-				"navigationBarTitleText" : ""
-			}
-		},
-		{
-			"path" : "pages/strangeWarehouse/safe/safe",
-			"style" : {}
-		},
-		{
-			"path" : "pages/strangeMe/quanyi/quanyi",
-			"style" : 
-			{
-				"navigationBarTitleText" : ""
-			}
-		},
-		{
-			"path" : "pages/strangeMe/zuanshi/zuanshi",
-			"style" : 
-			{
-				"navigationBarTitleText" : ""
-			}
-		},
-		{
-			"path" : "pages/strangeMe/address/address",
-			"style" : 
-			{
-				"navigationBarTitleText" : ""
-			}
-		},
-		{
-			"path" : "pages/strangeMe/address/addressOne/addressOne",
-			"style" : 
-			{
-				"navigationBarTitleText" : ""
-			}
-		},
-		{
-			"path" : "pages/strangeMe/order/order",
-			"style" : 
-			{
-				"navigationBarTitleText" : ""
-			}
-		},
-		{
-			"path" : "pages/strangeMe/order/orderDetail/orderDetail",
-			"style" : 
-			{
-				"navigationBarTitleText" : ""
-			}
-		},
-		{
-			"path" : "pages/strangeMe/kajuan/kajuan",
-			"style" : 
-			{
-				"navigationBarTitleText" : ""
-			}
-		},
-		{
-			"path" : "pages/strangeMe/set/set",
-			"style" : 
-			{
-				"navigationBarTitleText" : ""
-			}
-		},
-		{
-			"path" : "pages/strangeMe/tousu/tousu",
-			"style" : 
-			{
-				"navigationBarTitleText" : ""
-			}
-		},
-		{
-			"path" : "pages/strangeMe/cancelAccount/cancelAccount",
-			"style" : 
-			{
-				"navigationBarTitleText" : ""
-			}
-		},
-		{
-			"path" : "pages/strangeWarehouse/gouwu/gouwu",
-			"style" : 
-			{
-				"navigationBarTitleText" : ""
-			}
-		},
-		{
-			"path" : "pages/strangeMe/chongzhi/chongzhi",
-			"style" : 
-			{
-				"navigationBarTitleText" : ""
-			}
-		},
-		{
-			"path" : "pages/strangeMe/change/change",
-			"style" : 
-			{
-				"navigationBarTitleText" : ""
-			}
-		},
-		{
-			"path" : "pages/strangeMe/order/logInfo/logInfo",
-			"style" : 
-			{
-				"navigationBarTitleText" : ""
-			}
-		},
-		{
-			"path" : "pages/strangeMe/enterApp/enterApp",
-			"style" : 
-			{
-				"navigationBarTitleText" : ""
-			}
 		}
 	],
 	"subPackages": [
+		{
+			"root": "packageMe",
+			"name": "个人中心",
+			"pages": [
+				{
+					"path": "quanyi/quanyi",
+					"style": {
+						"navigationBarTitleText": ""
+					}
+				},
+				{
+					"path": "zuanshi/zuanshi",
+					"style": {
+						"navigationBarTitleText": ""
+					}
+				},
+				{
+					"path": "address/address",
+					"style": {
+						"navigationBarTitleText": ""
+					}
+				},
+				{
+					"path": "address/addressOne/addressOne",
+					"style": {
+						"navigationBarTitleText": ""
+					}
+				},
+				{
+					"path": "order/order",
+					"style": {
+						"navigationBarTitleText": ""
+					}
+				},
+				{
+					"path": "order/orderDetail/orderDetail",
+					"style": {
+						"navigationBarTitleText": ""
+					}
+				},
+				{
+					"path": "order/logInfo/logInfo",
+					"style": {
+						"navigationBarTitleText": ""
+					}
+				},
+				{
+					"path": "kajuan/kajuan",
+					"style": {
+						"navigationBarTitleText": ""
+					}
+				},
+				{
+					"path": "set/set",
+					"style": {
+						"navigationBarTitleText": ""
+					}
+				},
+				{
+					"path": "tousu/tousu",
+					"style": {
+						"navigationBarTitleText": ""
+					}
+				},
+				{
+					"path": "cancelAccount/cancelAccount",
+					"style": {
+						"navigationBarTitleText": ""
+					}
+				},
+				{
+					"path": "chongzhi/chongzhi",
+					"style": {
+						"navigationBarTitleText": ""
+					}
+				},
+				{
+					"path": "change/change",
+					"style": {
+						"navigationBarTitleText": ""
+					}
+				},
+				{
+					"path": "enterApp/enterApp",
+					"style": {
+						"navigationBarTitleText": ""
+					}
+				}
+			]
+		},
+		{
+			"root": "packageShop",
+			"name": "商城",
+			"pages": [
+				{
+					"path": "shopDetail/shopDetail",
+					"style": {
+						"navigationBarTitleText": ""
+					}
+				},
+				{
+					"path": "shopDetailPay/shopDetailPay",
+					"style": {
+						"navigationBarTitleText": ""
+					}
+				}
+			]
+		},
+		{
+			"root": "packageHome",
+			"name": "首页功能",
+			"pages": [
+				{
+					"path": "homeSearch/homeSearch",
+					"style": {}
+				},
+				{
+					"path": "moreList/moreList",
+					"style": {
+						"navigationBarTitleText": ""
+					}
+				}
+			]
+		},
+		{
+			"root": "packageLogin",
+			"name": "登录",
+			"pages": [
+				{
+					"path": "appLogin/appLogin",
+					"style": {}
+				},
+				{
+					"path": "wxLogin/wxLogin",
+					"style": {
+						"navigationBarTitleText": ""
+					}
+				}
+			]
+		},
+		{
+			"root": "packageWarehouse",
+			"name": "仓库",
+			"pages": [
+				{
+					"path": "gouwu/gouwu",
+					"style": {
+						"navigationBarTitleText": ""
+					}
+				},
+				{
+					"path": "safe/safe",
+					"style": {}
+				}
+			]
+		},
 		{
 			"root": "packageWuxian",
 			"pages": [
@@ -355,6 +366,24 @@
 			]
 		}
 	],
+	"preloadRule": {
+		"pages/strangeHome/strangeHome": {
+			"network": "all",
+			"packages": ["packageHome"]
+		},
+		"pages/strangeShop/strangeShop": {
+			"network": "all",
+			"packages": ["packageShop"]
+		},
+		"pages/strangeMe/strangeMe": {
+			"network": "all",
+			"packages": ["packageMe"]
+		},
+		"pages/strangeWarehouse/strangeWarehouse": {
+			"network": "all",
+			"packages": ["packageWarehouse"]
+		}
+	},
 	"globalStyle": {
 		"navigationBarTextStyle": "black", //导航栏标题颜色及状态栏前景颜色，仅支持 black/white
 		"navigationBarTitleText": "项目名称",
