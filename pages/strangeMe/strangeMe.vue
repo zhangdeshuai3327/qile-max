@@ -4,7 +4,7 @@
 
 
 		<!-- #ifdef MP-WEIXIN -->
-		<view @click="user_info.ID == '0' ? _A.go('pages/login/wxLogin/wxLogin') : _A.go('pages/strangeMe/change/change')"
+	<view @click="user_info.ID == '0' ? _A.go('pages/login/wxLogin/wxLogin') : _A.go('packageMe/change/change')"
 			class="f-j-c info-box">
 			<view class="f-c">
 				<view class="avatar f-c-c">
@@ -27,7 +27,7 @@
 		<!-- #endif -->
 
 		<!-- #ifndef MP-WEIXIN -->
-		<view @click="user_info.ID == '0' ? _A.go('pages/login/appLogin/appLogin') : _A.go('pages/strangeMe/change/change')"
+		<view @click="user_info.ID == '0' ? _A.go('pages/login/appLogin/appLogin') : _A.go('packageMe/change/change')"
 			class="f-j-c info-box">
 			<view class="f-c">
 				<view class="avatar f-c-c">
@@ -52,18 +52,18 @@
 		<view class="middle-wrapper">
 			<view class="jin-container">
 				<view class="jin-box f-j-c">
-					<view @click="_A.go('pages/strangeMe/zuanshi/zuanshi')" class="jin-item">
+					<view @click="_A.go('packageMe/zuanshi/zuanshi')" class="jin-item">
 						<view class="text1">{{ user_info.yue }}</view>
 						<view class="text2">钻石</view>
 					</view>
 					<view class="divider"></view>
-					<view @click="_A.go('pages/strangeMe/kajuan/kajuan')" class="jin-item">
+					<view @click="_A.go('packageMe/kajuan/kajuan')" class="jin-item">
 						<view class="text1">{{ user_info.coupon_num }}</view>
 						<view class="text2">卡券</view>
 					</view>
 				</view>
 			</view>
-			<view class="quanyi" @click="_A.go('pages/strangeMe/quanyi/quanyi')">
+			<view class="quanyi" @click="_A.go('packageMe/quanyi/quanyi')">
 				<image class="quanyi-icon" :src="$indexImg('self-vip.png')" mode="aspectFit"></image>
 			</view>
 			<view class="zhanleng" @click="_A.go('packageBattleOrder/battleIndex/battleIndex')">
@@ -161,18 +161,18 @@ export default {
 						{ title: '兑换码', img: this.$indexImg('self-card.png') },
 						{ title: '收货地址', img: this.$indexImg('self-address.png'), path: 'pages/strangeMe/address/address' },
 						{ title: '客服中心', img: this.$indexImg('self-help.png') },
-						{ title: '设置', img: this.$indexImg('self-setting.png'), path: 'pages/strangeMe/set/set' }
-					]
+						{ title: '设置', img: this.$indexImg('self-setting.png'), path: 'packageMe/set/set' }
+					]																
 			}
 		})
 	},
 
 	onReady() {
 		this.bottomList1 = [
-			{ title: '待发货', path: 'pages/strangeMe/order/order?type=0', icon: this.$indexImg('order-waite-post.png') },
-			{ title: '待收货', path: 'pages/strangeMe/order/order?type=1', icon: this.$indexImg('order-waite-have.png') },
-			{ title: '已完成', path: 'pages/strangeMe/order/order?type=2', icon: this.$indexImg('order-finash.png') },
-			{ title: '购物车', path: 'pages/strangeWarehouse/gouwu/gouwu', icon: this.$indexImg('order-buy-car.png') }
+			{ title: '待发货', path: 'packageMe/order/order?type=0', icon: this.$indexImg('order-waite-post.png') },
+			{ title: '待收货', path: 'packageMe/order/order?type=1', icon: this.$indexImg('order-waite-have.png') },
+			{ title: '已完成', path: 'packageMe/order/order?type=2', icon: this.$indexImg('order-finash.png') },
+			{ title: '购物车', path: 'packageWarehouse/gouwu/gouwu', icon: this.$indexImg('order-buy-car.png') }
 		];
 
 	},
@@ -202,7 +202,7 @@ export default {
 										this.bottomList2 = [
 						{ title: '邀请好友', img: this.$indexImg('self-adduser.png'), isLocal: true, path: 'packageInviteFriend/InviteFriend/InviteFriend' },
 						{ title: '兑换码', img: this.$indexImg('self-card.png') },
-						{ title: '收货地址', img: this.$indexImg('self-address.png'), path: 'pages/strangeMe/address/address' },
+						{ title: '收货地址', img: this.$indexImg('self-address.png'), path: 'pages/strangeMe/address/addressOne/addressOne' },
 						{ title: '客服中心', img: this.$indexImg('self-help.png') },
 						{ title: '设置', img: this.$indexImg('self-setting.png'), path: 'pages/strangeMe/set/set' }
 					]

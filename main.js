@@ -1,7 +1,6 @@
 import Vue from 'vue'
 import App from './App'
 import store from './store' //VUEX
-import uView from 'uview-ui'
 import mFuliVue from './components/m-fuli.vue'
 import PayPopVue from './components/payPop/PayPop.vue'
 import collarCouponsVue from './components/coupons/collarCoupons/collarCoupons.vue'

@@ -56,7 +56,7 @@ export default {
 			this.mescroll.resetUpScroll(true)
 		},
 		handleItemClick(item) {
-			this._A.go('pages/strangeShop/shopDetail/shopDetail?id=' + item.id);
+			this._A.go('packageShop/shopDetail/shopDetail?id=' + item.id);
 		},
 		init(page){
 			// 获取当前选中的分类ID

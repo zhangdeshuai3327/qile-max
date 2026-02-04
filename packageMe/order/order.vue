@@ -58,7 +58,7 @@
 					<view class="con-list-right">
 						<view>
 							<view class="tex1">{{item.order_list[0].title}}</view>
-							<view class="tex2 mt12">品类:高达</view>
+							<view class="tex2 mt12">品类:{{getCategoryName(item.order_list[0].order_type)}}</view>
 						</view>
 						<view class="f-j-c">
 							<view class="tex3">{{item.order_list[0].price}}积分</view>
@@ -91,6 +91,15 @@
 		onLoad(option) {
 			this.navIndex = option.type || 0
 		},
+		computed: {
+			// 根据order_type获取分类名称
+			getCategoryName() {
+				return (order_type) => {
+					const category = this.categoryList.find(item => item.id == order_type);
+					return category ? category.title : '高达';
+				}
+			}
+		},
 		methods: {
 			changeNavIndex(i){
 				this.navIndex = i
@@ -113,8 +122,19 @@
 					},
 					success: res => {
 						// 兼容多种后端返回结构：res.order.list / res.list / res.data.list
-						const list = (res.order && res.order.list) ? res.order.list
+						let list = (res.order && res.order.list) ? res.order.list
 							: (Array.isArray(res.list) ? res.list : (res.data && Array.isArray(res.data.list) ? res.data.list : []));
+						
+						// 前端额外过滤：确保只显示当前选中分类的订单
+						list = list.filter(item => {
+							// 如果订单中有order_list，检查其中的商品类型
+							if (item.order_list && item.order_list.length > 0) {
+								// 检查订单中是否所有商品都属于当前选中的分类
+								return item.order_list.every(orderItem => orderItem.order_type == order_type);
+							}
+							return true;
+						});
+						
 						const count = (res.order && res.order.count != null) ? res.order.count
 							: (res.count != null ? res.count : (res.data && res.data.count != null ? res.data.count : list.length));
 						if (page.num === 1) {

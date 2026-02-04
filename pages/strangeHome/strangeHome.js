@@ -14,13 +14,13 @@ export default {
         {
           id: 1,
           title: "每日上新",
-          path: "pages/strangeHome/moreList/moreList?title=每日上新&img=5",
+          path: "packageHome/moreList/moreList?title=每日上新&img=5",
           img: "img/home-t4-1.png",
         },
         {
           id: 2,
           title: "现货专区",
-          path: "pages/strangeHome/moreList/moreList?title=现货专区&img=5",
+          path: "packageHome/moreList/moreList?title=现货专区&img=5",
           img: "img/home-t4-2.png",
         },
         { id: 3, title: "领优惠券", path: "", img: "img/home-t4-3.png" },
