@@ -131,7 +131,7 @@
 				copyIcon: require('@/public/images/copy.png'),
 				showAll: false,  // 控制查看更多/收起
 				type: 1,  // 来源类型：0=盒库（多商品），1=商城（单商品）
-				tracesData: [
+		/*		tracesData: [
 					{
 						status: '【郑州市】快件已签收【郑州金水一部】',
 						node_time: '2025-07-07 12:20:30',
@@ -184,7 +184,7 @@
 				],
 
 				id: '',
-				order: {
+			/*	order: {
 					// 商城订单数据
 					imgurl: 'https://via.placeholder.com/160',
 					courier_name: '中通快递',
@@ -210,7 +210,7 @@
 							num: 1
 						}
 					]
-				}
+				}*/
 			};
 		},
 		onLoad(options) {

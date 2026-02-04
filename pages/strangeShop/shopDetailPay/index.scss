@@ -1,6 +1,6 @@
 .container{
 	min-height: 100vh;
-	background: #2F2013;
+	background: linear-gradient(to bottom, rgba(255, 236, 220, 0.77) 0, rgba(255, 236, 220, 0.77) 548rpx, #F6F6F6 548rpx, #F6F6F6 100%);
 	width: 100%;
 	
 	.title{
@@ -117,14 +117,14 @@
 			text-transform: none;
 		}
 		
-		.title{
+		.title{	
 			width: 480rpx;
 			height: 180rpx;
 			display: flex;
 			flex-flow: column;
 			justify-content: space-between;
 		}
-		
+
 		.box1-2{
 			padding: 30rpx 0;
 			image{

@@ -101,31 +101,36 @@
 				this.mescroll.resetUpScroll(true)
 			},
 			init(page){
-				// 开发调试用的模拟数据
-				const mockData = {
-					order: {
-						list: [],
-						count: 3
+				const type = this.tabNav[this.navIndex].id;
+				const order_type = this.categoryList[this.categoryIndex].id;
+				this.$request({
+					url: 'myorder',
+					method: 'GET',
+					data: {
+						type,
+						order_type,
+						page: page.num
+					},
+					success: res => {
+						// 兼容多种后端返回结构：res.order.list / res.list / res.data.list
+						const list = (res.order && res.order.list) ? res.order.list
+							: (Array.isArray(res.list) ? res.list : (res.data && Array.isArray(res.data.list) ? res.data.list : []));
+						const count = (res.order && res.order.count != null) ? res.order.count
+							: (res.count != null ? res.count : (res.data && res.data.count != null ? res.data.count : list.length));
+						if (page.num === 1) {
+							this.shopList = list;
+						} else {
+							this.shopList = this.shopList.concat(list);
+						}
+						this.mescroll.endBySize(list.length, count);
+					},
+					fail: () => {
+						if (page.num === 1) {
+							this.shopList = [];
+						}
+						this.mescroll.endBySize(0, 0);
 					}
-				};
-				
-				// 使用模拟数据（调试用）
-				this.shopList = mockData.order.list;
-				this.mescroll.endBySize(mockData.order.list.length, mockData.order.count);
-				
-				// 生产环境取消下面的注释，注释掉上面的模拟数据
-				// this.$request({
-				// 	url:'myorder',
-				// 	data: {
-				// 		type:this.tabNav[this.navIndex].id,
-				// 		order_type:this.categoryList[this.categoryIndex].id
-				// 	},
-				// 	success: res => {
-				// 		this.shopList = res.order.list
-				// 		
-				// 		this.mescroll.endBySize(res.order.list.length, res.order.count)
-				// 	}
-				// })
+				});
 			}
 		}
 	}

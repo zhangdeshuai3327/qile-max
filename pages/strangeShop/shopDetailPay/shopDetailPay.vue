@@ -1,6 +1,6 @@
 <template>
 	<view class="container">
-		<Header backColor="#fff" titleColor='#fff' title="订单确认"></Header>
+		<Header backColor="##3D3834" titleColor='#3D3834' title="订单确认"></Header>
 		
 		<!-- <view v-if="!addressId" @click="checkAddress" class="box3 f-j-c">
 			<view>暂无地址</view>
@@ -88,8 +88,8 @@
 			</view>
 			
 		</view>
-		<view class="title mt30 mb30 ml40">购买须知</view>
-		<scroll-view scroll-y="true" class="title" style="width: 690rpx;margin: 30rpx auto;height: 240rpx;">
+		<view class="title mt30 mb30 ml40" style="color: #3D3834;">购买须知</view>
+		<scroll-view scroll-y="true" class="title" style="width: 690rpx;margin: 30rpx auto;height: 240rpx; color: #3D3834;">
 			<u-parse :html="content" :show-with-animation="true"></u-parse>
 		</scroll-view>
 		<view @tap="$u.throttle(payment, 1000)" class="fixed fixedbto f-c-c">
