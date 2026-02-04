@@ -4,7 +4,7 @@
 
 
 		<!-- #ifdef MP-WEIXIN -->
-	<view @click="user_info.ID == '0' ? _A.go('pages/login/wxLogin/wxLogin') : _A.go('packageMe/change/change')"
+		<view @click="user_info.ID == '0' ? _A.go('pages/login/wxLogin/wxLogin') : _A.go('packageMe/change/change')"
 			class="f-j-c info-box">
 			<view class="f-c">
 				<view class="avatar f-c-c">
@@ -94,7 +94,7 @@
 			<view class="vertical-nav">
 				<view v-for="(item, index) in bottomList2" :key="index" class="nav-item-vertical">
 					<!-- #ifndef MP-WEIXIN -->
-					<view v-if="item.title == '客服中心'" @click="kefu" class="nav-content">						
+					<view v-if="item.title == '客服中心'" @click="kefu" class="nav-content">
 						<image :src="item.img" mode="aspectFit"></image>
 						<view class="nav-title">{{ item.title }}</view>
 						<u-icon name="arrow-right" color="#A19F9D" size="32"></u-icon>
@@ -156,13 +156,7 @@ export default {
 			data: {},
 			success: res => {
 				this.user_info = res.userinfo
-				this.bottomList2 = [
-						{ title: '邀请好友', img: this.$indexImg('self-adduser.png'), isLocal: true, path: 'packageInviteFriend/InviteFriend/InviteFriend' },
-						{ title: '兑换码', img: this.$indexImg('self-card.png') },
-						{ title: '收货地址', img: this.$indexImg('self-address.png'), path: 'pages/strangeMe/address/address' },
-						{ title: '客服中心', img: this.$indexImg('self-help.png') },
-						{ title: '设置', img: this.$indexImg('self-setting.png'), path: 'packageMe/set/set' }
-					]																
+
 			}
 		})
 	},
@@ -174,7 +168,13 @@ export default {
 			{ title: '已完成', path: 'packageMe/order/order?type=2', icon: this.$indexImg('order-finash.png') },
 			{ title: '购物车', path: 'packageWarehouse/gouwu/gouwu', icon: this.$indexImg('order-buy-car.png') }
 		];
-
+		this.bottomList2 = [
+			{ title: '邀请好友', img: this.$indexImg('self-adduser.png'), isLocal: true, path: 'packageInviteFriend/InviteFriend/InviteFriend' },
+			{ title: '兑换码', img: this.$indexImg('self-card.png') },
+			{ title: '收货地址', img: this.$indexImg('self-address.png'), path: 'packageMe/address/address' },
+			{ title: '客服中心', img: this.$indexImg('self-help.png') },
+			{ title: '设置', img: this.$indexImg('self-setting.png'), path: 'packageMe/set/set' }
+		]
 	},
 	methods: {
 		tuichu() {
@@ -198,14 +198,7 @@ export default {
 									url: 'user',
 									data: {},
 									success: res => {
-										_this.user_info = res.userinfo
-										this.bottomList2 = [
-						{ title: '邀请好友', img: this.$indexImg('self-adduser.png'), isLocal: true, path: 'packageInviteFriend/InviteFriend/InviteFriend' },
-						{ title: '兑换码', img: this.$indexImg('self-card.png') },
-						{ title: '收货地址', img: this.$indexImg('self-address.png'), path: 'pages/strangeMe/address/addressOne/addressOne' },
-						{ title: '客服中心', img: this.$indexImg('self-help.png') },
-						{ title: '设置', img: this.$indexImg('self-setting.png'), path: 'pages/strangeMe/set/set' }
-					]
+										_this.user_info = res.userinfo										
 									}
 								})
 							}
@@ -272,21 +265,23 @@ export default {
 
 <style lang="scss" scoped>
 @import 'strangeMe.scss';
-.strange-me-container{
-	padding-top: 140rpx;
-	border-top: 1px solid rgba(0,0,0,0);
 
-	.bottom1{
-		border-top: 1px solid rgba(0,0,0,0);
+.strange-me-container {
+	padding-top: 140rpx;
+	border-top: 1px solid rgba(0, 0, 0, 0);
+
+	.bottom1 {
+		border-top: 1px solid rgba(0, 0, 0, 0);
 	}
 
-	.bottom-nav{
+	.bottom-nav {
 		justify-content: space-between;
-    padding-left: 0 ;
-    margin: 0 auto;
-    width: 90%;
+		padding-left: 0;
+		margin: 0 auto;
+		width: 90%;
 	}
 }
+
 .duihuanpop {
 	padding: 200rpx 40rpx 0;
 	width: 690rpx;

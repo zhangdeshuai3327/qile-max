@@ -1,7 +1,7 @@
 <template>
 	<view class="container shop-detail-container">
 		<Header :immersive="true" class="shop-detail-header" title=" ">
-			<image :src="$indexImg('order-buy-car.png')" @click="_A.go('pages/strangeWarehouse/gouwu/gouwu')" class="card-btn"
+			<image :src="$indexImg('order-buy-car.png')" @click="_A.go('packageWarehouse/gouwu/gouwu')" class="card-btn"
 			style="" mode="">
 		</image>
 		</Header>
