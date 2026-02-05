@@ -1,7 +1,10 @@
 .container1{
 	// background:url($img1 + 'img/k1_1.png') no-repeat 0 0 / 100% auto,#2F2013;
-	background-attachment: fixed;
+	background-attachment: fixed;	
 	min-height: 100vh;
+
+
+	
 	.shop-list{
 		margin-top: 20rpx;
 	}
@@ -15,6 +18,7 @@
 		image{
 			width: 45rpx;
 			height: 45rpx;
+			filter: brightness(0);
 		}
 		
 		
@@ -39,6 +43,39 @@
 			width: 40rpx;
 			height: 40rpx;
 			margin: 0 10rpx 0 20rpx;
+		}
+	}
+	
+	.empty-state {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		padding: 100rpx 40rpx;
+		min-height: 60vh;
+		
+		.empty-image {
+			width: 400rpx;
+			height: 400rpx;
+			margin-bottom: 40rpx;
+		}
+		
+		.empty-text {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			gap: 20rpx;
+			
+			.empty-title {
+				font-size: 32rpx;
+				font-weight: 500;
+				color: #333333;
+			}
+			
+			.empty-desc {
+				font-size: 28rpx;
+				color: #999999;
+			}
 		}
 	}
 	

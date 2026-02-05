@@ -6,7 +6,7 @@
 					<image :src="$indexImg('img/left.png')" mode=""></image>
 				</view>
 				<view class="search f-c">
-					<image :src="$indexImg('img/icon-search.png')" mode=""></image><input @input="search" v-model="text" type="text" placeholder="搜索热门商品"/>
+					<image :src="$indexImg('img/icon-search.png')" mode=""></image><input @input="search" v-model="text" type="text" placeholder="请输入赏包名称"/>
 				</view>
 			</view>
 		</Header>
@@ -14,8 +14,18 @@
 		<mescroll-body class="search-shop-list" ref="mescrollRef" @init="mescrollInit" @down="downCallback" @up="init" :down="downOption"
 			:up="upOption">
 			
+			<!-- 空状态 -->
+			<view v-if="showEmpty" class="empty-state">
+				<image class="empty-image" src="/static/images/nothing.png" mode="aspectFit"></image>
+				<view class="empty-text">
+					<text class="empty-title">非常抱歉</text>
+					<text class="empty-desc">没有找到相关内容</text>
+				</view>
+			</view>
+			
 			<!-- 商品 -->
 			<ShopList
+				v-if="!showEmpty"
 				:list="list"
 				mode="search"
 				:user-info="user_info"
@@ -43,7 +53,14 @@
 				list:[],
 				user_info:'',
 				searchTimer:null,
-				platform:1
+				platform:1,
+				hasSearched: false // 标记是否已经搜索过
+			}
+		},
+		computed: {
+			// 显示空状态的条件：已搜索过且列表为空
+			showEmpty() {
+				return this.hasSearched && this.list.length === 0
 			}
 		},
 		onLoad() {
@@ -79,6 +96,12 @@
 			search(e) {
 			  const value = e.detail.value
 			  this.text = value
+			  
+			  // 如果搜索框被清空，重置搜索状态
+			  if (!value) {
+			    this.hasSearched = false
+			    this.list = []
+			  }
 			
 			  // 清除上一次的定时器
 			  if (this.searchTimer) clearTimeout(this.searchTimer)
@@ -102,6 +125,10 @@
 			        this.list = res.list
 			      } else {
 			        this.list.push(...res.list)
+			      }
+			      // 标记已经搜索过
+			      if (this.text) {
+			        this.hasSearched = true
 			      }
 			      this.mescroll.endBySize(res.list.length, res.total) // 注意：应该是 res.total 或 res.totalPage
 			    }
