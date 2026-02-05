@@ -10,7 +10,7 @@
 -->
 <template>
 	<view class="container">
-		<Header :isBack="false" backColor="#fff" titleColor='#fff' title="商城"></Header>
+		<Header :isBack="false" backColor="#fff" titleColor='#3D3834' title="商城"></Header>
 		<!-- 导航 -->
 		<mescroll-body @init="mescrollInit" @down="downCallback" @up="init">
 			<!-- 类型tab -->

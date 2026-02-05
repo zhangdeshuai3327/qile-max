@@ -1,11 +1,11 @@
 <template>
 	<view class="container">
-		<Header backColor="#fff" titleColor='#fff' title="保险柜"></Header>
+		<Header backColor="#3D3834" titleColor='#3D3834' title="保险柜"></Header>
 	
 		<view class="top2 f-j-c">
 			<view class="tab1 f-c">
 				<view @click="changeCurrent1(1)" class="tab1-1" :class="{'act':current1 == 1}">待发货</view>
-				<view @click="changeCurrent1(2)" class="tab1-1 ml30" :class="{'act':current1 == 2}">预售款</view>
+				<view @click="changeCurrent1(2)" class="tab1-1" :class="{'act':current1 == 2}">预售款</view>
 			</view>
 			<view class="total">
 				<view @click="totalCheck" class="f-c">
@@ -27,21 +27,16 @@
 				<view class="omit price mt10">
 					￥{{item.out_money}}
 				</view>
-				<view class="bottom-box absolute f-j-c">
-					<view @click="jian(item,index)" class="f-c">
-						<image :src="$indexImg('img/k21.png')" mode=""></image>
-					</view>
-					<view class="f-c-c">{{item.buy_num}}</view>
-					<view @click="jia(item,index)" class="f-c">
-						<image :src="$indexImg('img/k22.png')" mode=""></image>
-					</view>
+				<view class="bottom-box">
+					<view @click="jian(item,index)" class="minus-btn">-</view>
+					<view class="quantity-display">{{item.buy_num}}</view>
+					<view @click="jia(item,index)" class="plus-btn">+</view>
 				</view>
 			</view>
 		</view>
 		
-		<view class="indexBottom fixed f-j-c">
-			<view class="btn f-c-c" @click="$refs.tishiPop.open()">移除保险柜</view>
-			<!-- <view class="btn f-c-c" @click="$refs.tishiPop.open()">移进保险柜</view> -->
+		<view class="indexBottom fixed">
+			<view class="btn" @click="$refs.tishiPop.open()">移除保险柜</view>
 		</view>
 		
 		<uni-popup ref="tishiPop" type="center">
@@ -151,6 +146,7 @@
 
 <style lang="scss" scoped>
 	.container{
+		width: 100%;
 		.tishipop{
 			text-align: center;
 			padding-top: 260rpx;
@@ -185,27 +181,29 @@
 		}
 		
 		.indexBottom{
-			width: 750rpx;
-			height: 144rpx;
-			background: #F0EBE4;
-			border-radius: 32rpx 32rpx 0rpx 0rpx;
+			width: 100%;
+			left: 0;
 			bottom: 0;
+			padding: 20rpx 30rpx;
+			padding-bottom: 20rpx;
+			background: #F0EBE4;
+			box-shadow: 0 4rpx 16rpx 0 rgba(0, 0, 0, 0.1);
 			
 			.btn{
-				width: 650rpx;
-				height: 92rpx;
-				margin: -20rpx auto 0;
-				background: #FF6927;
-				border-radius: 1076rpx 1076rpx 1076rpx 1076rpx;
-				border: 2rpx solid #965538;
+				width: 100%;
+				height: 88rpx;
+				background: linear-gradient(90deg, #FFC947 0%, #FF7029 100%);
+				border-radius: 24rpx;
+				display: flex;
+				justify-content: center;
+				align-items: center;
 				font-family: Source Han Sans CN, Source Han Sans CN;
 				font-weight: 500;
-				font-size: 36rpx;
+				font-size: 32rpx;
 				color: #FFFFFF;
-				line-height: 54rpx;
-				text-align: left;
-				font-style: normal;
-				text-transform: none;
+				line-height: 88rpx;
+				text-align: center;
+				margin-bottom: 86rpx;
 			}
 		}
 		
@@ -217,24 +215,34 @@
 			flex-wrap: wrap;
 			
 			.cang-item{
-				width: 218rpx;
-				height: 360rpx;
-				background: #F0EBE4;
+				width: 226rpx;
+				height: 368rpx;
+				background: #FFFFFF;
 				font-size: 30rpx;
 				border-radius: 16rpx 16rpx 16rpx 16rpx;
-				border: 2rpx solid #965538;
+				border: 2rpx solid #FFFFFF;
+				box-shadow: 0rpx 4rpx 12rpx 0rpx rgba(196, 196, 196, 0.1216);
+				z-index: 10;
 				position: relative;
 				
 				.back{
-					padding: 2rpx 30rpx;
-					background: rgba(0, 0, 0, 0.6);
-					border-radius: 14rpx 0rpx 0rpx 0rpx;
+					width: 56rpx;
+					height: 32rpx;
+					background: linear-gradient(286deg, #744BF1 0%, #C082FF 98.57%);
+					border-radius: 16rpx 0rpx 0rpx 0rpx;
 					bottom: 10rpx;
 					right: 0;
-					font-family: Source Han Sans, Source Han Sans;
-					font-weight: 400;
-					font-size: 20rpx;
+					display: flex;
+					justify-content: center;
+					align-items: center;
+					font-family: D-DIN, D-DIN;
+					font-weight: 700;
+					font-size: 24rpx;
 					color: #FFFFFF;
+					line-height: 26rpx;
+					text-align: center;
+					font-style: normal;
+					text-transform: none;
 				}
 				
 				.suo{
@@ -251,36 +259,86 @@
 				}
 				
 				.price{
-					font-family: Source Han Sans CN, Source Han Sans CN;
-					font-weight: 500;
-					font-size: 30rpx;
-					color: #FF6927;
-					line-height: 34rpx;
+					font-family: D-DIN, D-DIN;
+						font-weight: 700;
+						font-size: 32rpx;
+						color: #FF6927;
+						line-height: 24rpx;
+						text-align: left;
+						font-style: normal;
+						text-transform: none;
+				}
+
+				.otim{
+					font-family: Source Han Sans, Source Han Sans;
+					font-weight: 400;
+					font-size: 26rpx;
+					color: #000000;
+					line-height: 38rpx;
 					text-align: left;
 					font-style: normal;
 					text-transform: none;
 				}
 				
+			
+				
 				.bottom-box{
-					width: 180rpx;
-					padding: 6rpx;
-					left: 50%;
-					bottom:-20rpx;
-					transform: translate(-50%);
-					background: url($indexImg + 'img/k20.png') no-repeat 0 0 / 100% 100%;
+					margin: 12rpx auto 16rpx;
+					display: flex;
+					align-items: center;
+					gap: 8rpx;
+					width: 170rpx;
+					height: 56rpx;
+					background: linear-gradient(270deg, #FFE8C8 0%, #FFD7C2 100%);
+					border-radius: 682rpx 682rpx 682rpx 682rpx;
+					justify-content: space-between;
+					padding: 0 6rpx;
+					.minus-btn{
+						width: 44rpx;
+						height: 44rpx;
+						background: #FFFFFF;
+						border-radius: 22rpx;
+						display: flex;
+						justify-content: center;
+						align-items: center;
+						font-family: D-DIN, D-DIN;
+						font-weight: 700;
+						font-size: 32rpx;
+						color: #FF6927;
+						line-height: 1;
+						text-align: center;
+						flex-shrink: 0;
+					}
 					
-					font-family: Source Han Sans CN, Source Han Sans CN;
-					font-weight: 500;
-					font-size: 26rpx;
-					color: #FF8E5B;
-					line-height: 40rpx;
-					text-align: left;
-					font-style: normal;
-					text-transform: none;
+					.quantity-display{
+						flex: 1;
+						height: 44rpx;
+						display: flex;
+						justify-content: center;
+						align-items: center;
+						font-family: D-DIN, D-DIN;
+						font-weight: 700;
+						font-size: 28rpx;
+						color: #3D3834;
+						line-height: 1;
+						text-align: center;
+					}
 					
-					image{
-						width: 45rpx;
-						height: 45rpx;
+					.plus-btn{
+						width: 44rpx;
+						height: 44rpx;
+						background: #FFFFFF;
+						border-radius: 22rpx;
+						display: flex;
+						justify-content: center;
+						align-items: center;
+						font-family: D-DIN, D-DIN;
+						font-weight: 700;
+						font-size: 32rpx;
+						color: #FF6927;
+						line-height: 1;
+						text-align: center;
+						flex-shrink: 0;
 					}
 				}
 			}
@@ -298,26 +356,32 @@
 			}
 			
 			.tab1{
-				color: #D9D9D9;
+				display: flex;
+				align-items: center;
+				gap: 30rpx;
 				
-				
-				.act{
-					color: #FF8E5B;
-					position: relative;
+				.tab1-1{
+					font-family: Source Han Sans, Source Han Sans;
+					font-weight: 400;
+					font-size: 28rpx;
+					line-height: 40rpx;
+					text-align: center;
+					color: #666666;
+					transition: all 0.3s;
+					padding: 8rpx 24rpx;
+					cursor: pointer;
 				}
 				
-				.act::after{
-					content: '';
-					width: 46rpx;
-					height: 8rpx;
-					background: #FF8E5B;
-					border-radius: 838rpx 838rpx 838rpx 838rpx;
-					position: absolute;
-					bottom: -10rpx;
-					left: 50%;
-					transform: translate(-50%);
+				.act{
+					background: linear-gradient(90deg, #FF6927 0%, #FFD54B 100%);
+					border-radius: 40rpx;
+					color: #FFFFFF !important;
+
+
+					font-weight: 500;
 				}
 			}
 		}
 	}
+
 </style>
