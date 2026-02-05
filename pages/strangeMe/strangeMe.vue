@@ -202,7 +202,7 @@ export default {
 										this.bottomList2 = [
 						{ title: '邀请好友', img: this.$indexImg('self-adduser.png'), isLocal: true, path: 'packageInviteFriend/InviteFriend/InviteFriend' },
 						{ title: '兑换码', img: this.$indexImg('self-card.png') },
-						{ title: '收货地址', img: this.$indexImg('self-address.png'), path: 'pages/strangeMe/address/addressOne/addressOne' },
+						{ title: '收货地址', img: this.$indexImg('self-address.png'), path: 'packageMe/address/addres' },
 						{ title: '客服中心', img: this.$indexImg('self-help.png') },
 						{ title: '设置', img: this.$indexImg('self-setting.png'), path: 'pages/strangeMe/set/set' }
 					]
