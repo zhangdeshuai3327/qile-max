@@ -799,7 +799,7 @@
 		},
 		"pages/strangeShop/strangeShop": {
 			"network": "all",
-			"packages": ["packageShop", "packageWarehouse"]
+			"packages": ["packageShop"]
 		},
 		"pages/strangeMe/strangeMe": {
 			"network": "all",

@@ -193,7 +193,7 @@
 									// 如果是第一个页面，跳转到地址列表页
 									console.log('当前是第一个页面，跳转到地址列表');
 									uni.redirectTo({
-										url: '/packageMe/address/address'
+										url: '/pages/strangeMe/address/address'
 									})
 								}
 							}, 1500)
