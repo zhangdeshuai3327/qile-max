@@ -25,13 +25,9 @@
 						<view class="money">￥{{item.price}}</view>
 
 						 <view class="box f-j-c">
-							<view @click="jian(item,index)" class="f-c">
-								<image :src="$indexImg('img/k21.png')" mode=""></image>
-							</view>
+							<view @click="jian(item,index)" class="f-c">-</view>
 							<view class="f-c-c">{{item.check_num}}</view>
-							<view @click="jia(item,index)" class="f-c">
-								<image :src="$indexImg('img/k22.png')" mode=""></image>
-							</view>
+							<view @click="jia(item,index)" class="f-c">+</view>
 						</view> 
 					</view>
 				</view>
@@ -682,16 +678,41 @@
 	padding: 0 7rpx;
 	width: 170rpx;
 	height: 56rpx;
-	background: #F0EBE4;
-	border-radius: 12rpx 12rpx 12rpx 12rpx;
-	border: 2rpx solid #965538;
+	background: linear-gradient(270deg, #FFE8C8 0%, #FFD7C2 100%);
+	border-radius: 24rpx 24rpx 24rpx 24rpx;
+	border: 2rpx solid #FFFFFF;
 	
-	
-	image{
-		width: 44rpx;
-		height: 44rpx;
+	.f-c{
+						width: 44rpx;
+						height: 44rpx;
+						background: #FFFFFF;
+						border-radius: 22rpx;
+						display: flex;
+						justify-content: center;
+						align-items: center;
+						font-family: D-DIN, D-DIN;
+						font-weight: 700;
+						font-size: 32rpx;
+						color: #FF6927;
+						line-height: 1;
+						text-align: center;
+						flex-shrink: 0;
+	}	
+
+	.f-c-c{
+						flex: 1;
+						height: 44rpx;
+						display: flex;
+						justify-content: center;
+						align-items: center;
+						font-family: D-DIN, D-DIN;
+						font-weight: 700;
+						font-size: 28rpx;
+						color: #3D3834;
+						line-height: 1;
+						text-align: center;
 	}
-	
+
 	
 }
 
