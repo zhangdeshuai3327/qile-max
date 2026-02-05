@@ -373,7 +373,7 @@
 		},
 		"pages/strangeShop/strangeShop": {
 			"network": "all",
-			"packages": ["packageShop"]
+			"packages": ["packageShop", "packageWarehouse"]
 		},
 		"pages/strangeMe/strangeMe": {
 			"network": "all",

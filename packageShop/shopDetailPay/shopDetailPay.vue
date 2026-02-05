@@ -209,7 +209,7 @@
 			 checkAddress(){
 				 let that = this
 				 uni.navigateTo({
-				 	url: '/pages/strangeMe/address/address?type=2',
+				 	url: '/packageMe/address/address?type=2',
 				 	events: {
 				 		someEvent: data => {
 							that.address = data
