@@ -11,7 +11,7 @@
 			 <!-- 空购物车状态（新增） -->
 			<view v-if="shopList.length === 0" class="empty-cart f-c-c">
 				<!-- 空购物车图片 -->
-				<image class="empty-img" :src="require('@/static/images/nothing.png')" mode="widthFix" style="width: 200rpx; max-width: 100%"></image>
+				<image class="empty-img" :src="require('@/static/images/nothing.png')" mode="widthFix" style="width: 320rpx; max-width: 100%"></image>
 				<view class="empty-txt">空空如也~</view>
 				<!-- 去商城按钮 -->
 				<view class="go-shop-btn f-c-c" @click="goToShop">去商城</view>
