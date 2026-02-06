@@ -2,7 +2,7 @@
 	<view class="container">
 		<Header title="购物车"></Header>
 		
-		<view class="f-j-c" style="padding: 0rpx 30rpx 20rpx;">
+		<view class="f-j-c" v-if="shopList && shopList.length > 0" style="padding: 0rpx 30rpx 20rpx; ">
 			<view class="txt1">支付成功后，可前往【背包】查看赏品或申请发货</view>
 			<view class="txt2" @click="index1 = index1 == 1 ? 0 : 1">{{index1 == 0 ? '编辑' : '完成'}}</view>
 		</view>
@@ -11,7 +11,7 @@
 			 <!-- 空购物车状态（新增） -->
 			<view v-if="shopList.length === 0" class="empty-cart f-c-c">
 				<!-- 空购物车图片 -->
-				<image class="empty-img" :src="require('@/static/images/nothing.png')" mode="widthFix"></image>
+				<image class="empty-img" :src="require('@/static/images/nothing.png')" mode="widthFix" style="width: 200rpx; max-width: 100%"></image>
 				<view class="empty-txt">空空如也~</view>
 				<!-- 去商城按钮 -->
 				<view class="go-shop-btn f-c-c" @click="goToShop">去商城</view>
@@ -536,11 +536,13 @@
 	flex-direction: column;
 	align-items: center;
 	justify-content: center;
+	margin-top: 260rpx;
 	.empty-image{
 
 		width: 300rpx;
 		height: 250rpx;
 		margin-bottom: 40rpx;
+		
 	}
 	.empty-txt{
 		width: 120rpx;
@@ -679,7 +681,7 @@
 	width: 170rpx;
 	height: 56rpx;
 	background: linear-gradient(270deg, #FFE8C8 0%, #FFD7C2 100%);
-	border-radius: 24rpx 24rpx 24rpx 24rpx;
+	border-radius: 24rpx 24rpx 24rpx 24	rpx;
 	border: 2rpx solid #FFFFFF;
 	
 	.f-c{
