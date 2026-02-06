@@ -90,7 +90,7 @@
 							<view class="tubiao f-c">
 								<image :src="$indexImg('img/k51.png')" mode=""></image>
 							</view>
-							<view class="ml10 f-c">钻石抵扣{{orderDetail.result.use_yue}}(钻石：￥{{yue}})
+							<view class="ml10 f-c">钻石抵扣：￥{{orderDetail.result.use_yue / 10}}(钻石：{{yue}})
 							 
 							 <!-- #ifndef MP-WEIXIN -->
 							 <view @click="_A.go('pages/strangeMe/chongzhi/chongzhi')" class="chongbtn f-c-c ml10">充值</view> 
@@ -175,7 +175,7 @@
 			openCoupon(){
 				let that = this
 				uni.navigateTo({
-					url: '/pages/strangeMe/kajuan/kajuan?type=2',
+					url: '/packageMe/kajuan/kajuan?type=2',
 					events: {
 						someEvent: data => {
 							this.coupon_id = data.id
