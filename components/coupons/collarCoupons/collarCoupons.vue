@@ -18,7 +18,7 @@
 				<view v-if="info.type == 0" @tap="$u.throttle(revise, 1000)" class="btn f-c-c">
 					立即领取
 				</view>
-				<view v-if="info.type == 1" @tap="_A.go('pages/strangeMe/kajuan/kajuan')" class="btn1 f-c-c">
+				<view v-if="info.type == 1" @tap="_A.go('packageMe/kajuan/kajuan')" class="btn1 f-c-c">
 					已领取，去查看 <image style="width: 30rpx;height: 30rpx;" :src="$indexImg1('img/k187.png')" mode=""></image>
 				</view>
 			</view>
