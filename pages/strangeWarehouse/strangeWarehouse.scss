@@ -5,90 +5,117 @@
 	padding-bottom: 140rpx;
 	
 	.top1{
-		width: 690rpx;
-		margin: 0 auto;
-		height: 68rpx;
-		background: #F0EBE4;
-		border-radius: 12rpx 12rpx 12rpx 12rpx;
-		border: 2rpx solid #965538;
-		padding:0 5rpx;
-		
+		gap: 40rpx;
+		padding-left: 30rpx;
 		.top1-1{
-			width: 50%;
-			height: 60rpx;
-			line-height: 60rpx;
-			text-align: center;
-			font-family: Source Han Sans CN, Source Han Sans CN;
-			font-weight: 500;
-			font-size: 32rpx;
-			color: #965538;
-			text-align: center;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			gap: 40rpx;
+			font-family: Alimama ShuHeiTi, Alimama ShuHeiTi;
+			font-weight: 700;
+			font-size: 36rpx;
+			color: #A19F9D;
+			line-height: 44rpx;
+			text-align: left;
 			font-style: normal;
 			text-transform: none;
+			position: relative;
 		}
 		
-		.act{
-			width: 50%;
-			height: 60rpx;
-			text-align: center;
-			background: #FF6927;
-			border-radius: 10rpx 10rpx 10rpx 10rpx;
-			color: #fff;
+		.top1-1.act{
+			color: #000000;
+			&::after{
+				content: '';
+				position: absolute;
+				width: 46rpx;
+				height: 8rpx;
+				background: linear-gradient( 90deg, #FFC947 0%, #FF7029 100%);
+				border-radius: 0rpx 0rpx 0rpx 0rpx;
+				bottom: -10rpx;
+				left: 50%;
+				transform: translateX(-50%);
+				color: #000000;
+			}
 		}
 	}
 	
 	.top2{
-		width: 690rpx;
-		margin: 30rpx auto;
+		width: 750rpx;
+		padding-left: 30rpx;
 		.tab1{
-			color: #3D3834;
+			margin-top: 32rpx;
+			display: flex;
+			align-items: center;
 			
-			
-			.act{
-				color: #FF8E5B;
-				position: relative;
+			.tab1-1{
+				font-family: Source Han Sans, Source Han Sans;
+				font-weight: 400;
+				font-size: 28rpx;
+				line-height: 40rpx;
+				text-align: center;
+				color: #3D3834;
+				transition: all 0.3s;
+				padding: 8rpx 24rpx;
+				cursor: pointer;
+				display: flex;	
+				align-items: center;
 			}
 			
-			.act::after{
-				content: '';
-				width: 46rpx;
-				height: 8rpx;
-				background: #FF8E5B;
-				border-radius: 838rpx 838rpx 838rpx 838rpx;
-				position: absolute;
-				bottom: -10rpx;
-				left: 50%;
-				transform: translate(-50%);
+			.act{
+				
+				height: 42rpx;
+				background: linear-gradient(90deg, #FF6927 0%, #FFD54B 100%);
+				border-radius: 40rpx;
+				color: #FFFFFF !important;
+
+
+				font-weight: 500;
 			}
 		}
 		
 		.top2-right{
-			font-family: Source Han Sans CN, Source Han Sans CN;
-			font-weight: 400;
-			font-size: 24rpx;
-			color: #965538;
-			line-height: 36rpx;
-			text-align: center;
-			font-style: normal;
-			text-transform: none;
-			
+
 			.top2-right1{
-				width: 96rpx;
-				height: 48rpx;
-				background: #9AE25B;
-				border-radius: 8rpx 8rpx 8rpx 8rpx;
+				width: 148rpx;
+				height: 52rpx;
+				border-radius: 1386rpx 1386rpx 1386rpx 1386rpx;
+				font-family: Alimama ShuHeiTi-Bold,Alimama ShuHeiTi-Bold;
+				font-weight: 700;
+				font-size: 26rpx;
+				line-height: 32rpx;
+				text-shadow: 0px 1px 2px #D45D5D;
+				text-align: left;
+				font-style: normal;
+				text-transform: none;
+				background: linear-gradient(90deg, #FFFFFF 1%, #FFEBFA 98%);
+				-webkit-text-stroke: 1px #F369A5;
+				-webkit-font-smoothing: antialiased; /* 开启字体抗锯齿 */
+   				 -moz-osx-font-smoothing: grayscale; 
 			}
 			
 			.top2-right2{
-				width: 108rpx;
-				height: 48rpx;
-				background: #FFD54B;
-				border-radius: 8rpx 8rpx 8rpx 8rpx;
+				width: 148rpx;
+				height: 52rpx;
+				border-radius: 1386rpx 1386rpx 1386rpx 1386rpx;
+				font-family: Alimama ShuHeiTi-Bold,Alimama ShuHeiTi-Bold;
+				font-weight: 700;
+				font-size: 28rpx;
+				line-height: 32rpx;
+				text-shadow: 0px 1px 2px #A0BF22;
+				-webkit-text-stroke: 1px #F99E00;
+				text-align: left;
+				font-style: normal;
+				text-transform: none;
+				background: linear-gradient(90deg, #FFFFFF 0%, #FFEBD9 100%);
+				-webkit-font-smoothing: antialiased; /* 开启字体抗锯齿 */
+   				 -moz-osx-font-smoothing: grayscale; /* 优化跨平台渲染 */	
 			}
 		}
 	}
 	
 	.topfixed{
+		margin-top: 20rpx;
 		width: 690rpx;
 		margin: 0 auto;
 		font-family: Source Han Sans CN, Source Han Sans CN;
@@ -99,6 +126,12 @@
 		text-align: left;
 		font-style: normal;
 		text-transform: none;
+		.f-c{
+			font-family: Source Han Sans, Source Han Sans;
+			font-weight: 400;
+			font-size: 28rpx;
+			color: #FF6927;
+		}
 	}
 	
 	.cang-list{
@@ -107,16 +140,18 @@
 		display: flex;
 		// justify-content: space-between;
 		flex-wrap: wrap;
+		background: linear-gradient( 180deg, #FFF9E8 0%, #F6F6F6 100%);
 		
 		.cang-item{
-			margin-right: 12rpx;
-			width: 218rpx;
-			height: 360rpx;
-			background: #F0EBE4;
-			font-size: 30rpx;
-			border-radius: 16rpx 16rpx 16rpx 16rpx;
-			border: 2rpx solid #965538;
-			position: relative;
+				width: 226rpx;
+				height: 368rpx;
+				background: #FFFFFF;
+				font-size: 30rpx;
+				border-radius: 16rpx 16rpx 16rpx 16rpx;
+				border: 2rpx solid #FFFFFF;
+				box-shadow: 0rpx 4rpx 12rpx 0rpx rgba(196, 196, 196, 0.1216);
+				z-index: 10;
+				position: relative;
 			
 			.image3{
 				width: 70rpx;
@@ -184,25 +219,62 @@
 			}
 			
 			.bottom-box{
-				width: 180rpx;
-				padding: 6rpx;
-				left: 50%;
-				bottom:-20rpx;
-				transform: translate(-50%);
-				background: url($indexImg + 'img/k20.png') no-repeat 0 0 / 100% 100%;
+				margin: 12rpx auto 16rpx;
+				display: flex;
+				align-items: center;
+				gap: 8rpx;
+				width: 170rpx;
+				height: 56rpx;
+				background: linear-gradient(270deg, #FFE8C8 0%, #FFD7C2 100%);
+				border-radius: 682rpx 682rpx 682rpx 682rpx;
+				justify-content: space-between;
+				padding: 0 6rpx;
+				.minus-btn{
+					width: 44rpx;
+					height: 44rpx;
+					background: #FFFFFF;
+					border-radius: 22rpx;
+					display: flex;
+					justify-content: center;
+					align-items: center;
+					font-family: D-DIN, D-DIN;
+					font-weight: 700;
+					font-size: 32rpx;
+					color: #FF6927;
+					line-height: 1;
+					text-align: center;
+					flex-shrink: 0;
+				}
 				
-				font-family: Source Han Sans CN, Source Han Sans CN;
-				font-weight: 500;
-				font-size: 26rpx;
-				color: #FF8E5B;
-				line-height: 40rpx;
-				text-align: left;
-				font-style: normal;
-				text-transform: none;
+				.quantity-display{
+					flex: 1;
+					height: 44rpx;
+					display: flex;
+					justify-content: center;
+					align-items: center;
+					font-family: D-DIN, D-DIN;
+					font-weight: 700;
+					font-size: 28rpx;
+					color: #3D3834;
+					line-height: 1;
+					text-align: center;
+				}
 				
-				image{
-					width: 45rpx;
-					height: 45rpx;
+				.plus-btn{
+					width: 44rpx;
+					height: 44rpx;
+					background: #FFFFFF;
+					border-radius: 22rpx;
+					display: flex;
+					justify-content: center;
+					align-items: center;
+					font-family: D-DIN, D-DIN;
+					font-weight: 700;
+					font-size: 32rpx;
+					color: #FF6927;
+					line-height: 1;
+					text-align: center;
+					flex-shrink: 0;
 				}
 			}
 		}
@@ -211,25 +283,48 @@
 	.indexBottom{
 		width: 750rpx;
 		height: 284rpx;
+		padding-bottom: 194rpx;
 		background: #F0EBE4;
 		border-radius: 32rpx 32rpx 0rpx 0rpx;
 		bottom: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap:34rpx;
 		
-		.btn{
-			width: 300rpx;
+		.fahuo{
+			width: 320rpx;
 			height: 92rpx;
-			margin: -160rpx auto 0;
-			background: #FF6927;
-			border-radius: 1076rpx 1076rpx 1076rpx 1076rpx;
-			border: 2rpx solid #965538;
-			font-family: Source Han Sans CN, Source Han Sans CN;
+			background: linear-gradient( 90deg, #FFC947 0%, #FF7029 100%);
+			border-radius: 500rpx 500rpx 500rpx 500rpx;
+			font-family: Source Han Sans, Source Han Sans;
 			font-weight: 500;
 			font-size: 36rpx;
 			color: #FFFFFF;
-			line-height: 54rpx;
-			text-align: left;
+			line-height: 52rpx;
+			text-align: center;
 			font-style: normal;
 			text-transform: none;
+			align-items: center;
+			display: flex;
+			justify-content: center;
+		}
+		.moveIn{
+			width: 320rpx;
+			height: 92rpx;
+			background: linear-gradient( 270deg, #FFE924 0%, #C3FF2A 100%);
+			border-radius: 1386rpx 1386rpx 1386rpx 1386rpx;
+			font-family: Source Han Sans, Source Han Sans;
+			font-weight: 500;
+			font-size: 36rpx;
+			color: #000000;
+			line-height: 52rpx;
+			text-align: center;
+			font-style: normal;
+			text-transform: none;
+			align-items: center;
+			display: flex;
+			justify-content: center;
 		}
 	}
 	

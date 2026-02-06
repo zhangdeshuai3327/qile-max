@@ -1,6 +1,6 @@
 <template>
 	<view class="container">
-		<Header :isBack="false" titleColor="#3D3834" title="盒柜"></Header>
+		<Header :isBack="false" titleColor="#3D3834" ></Header>
 		
 		
 		<view class="top1 f-c">
@@ -46,14 +46,10 @@
 					<view class="omit price mt10">
 						￥{{Number(item.price).toFixed(2)}}
 					</view>
-					<view class="bottom-box absolute f-j-c">
-						<view @click="jian(item,index)" class="f-c">
-							<image :src="$indexImg('img/k21.png')" mode=""></image>
-						</view>
-						<view class="f-c-c">{{item.buy_num}}</view>
-						<view @click="jia(item,index)" class="f-c">
-							<image :src="$indexImg('img/k22.png')" mode=""></image>
-						</view>
+					<view class="bottom-box f-j-c">
+						<view @click="jian(item,index)" class="minus-btn">-</view>
+						<view class="quantity-display">{{item.buy_num}}</view>
+						<view @click="jia(item,index)" class="plus-btn">+</view>
 					</view>
 				</view>
 			</view>
@@ -62,8 +58,8 @@
 		
 		
 		<view class="indexBottom fixed f-j-c z-5">
-			<view class="btn f-c-c" @click="fahuo">立即发货</view>
-			<view class="btn f-c-c" @click="$refs.tishiPop.open()">移进保险柜</view>
+			<view class="fahuo" @click="fahuo">立即发货</view>
+			<view class="moveIn" @click="$refs.tishiPop.open()">移进保险柜</view>
 		</view>
 		
 		<uni-popup ref="tishiPop" type="center">
