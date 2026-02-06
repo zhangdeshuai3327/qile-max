@@ -1,6 +1,6 @@
 <template>
 	<view class="container">
-		<Header backColor="#fff" titleColor='#fff' title="许愿"></Header>
+		<Header title="许愿" class="header"></Header>
 	
 		<view class="top2 f-j-c">
 			<view class="tab1 f-c">
@@ -24,11 +24,10 @@
 						<view class="item f-d-c a-c j-s" :class="{item_act:swiperCurrent==index}">
 							<view class="item_img relative">
 								<image :src="item.imgurl" class="wh100 mt5"></image>
-							</view>
-							<text class="item_title mt15 omit2 t-c">{{item.title}}</text>
-							<text class="item_price mt10">￥{{item.price}}</text>
-							<text class="item_stock mt10 mb20">赏品余量<text>{{item.stock}}</text></text>
+							</view>	
 						</view>
+						<view class="item_stock mt10 mb20">商品限量：<text>{{item.stock}}</text></view>
+						<view class="item_title mt15 omit2 t-c">{{item.title}}</view>
 					</view>
 				</swiper-item>
 			</template>
@@ -36,14 +35,18 @@
 		
 		<view class="box1 relative">
 			<view class="absolute" style="right: 30rpx;width: 475rpx;">
-				<view class="box1-1" :style="{ left: shu2 < 10 ? '-7%' : shu2 >= 70 ? '33%' : `calc(${shu2}% - 17%)` }" style="position: relative;">{{shu2}}%</view>
+				<!--<view class="box1-1" :style="{ left: shu2 < 10 ? '-7%' : shu2 >= 70 ? '33%' : `calc(${shu2}% - 17%)` }" style="position: relative;">{{shu2}}%</view>-->
 			</view>
-			<view style="text-align: right;">{{Number(shu1).toFixed(2)}}/{{ wishList[swiperCurrent] ? wishList[swiperCurrent].price : 0 }}</view>
+			
 			<view class="f-j-c">
-				<view>许愿进度</view>
 				<view class="quanyi1_progress ml25">
 					<view :style="{width: `${shu2}%`}"></view>
 				</view>
+			</view>
+
+			<view class="progress-text">
+				<view>许愿进度</view>
+			<view style="text-align: right;">{{Number(shu1).toFixed(2)}}/{{ wishList[swiperCurrent] ? wishList[swiperCurrent].price : 0 }}</view>
 			</view>
 		</view>
 		
@@ -51,7 +54,7 @@
 			<image style="width: 206rpx;height: 46rpx;" :src="$indexImg('img/k93.png')" mode=""></image>
 		</view>
 		
-		<view class="mt15" style="color: #999999;text-align: center;">请选择盒库中闲置的物品作为材料</view>
+		<view class="mt15" style="color:#FFFFFF;text-align: center;font-size: 20rpx;">请选择盒库中闲置的物品作为材料</view>
 	
 		<!-- <scroll-view scroll-x="true" style="width: 750rpx;">
 			<view class="subtab">
@@ -69,10 +72,12 @@
 				<view class="omit mt5">{{item.title}}</view>
 				<view class="omit mt5" style="font-size: 20rpx;">参考价: ￥{{item.price}}</view>
 			</view>
-			<view class="list-add" @tap="AddShop"></view>
+			<view class="list-add" @tap="AddShop">十</view>
 		</view>
 		
-		<view class="btn fixed f-c-c z-8" @tap="$u.throttle(payment, 1000)">立即许愿</view>
+		<view class="btn fixed f-c-c z-8" @tap="$u.throttle(payment, 1000)">
+			<text>去抽赏</text>
+		</view>
 	
 		<view class="fixed" style="top: 50vh;display: flex;flex-flow: column;right: 0;z-index: 6;">
 			<image @click="$refs.rulePop.open()" class="mb30" style="width: 110rpx;height: 50rpx;" :src="$indexImg('img/k94.png')" mode=""></image>
