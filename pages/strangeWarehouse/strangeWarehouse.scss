@@ -89,6 +89,7 @@
 				font-style: normal;
 				text-transform: none;
 				background: linear-gradient(90deg, #FFFFFF 1%, #FFEBFA 98%);
+				background: linear-gradient( 184deg, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0) 100%);
 				-webkit-text-stroke: 1px #F369A5;
 				-webkit-font-smoothing: antialiased; /* 开启字体抗锯齿 */
    				 -moz-osx-font-smoothing: grayscale; 
@@ -108,6 +109,7 @@
 				font-style: normal;
 				text-transform: none;
 				background: linear-gradient(90deg, #FFFFFF 0%, #FFEBD9 100%);
+				background: linear-gradient( 184deg, rgba(255,255,255,0.52) 0%, rgba(255,255,255,0) 100%);
 				-webkit-font-smoothing: antialiased; /* 开启字体抗锯齿 */
    				 -moz-osx-font-smoothing: grayscale; /* 优化跨平台渲染 */	
 			}

@@ -215,7 +215,7 @@
 			display: flex;
 			justify-content: space-around;
 			flex-wrap: wrap;
-			
+			background: linear-gradient( 180deg, #FFF9E8 0%, #F6F6F6 100%);
 			.cang-item{
 				width: 218rpx;
 				height: 360rpx;

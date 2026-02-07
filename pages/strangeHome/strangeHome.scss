@@ -289,32 +289,62 @@
         justify-content: flex-start;
         padding: 10rpx;
         box-sizing: border-box;
-        min-height: 180rpx;
+        min-height: 160rpx;
         transition: all 0.3s ease;
         
-        &.active {
+        .sub-type-card {
+          width: 128rpx;
+          height: 128rpx;
+          background: linear-gradient(135deg, #FFE9D6 0%, #FFD4AD 100%);
+          border-radius: 20rpx;
+          box-shadow: 0px 4px 12rpx 0px rgba(255, 142, 91, 0.2);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          position: relative;
+          overflow: hidden;
+          transition: all 0.3s ease;
+          
+          &::before {
+            content: '';
+            position: absolute;
+            top: -10rpx;
+            right: -10rpx;
+            width: 60rpx;
+            height: 60rpx;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+          }
+          
+          .card-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 1;
+          }
+          
           .type-item-title {
-            color: #FF8E5B;
+            font-size: 24rpx;
+            color: #965538;
             font-weight: bold;
+            text-align: center;
+            line-height: 1.3;
+            padding: 0 10rpx;
+            word-break: break-all;
           }
         }
         
-        .sub-type-img {
-          width: 128rpx;
-          height: 128rpx;
-          border-radius: 12px 12px 12px 12px;
-          flex-shrink: 0;
-        }
-        
-        .type-item-title {
-          margin-top: 10rpx;
-          font-size: 22rpx;
-          color: #333;
-          text-align: center;
-          white-space: nowrap;
-          overflow: hidden;
-          text-overflow: ellipsis;
-          width: 100%;
+        &.active {
+          .sub-type-card {
+            background: linear-gradient(135deg, #FF8E5B 0%, #FF6B35 100%);
+            box-shadow: 0px 6px 16rpx 0px rgba(255, 142, 91, 0.4);
+            transform: scale(1.05);
+            
+            .type-item-title {
+              color: #FFF;
+            }
+          }
         }
       }
     }
