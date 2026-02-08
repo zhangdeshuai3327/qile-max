@@ -19,7 +19,29 @@
 		font-style: normal;
 		text-transform: none;
 		background: linear-gradient(0deg, #FFE3B7 0%, #FFFAE5 45%, #FFE3B5 100%);
+		
 	}
+
+	.fixed{
+
+		font-family: Source Han Sans, Source Han Sans;
+		font-weight: 400;
+		font-size: 22rpx;
+		color: #F1D1A6;
+		line-height: 32rpx;
+		text-align: center;
+		font-style: normal;
+		text-transform: none;
+		border-radius: 24rpx 24rpx 24rpx 24rpx;
+		gap: 24rpx;
+		.fixed-item{
+			background: linear-gradient( 180deg, #372366 0%, #5131AB 100%);
+			border-radius: 40rpx 40rpx 40rpx 40rpx;
+			border: 2rpx solid;
+			border-image: linear-gradient(90deg, rgba(231.00000143051147, 185.00000417232513, 98.00000175833702, 1), rgba(234.00000125169754, 214.00000244379044, 162.00000554323196, 1)) 2 2;
+		}
+	}
+
 
 
 
@@ -79,24 +101,23 @@
 		width: 690rpx;
 		margin: 30rpx auto;
 		.tab1{
-			color: #D9D9D9;
+			font-family: Source Han Sans, Source Han Sans;
+			font-weight: 400;
+			font-size: 24rpx;
+			color: #FFFFFF;
+			line-height: 34rpx;
+			text-align: center;
+			font-style: normal;
+			text-transform: none;
 			
 			
 			.act{
-				color: #FF8E5B;
+				color: #FFFFFF;
 				position: relative;
-			}
-			
-			.act::after{
-				content: '';
-				width: 46rpx;
-				height: 8rpx;
-				background: #FF8E5B;
-				border-radius: 838rpx 838rpx 838rpx 838rpx;
-				position: absolute;
-				bottom: -10rpx;
-				left: 50%;
-				transform: translate(-50%);
+				width: 116rpx;
+				height: 42rpx;
+				background: linear-gradient( 270deg, #FFD54B 0%, #FF6927 100%);
+				border-radius: 1182rpx 1182rpx 1182rpx 1182rpx;
 			}
 		}
 	}
@@ -345,12 +366,36 @@
 			}
 			
 			// 商品库存（在圆形容器外）
-			.item_stock {
-				width: 175rpx;
-				height: 48rpx;
-				background: linear-gradient( 180deg, #9E83FF 0%, #A483FF 26.71%, #9371FF 57.53%, #8263FF 67.12%, #8D84FF 79.45%, #908CFE 100%);
+			.item_status{
+
+				display: flex;	
+				align-items: center;
+				justify-content: center;
+				gap: 56rpx;
 				border: 2rpx solid #FFDCA5;
 				border-radius: 24rpx;
+				background: linear-gradient( 180deg, #9E83FF 0%, #A483FF 26.71%, #9371FF 57.53%, #8263FF 67.12%, #8D84FF 79.45%, #908CFE 100%);
+				margin-top: 32rpx;
+				margin-bottom: 10rpx;
+
+
+
+			.item_chosen_price {
+				font-family: D-DIN, D-DIN;
+				font-weight: 400;
+				font-size: 20rpx;
+				color: #FCC153;
+				line-height: 22rpx;
+				text-align: center;
+				font-style: normal;
+				text-transform: none;
+			}
+
+
+
+
+			.item_stock {
+			
 				font-family: Source Han Sans, Source Han Sans;
 				font-weight: 500;
 				font-size: 20rpx;
@@ -368,7 +413,7 @@
 					opacity:1;
 				}
 			}
-		
+			}
 		// 商品名称样式（在 swiper-item 下，不在 item 下）
 		.item_title {
 			position: relative;

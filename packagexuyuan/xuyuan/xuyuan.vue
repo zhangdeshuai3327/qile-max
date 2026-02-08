@@ -8,13 +8,13 @@
 			</view>
 		</view>
 		
-		<view @click="_A.go('packagexuyuan/xuyuanList/xuyuanList')" class="absolute left-total mt52 f-c-c">
+		<!--<view @click="_A.go('packagexuyuan/xuyuanList/xuyuanList')" class="absolute left-total mt52 f-c-c">
 			<view class="ml100">
 				<view>全</view>
 				<view>部</view>
 				<view>({{total_num}})</view>
 			</view>
-		</view>
+		</view>-->
 		
 		<swiper circular class="swiper mt52" :display-multiple-items="3" next-margin="-500rpx" previous-margin="225rpx"
 			:current="swiperCurrent" @change="swipeChange">
@@ -26,7 +26,10 @@
 								<image :src="item.imgurl" class="wh100 mt5"></image>
 							</view>	
 						</view>
-						<view class="item_stock mt10 mb20">商品限量：<text>{{item.stock}}</text></view>
+						<view class="item_status">
+							<view class="item_chosen_price">￥{{item.price}}</view>					
+							<view class="item_stock mt10 mb20">商品限量：<text>{{item.stock}}</text></view>
+						</view>
 						<view class="item_title mt15 omit2 t-c">{{item.title}}</view>
 					</view>
 				</swiper-item>
@@ -79,9 +82,9 @@
 			<text>去抽赏</text>
 		</view>
 	
-		<view class="fixed" style="top: 50vh;display: flex;flex-flow: column;right: 0;z-index: 6;">
-			<image @click="$refs.rulePop.open()" class="mb30" style="width: 110rpx;height: 50rpx;" :src="$indexImg('img/k94.png')" mode=""></image>
-			<image @click="_A.go('packagexuyuan/xuyuanRecording/xuyuanRecording')" :src="$indexImg('img/k95.png')" style="width: 110rpx;height: 50rpx;"  mode=""></image>
+		<view class="fixed" style="top: 10vh;display: flex;flex-flow: column;right: 0;z-index: 6;">
+			<view @click="$refs.rulePop.open()" class="fixed-item">规则</view>
+			<view @click="_A.go('packagexuyuan/xuyuanRecording/xuyuanRecording')" class="fixed-item">记录</view>
 		</view>
 		
 		<rulePopVue img='img/k97.png' ref="rulePop"></rulePopVue>
