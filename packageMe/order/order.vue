@@ -39,7 +39,7 @@
 					<!-- 底部按钮：仅待发货-盒库不显示按钮，其他都显示 -->
 					<view v-if="navIndex != 2 && !(categoryIndex == 0 && navIndex == 0)" class="bot f-c">
 						<view @tap.stop="_A.go(`pages/strangeMe/order/logInfo/logInfo?id=${item.id}&type=${categoryIndex}`)" v-if="navIndex == 1" class="btn f-c-c ml20">查看物流</view>
-						<view @click.stop="_A.go('pages/strangeMe/order/orderDetail/orderDetail?order_id=' + item.id + '&status=' + tabNav[navIndex].id)" class="btn1 f-c-c ml20">查看详情</view>
+						<view @click.stop="_A.go('packageMe/order/orderDetail/orderDetail?order_id=' + item.id + '&status=' + tabNav[navIndex].id)" class="btn1 f-c-c ml20">查看详情</view>
 					</view>
 				</view>
 		
@@ -69,7 +69,7 @@
 				<!-- 底部按钮：仅待发货-盒库不显示按钮，其他都显示 -->
 				<view v-if="navIndex != 2 && !(categoryIndex == 0 && navIndex == 0)" class="bot f-c">
 					<view @tap.stop="_A.go(`pages/strangeMe/order/logInfo/logInfo?id=${item.id}&type=${categoryIndex}`)" v-if="navIndex == 1" class="btn f-c-c ml20">查看物流</view>
-					<view @click.stop="_A.go('pages/strangeMe/order/orderDetail/orderDetail?order_id=' + item.id + '&status=' + tabNav[navIndex].id)" class="btn1 f-c-c ml20">查看详情</view>
+					<view @click.stop="_A.go('packageMe/order/orderDetail/orderDetail?order_id=' + item.id + '&status=' + tabNav[navIndex].id)" class="btn1 f-c-c ml20">查看详情</view>
 				</view>
 			</view>
 		</view>

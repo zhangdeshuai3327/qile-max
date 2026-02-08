@@ -307,6 +307,7 @@
           overflow: hidden;
           transition: all 0.3s ease;
           border-radius: 24rpx 24rpx 24rpx 24rpx;
+          box-sizing: border-box;
           
           &::before {
             content: '';

@@ -1,6 +1,6 @@
 <template>
 	<view class="container">
-		<Header backColor="#fff" titleColor='#fff' title="许愿记录"></Header>
+		<Header backColor="#3D3834" titleColor='#3D3834' title="许愿记录"></Header>
 		<mescroll-body ref="mescrollRef" @init="mescrollInit" @down="downCallback" @up="init" :down="downOption"
 			:up="upOption">
 		
