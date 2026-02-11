@@ -39,6 +39,8 @@
 							<view v-for="(item, index) in page" :key="item.id || index" class="sub-type-item"
 								:class="{ 'active': navTwo[navTwoIndex] && navTwo[navTwoIndex].id === item.id }"
 								@click="onClickTopTwo(page[index])">
+							<!---	<image v-if="item.imgurl" class="sub-type-img" :src="item.imgurl" mode="aspectFit"></image>
+                                <view class="type-item-title">{{ item.title }}</view>-->
 								<view class="sub-type-card">
 									<view class="card-content">
 										<view class="type-item-title">{{ item.title }}</view>
@@ -48,6 +50,9 @@
 						</view>
 					</swiper-item>
 				</swiper>
+
+
+				
 				<mescroll-body @init="mescrollInit" @down="downCallback" @up="init">
 
 					<view class="f-j-c home-top4" v-if="navOneIndex == 0">

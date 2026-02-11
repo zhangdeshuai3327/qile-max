@@ -1,6 +1,15 @@
 .container {
   width: 100%;
 
+  .tab-banner-wrap {
+    width: 100%;
+    margin-top: 80rpx;
+    .tab-banner-img {
+      width: 100%;
+      display: block;
+    }
+  }
+
   .header-title {
     font-family: ZhenyanGB, ZhenyanGB;
     font-weight: 400;
@@ -296,7 +305,7 @@
         .sub-type-card {
           width: 128rpx;
           height: 128rpx;
-          background: linear-gradient( 138deg, #CCFF99 0%, #A9C3FF 100%);
+          background-image: url("~@/static/images/new2.png");
           box-shadow: 0rpx 4rpx 12rpx 0rpx rgba(231,184,69,0.35);
           border: 2rpx solid;
           border-image: linear-gradient(180deg, rgba(255, 255, 255, 0.6000000238418579), rgba(255, 255, 255, 1)) 2 2;
