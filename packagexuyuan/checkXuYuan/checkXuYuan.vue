@@ -3,7 +3,7 @@
 		
 		<mescroll-body ref="mescrollRef" @init="mescrollInit" @down="downCallback" @up="init" :down="downOption"
 			:up="upOption">
-			<Header backColor="#fff" titleColor='#fff' title="许愿材料"></Header>
+			<Header backColor="#3D3834" titleColor='#3D3834' title="许愿材料"></Header>
 				
 			<view class="search f-j-c">
 				<view class="f-c ml20">
@@ -13,7 +13,7 @@
 				<view class="btn f-c-c">搜索</view>
 			</view>
 			
-			<view class="title">已选 <text>{{selectNum || 0}}</text>个</view>
+			<view class="title">已选 <text>{{selectNum || 0}}</text> 个</view>
 				
 			<view class="cang-list" v-if="list">
 				<view v-for="(item,index) in list" class="cang-item mb40">
@@ -31,13 +31,9 @@
 						￥{{Number(item.out_money).toFixed(2)}}
 					</view>
 					<view class="bottom-box absolute f-j-c">
-						<view @click="jian(item,index)" class="f-c">
-							<image :src="$indexImg('img/k21.png')" mode=""></image>
-						</view>
-						<view class="f-c-c">{{item.buy_num}}</view>
-						<view @click="jia(item,index)" class="f-c">
-							<image :src="$indexImg('img/k22.png')" mode=""></image>
-						</view>
+						<view @click="jian(item,index)" class="minus-btn">-</view>
+						<view class="quantity-display">{{item.buy_num}}</view>
+						<view @click="jia(item,index)" class="plus-btn">+</view>
 					</view>
 				</view>
 			</view>
@@ -74,6 +70,20 @@
 				
 				
 				return num
+			},
+			selectType(){
+				const list = this.list
+				if (!list || !list.length) return 0
+				const set = new Set()
+				for (let i = 0; i < list.length; i++) {
+					const v = list[i]
+					const n = Number(v.buy_num)
+					const t = v.order_type
+					if (n > 0 && t != null && t !== '') {
+						set.add(Number(t))
+					}
+				}
+				return set.size
 			}
 		},
 		onLoad(option) {
@@ -96,9 +106,8 @@
 						}else{
 							this.list.push(...res.list.data)
 						}
-						
-						
-						
+												
+				
 						this.list.forEach((v,index)=>{
 							this.$set(v,'buy_num',0)
 							
