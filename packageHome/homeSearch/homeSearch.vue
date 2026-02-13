@@ -10,7 +10,27 @@
 				</view>
 			</view>
 		</Header>
+
+
+		<!-- 新增：历史搜索记录区域 -->
+		<view v-if="historyList.length > 0 && !showEmpty && !text" class="history-wrap mt20">
+			<view class="history-header f-sb">
+				<text class="history-title">历史搜索</text>
+				<text @click="clearHistory" class="clear-btn">清空</text>
+			</view>
+			<view class="history-list f-wrap">
+				<text 
+					v-for="(item, index) in historyList" 
+					:key="index" 
+					@click="searchByHistory(item)"
+					class="history-item"
+				>
+					{{ item }}
+				</text>
+			</view>
+		</view>
 		
+
 		<mescroll-body class="search-shop-list" ref="mescrollRef" @init="mescrollInit" @down="downCallback" @up="init" :down="downOption"
 			:up="upOption">
 			
@@ -54,7 +74,10 @@
 				user_info:'',
 				searchTimer:null,
 				platform:1,
-				hasSearched: false // 标记是否已经搜索过
+				hasSearched: false, // 标记是否已经搜索过
+				// 新增：历史搜索相关
+				historyList: [], // 历史搜索列表
+				maxHistoryCount: 10 // 最多保存10条历史记录
 			}
 		},
 		computed: {
@@ -90,9 +113,46 @@
 				success: res => {
 					this.user_info = res.userinfo
 				}
-			})
+			});
+			// 新增：页面加载时读取本地历史记录
+			this.getHistoryList();
 		},
 		methods: {
+				// 新增：读取本地存储的历史记录
+				getHistoryList() {
+				const history = uni.getStorageSync('searchHistory');
+				this.historyList = history ? JSON.parse(history) : [];
+			},
+
+			// 新增：保存历史记录（去重 + 限制条数）
+			saveHistory(keyword) {
+				// 空关键词不保存
+				if (!keyword.trim()) return;
+				// 去重：如果已存在，先删除旧的
+				this.historyList = this.historyList.filter(item => item !== keyword);
+				// 新增到最前面（最新的在最顶部）
+				this.historyList.unshift(keyword);
+				// 限制最多10条
+				if (this.historyList.length > this.maxHistoryCount) {
+					this.historyList.pop();
+				}
+				// 保存到本地存储
+				uni.setStorageSync('searchHistory', JSON.stringify(this.historyList));
+			},
+
+			// 新增：清空历史记录
+			clearHistory() {
+				this.historyList = [];
+				uni.removeStorageSync('searchHistory');
+			},
+
+			// 新增：点击历史记录再次搜索
+			searchByHistory(keyword) {
+				this.text = keyword;
+				// 触发搜索（复用防抖逻辑）
+				this.search({ detail: { value: keyword } });
+			},
+
 			search(e) {
 			  const value = e.detail.value
 			  this.text = value
@@ -129,6 +189,8 @@
 			      // 标记已经搜索过
 			      if (this.text) {
 			        this.hasSearched = true
+					 // 新增：搜索成功后保存历史记录
+					 this.saveHistory(this.text);
 			      }
 			      this.mescroll.endBySize(res.list.length, res.total) // 注意：应该是 res.total 或 res.totalPage
 			    }
