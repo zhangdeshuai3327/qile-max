@@ -153,22 +153,31 @@ export default {
         },
       });
     },
+    changeTypeMap(item) {
+      if (item.order_type != null) {
+        if (item.buy_num > 0) {
+          this.$set(this.selectTypeMap, item.id, item.order_type);
+        } else {
+          this.$delete(this.selectTypeMap, item.id);
+        }
+      }
+    },
     jian(item, i) {
-      this.changeTypeMap(item);
       if (item.buy_num == 0) {
         return;
       } else {
         item.buy_num = item.buy_num - 1;
         this.$set(this.list[i], "buy_num", item.buy_num);
+        this.changeTypeMap(item);
       }
     },
     jia(item, i) {
-      this.changeTypeMap(item);
       if (item.buy_num == item.count) {
         return;
       } else {
         item.buy_num = item.buy_num + 1;
         this.$set(this.list[i], "buy_num", item.buy_num);
+        this.changeTypeMap(item);
       }
     },
     submitSend() {

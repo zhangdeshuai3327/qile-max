@@ -79,7 +79,7 @@
 		</view>
 		
 		<view class="btn fixed f-c-c z-8" @tap="$u.throttle(payment, 1000)">
-			<text>去抽赏</text>
+			<text>{{ selectList && selectList.length ? '立即许愿' : '去抽赏' }}</text>
 		</view>
 	
 		<view class="fixed" style="top: 10vh;display: flex;flex-flow: column;right: 0;z-index: 6;">
