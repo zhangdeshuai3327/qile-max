@@ -12,6 +12,9 @@ export default{
 		this.init()
 	},
 	methods:{
+		toChNum(n){
+			return ['一','二','三','四','五','六','七','八','九','十'][n - 1] || n
+		},
 		
 		init(){
 			this.$request({
