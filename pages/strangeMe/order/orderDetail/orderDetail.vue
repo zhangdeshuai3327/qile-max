@@ -20,7 +20,7 @@
 			<view><image style="width: 30rpx;height: 30rpx;" :src="$indexImg('img/k84.png')" mode=""></image></view>
 		</view>
 		
-		<view v-if="detail.order_list.length > 1" class="item relative">
+		<view v-if="detail.order_list && detail.order_list.length > 1" class="item relative">
 			<view class="f-j-c">
 				<view>申请时间：{{detail.addtime}}</view>
 			</view>
@@ -40,7 +40,7 @@
 			</scroll-view>
 		</view>
 		
-		<view v-else class="item relative">
+		<view v-else-if="detail.order_list && detail.order_list.length === 1" class="item relative">
 			<view class="f-j-c">
 				<view>申请时间：{{detail.addtime}}</view>
 			</view>
@@ -53,7 +53,7 @@
 				<view class="con-list-right">
 					<view>
 						<view class="tex1">{{detail.order_list[0].title}}</view>
-						<view class="tex2 mt12">品类:高达</view>
+						<view class="tex2 mt12">品类:{{getCategoryName(detail.order_list[0].order_type)}}</view>
 					</view>
 					<view class="f-j-c">
 						<view class="tex3">{{detail.order_list[0].price}}积分</view>
@@ -61,6 +61,13 @@
 					</view>
 				</view>
 			</view>
+		</view>
+		
+		<view v-else class="item relative">
+			<view class="f-j-c">
+				<view>申请时间：{{detail.addtime}}</view>
+			</view>
+			<view class="empty-tip">暂无商品信息</view>
 		</view>
 		
 		<view class="box4 f-j-c">
@@ -131,175 +138,28 @@
 			this.order_status = option.status || 2  // 接收订单状态，默认为待发货
 			this.init()
 		},
+		computed: {
+			getCategoryName() {
+				const categoryList = [{title:'盒库',id:1},{title:'商城',id:2},{title:'许愿',id:3}];
+				return (order_type) => {
+					const category = categoryList.find(item => item.id == order_type);
+					return category ? category.title : '高达';
+				};
+			}
+		},
 		methods: {
 			init(){
-				// ===========================================
-				// 开发调试用的模拟数据
-				// ===========================================
-				
-				// 场景1：待发货订单（status = 2）
-				//const mockDataPending = {
-				//	data: {
-					//	name: '李某人',
-					//	mobile: '15000002365',
-					//	province: '河南省',
-					//	city: '郑州市',
-					//	county: '金水区',
-					//	address: '文化路佳合广场3座',
-					//	addtime: '2023-08-30 12:30:45',
-					//	status: 2,  // 待发货
-					//	order_num: '231655134561232212132547',
-					//	order_list: [
-					//		{
-					//			imgurl: 'https://via.placeholder.com/172/6B9EFF/FFFFFF?text=商品',
-					//			title: '万代RG突击自由强袭红异端高达',
-					//			price: '59.9',
-					//			num: 6,
-					//			order_type: 2,
-					//			shang_id: 10
-					//		}
-					//	]
-					//	}
-					//};
-				
-				// 场景2：待收货订单（status = 3）
-				//const mockDataShipping = {
-				//	data: {
-						//	name: '李某人',
-						//	mobile: '15000002365',
-						//	province: '河南省',
-						//	city: '郑州市',
-						//	county: '金水区',
-						//	address: '文化路佳合广场3座',
-						//	addtime: '2023-08-30 12:30:45',
-						//	status: 3,  // 待收货
-						//	order_num: '231655134561232212132547',
-						//	ship_time: '2023-08-30 12:30:45',  // 发货时间
-						//	express_no: 'SF165513456123222121325 47',  // 物流单号
-						//	order_list: [
-						//		{
-						//		imgurl: 'https://via.placeholder.com/172/6B9EFF/FFFFFF?text=商品',
-						//		title: '万代RG突击自由强袭红异端高达',
-						//		price: '59.9',
-						//		num: 6,
-						//		order_type: 2,
-						//		shang_id: 10
-						//	}
-						//	]
-					//	}
-					//};
-				
-			// 场景3：已完成订单（status = 4）
-			//const mockDataCompleted = {
-				//data: {
-					//	name: '李某人',
-					//	mobile: '15000002365',
-					//	province: '河南省',
-					//	city: '郑州市',
-					//	county: '金水区',
-					//	address: '文化路佳合广场3座',
-					//	addtime: '2023-08-30 12:30:45',
-					//	status: 4,  // 已完成
-					//	order_num: '231655134561232212132547',
-					//	ship_time: '2023-08-30 12:30:45',  // 发货时间
-					//	express_no: 'SF165513456123222121325 47',  // 物流单号
-					//	receive_time: '2023-08-30 12:30:45',  // 收货时间
-					//	order_list: [
-					//	{
-						//		imgurl: 'https://via.placeholder.com/172/6B9EFF/FFFFFF?text=商品',
-						//	title: '万代RG突击自由强袭红异端高达',
-						//	price: '59.9',
-						//	num: 6,
-						//	order_type: 2,
-						//	shang_id: 10
-						//	}
-						//	]
-					//	}
-					//};
-			
-			// 场景4：多商品订单（测试横向滚动）
-			//	const mockDataMultiple = {
-				//data: {
-					//	name: '李四',
-					//	mobile: '13900139000',
-					//	province: '北京市',
-					//	city: '北京市',
-					//	county: '朝阳区',
-					//	address: '建国路88号SOHO现代城A座1208室',
-					//	addtime: '2024-04-19 15:20:00',
-					//	status: Number(this.order_status),  // 根据传入状态
-					//	order_num: '202404190002',
-					//	ship_time: '2024-04-19 16:30:00',
-					//	express_no: 'SF202404190002',
-					//	receive_time: '2024-04-20 10:15:00',  // 收货时间
-					//	order_list: [
-					//	{
-							//imgurl: 'https://via.placeholder.com/172/FF6927/FFFFFF?text=商品1',
-							//	title: '万代RG突击自由',
-							//	price: '99.9',
-							//	num: 1,
-							//	order_type: 2,
-							//	shang_id: 10
-					//	},
-					//	{
-							//imgurl: 'https://via.placeholder.com/172/FFC947/FFFFFF?text=商品2',
-							//	title: '高达模型套装',
-							//	price: '129.9',
-							//	num: 2,
-							//	order_type: 2,
-							//	shang_id: 15
-					//	},
-					//	{
-							//imgurl: 'https://via.placeholder.com/172/FF7029/FFFFFF?text=商品3',
-							//	title: '限定版手办',
-							//	price: '199.9',
-							//	num: 1,
-							//	order_type: 3,
-							//	shang_id: 5
-					//	},
-					//	{
-							//imgurl: 'https://via.placeholder.com/172/FFD54B/FFFFFF?text=商品4',
-							//	title: '机动战士高达',
-						//	price: '89.9',
-						//	num: 3,
-						//	order_type: 2,
-						//	shang_id: 8
-							//},
-						//]
-					//}
-				//	}
-			//	}
-			//};
-			
-			// 根据订单状态选择对应的测试数据
-		//	if (this.order_status == 2) {
-				// 待发货
-		//		this.detail = mockDataPending.data;
-		//	} else if (this.order_status == 3) {
-				// 待收货
-		//		this.detail = mockDataShipping.data;
-		//	} else if (this.order_status == 4) {
-				// 已完成
-			//	this.detail = mockDataCompleted.data;
-		//	} else {
-				// 默认使用待发货数据
-		//		this.detail = mockDataPending.data;
-		//	}
-				
-			// ===========================================
-			// 生产环境取消下面的注释，注释掉上面的模拟数据
-			// 注意：请与后端确认返回结构是 res.data 还是 res.order
-			// ===========================================
 			 this.$request({
 				url:'myorder_detail',
 			 	data: {
 					order_id:this.order_id
 			 	},
 			 	success: res => {
-			 		// 方式1：如果后端返回 res.data
-			 		this.detail = res.data
-					// 方式2：如果后端返回 res.order（与列表页保持一致）
-				//	this.detail = res.order
+			 		const raw = res.data || res.order || {};
+			 		this.detail = {
+			 			...raw,
+			 			order_list: Array.isArray(raw.order_list) ? raw.order_list : []
+			 		};
 			 	}
 			 });
 			},
@@ -495,6 +355,13 @@
 			width: 690rpx;
 			min-height: 212rpx;  // 改为最小高度，自适应内容
 			margin: 20rpx auto;
+			
+			.empty-tip{
+				padding: 40rpx 0;
+				font-size: 28rpx;
+				color: #999999;
+				text-align: center;
+			}
 			padding: 20rpx 30rpx;
 			background: #FFFFFF;
 			box-shadow: 0rpx 4rpx 12rpx 0rpx rgba(196, 196, 196, 0.1216);

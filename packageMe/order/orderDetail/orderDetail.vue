@@ -20,7 +20,7 @@
 			<view><image style="width: 30rpx;height: 30rpx;" :src="$indexImg('img/k84.png')" mode=""></image></view>
 		</view>
 		
-		<view v-if="detail.order_list.length > 1" class="item relative">
+		<view v-if="detail.order_list && detail.order_list.length > 1" class="item relative">
 			<view class="f-j-c">
 				<view>申请时间：{{detail.addtime}}</view>
 			</view>
@@ -40,7 +40,7 @@
 			</scroll-view>
 		</view>
 		
-		<view v-else class="item relative">
+		<view v-else-if="detail.order_list && detail.order_list.length === 1" class="item relative">
 			<view class="f-j-c">
 				<view>申请时间：{{detail.addtime}}</view>
 			</view>
@@ -53,7 +53,7 @@
 				<view class="con-list-right">
 					<view>
 						<view class="tex1">{{detail.order_list[0].title}}</view>
-						<view class="tex2 mt12">品类:高达</view>
+						<view class="tex2 mt12">品类:{{getCategoryName(detail.order_list[0].order_type)}}</view>
 					</view>
 					<view class="f-j-c">
 						<view class="tex3">{{detail.order_list[0].price}}积分</view>
@@ -61,6 +61,13 @@
 					</view>
 				</view>
 			</view>
+		</view>
+		
+		<view v-else class="item relative">
+			<view class="f-j-c">
+				<view>申请时间：{{detail.addtime}}</view>
+			</view>
+			<view class="empty-tip">暂无商品信息</view>
 		</view>
 		
 		<view class="box4 f-j-c">
@@ -130,6 +137,15 @@
 			this.order_id = option.order_id
 			this.order_status = option.status || 2  // 接收订单状态，默认为待发货
 			this.init()
+		},
+		computed: {
+			getCategoryName() {
+				const categoryList = [{title:'盒库',id:1},{title:'商城',id:2},{title:'许愿',id:3}];
+				return (order_type) => {
+					const category = categoryList.find(item => item.id == order_type);
+					return category ? category.title : '高达';
+				};
+			}
 		},
 		methods: {
 			init(){
@@ -296,10 +312,11 @@
 					order_id:this.order_id
 			 	},
 			 	success: res => {
-			 		// 方式1：如果后端返回 res.data
-			 		this.detail = res.data
-					// 方式2：如果后端返回 res.order（与列表页保持一致）
-				//	this.detail = res.order
+			 		const raw = res.data || res.order || {};
+			 		this.detail = {
+			 			...raw,
+			 			order_list: Array.isArray(raw.order_list) ? raw.order_list : []
+			 		};
 			 	}
 			 });
 			},
@@ -495,6 +512,13 @@
 			width: 690rpx;
 			min-height: 212rpx;  // 改为最小高度，自适应内容
 			margin: 20rpx auto;
+			
+			.empty-tip{
+				padding: 40rpx 0;
+				font-size: 28rpx;
+				color: #999999;
+				text-align: center;
+			}
 			padding: 20rpx 30rpx;
 			background: #FFFFFF;
 			box-shadow: 0rpx 4rpx 12rpx 0rpx rgba(196, 196, 196, 0.1216);

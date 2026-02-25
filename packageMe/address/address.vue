@@ -25,7 +25,7 @@
 			</view>
 		</view>
 		
-		<view @click="_A.go('pages/strangeMe/address/addressOne/addressOne')" class="btn f-c-c absolute">
+		<view @click="_A.go('packageMe/address/addressOne/addressOne')" class="btn f-c-c absolute">
 			添加地址
 		</view>
 	</view>
