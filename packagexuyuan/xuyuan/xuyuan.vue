@@ -1,6 +1,11 @@
 <template>
 	<view class="container">
-		<Header title="许愿" class="header"></Header>
+		<image 
+      class="container-bg" 
+      src="~@/static/images/xuyuanbcg.png" 
+      mode="aspectFill"
+	  />
+		<Header title="许愿" class="header" style="color: #FFFAE5;"></Header>
 	
 		<view class="top2 f-j-c">
 			<view class="tab1 f-c">
@@ -20,12 +25,21 @@
 			:current="swiperCurrent" @change="swipeChange">
 			<template v-for="(item,index) in wishList">
 				<swiper-item v-if="item">
-					<view class="swiper-item">
+					<view class="swiper-item">     
+					<view class="item-wrap"> 
+					
 						<view class="item f-d-c a-c j-s" :class="{item_act:swiperCurrent==index}">
 							<view class="item_img relative">
 								<image :src="item.imgurl" class="wh100 mt5"></image>
 							</view>	
 						</view>
+							<image 
+							class="item-frame" 
+							:src="require('@/static/images/xy_item_bcg.png')" 
+							mode="aspectFit"
+							/>
+						</view>
+
 						<view class="item_status">
 							<view class="item_chosen_price">￥{{item.price}}</view>					
 							<view class="item_stock mt10 mb20">商品限量：<text>{{item.stock}}</text></view>
@@ -67,6 +81,7 @@
 		
 		<view class="list">
 			<view :key="index" v-for="(item,index) in selectList" class="item">
+				
 				<view class="f-c-c relative">
 					<view class="absolute back">售价: ￥{{item.out_money}}</view>
 					<image :src="item.imgurl" mode=""></image>
@@ -79,7 +94,7 @@
 		</view>
 		
 		<view class="btn fixed f-c-c z-8" @tap="$u.throttle(payment, 1000)">
-			<text>{{ selectList && selectList.length ? '立即许愿' : '去抽赏' }}</text>
+			<text>{{ selectList && selectList.length > 0 ? '立即许愿' : '去抽赏' }}</text>
 		</view>
 	
 		<view class="fixed" style="top: 10vh;display: flex;flex-flow: column;right: 0;z-index: 6;">

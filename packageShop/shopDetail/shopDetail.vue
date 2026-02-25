@@ -86,7 +86,7 @@
 				</view>
 
 				<view
-					@click="payImgIndex == 1 ? addshopping() : _A.go('pages/strangeShop/shopDetailPay/shopDetailPay?id=' + detail.id + '&selnum=' + detail.selnum), $refs.gouwuPop.close()"
+					@click="payImgIndex == 1 ? addshopping() : _A.go('/packageShop/shopDetailPay/shopDetailPay?id=' + detail.id + '&selnum=' + detail.selnum), $refs.gouwuPop.close()"
 					class="btn f-c-c">
 					确认
 				</view>
