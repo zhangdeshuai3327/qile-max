@@ -53,9 +53,9 @@
 						if (res.confirm) {
 							this.$store && this.$store.commit('deltUserInfo')
 							this._A
-								? this._A.go('pages/login/appLogin/appLogin')
+								? this._A.go('packageLogin/appLogin/appLogin')
 								: uni.reLaunch({
-										url: '/pages/login/appLogin/appLogin'
+										url: '/packageLogin/appLogin/appLogin'
 									})
 						}
 					}

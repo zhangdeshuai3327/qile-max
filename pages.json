@@ -19,10 +19,6 @@
 		{
 			"path" : "pages/strangeMe/strangeMe",
 			"style" : {}
-		},
-		{
-			"path" : "pages/login/wxLogin/wxLogin",
-			"style" : {}
 		}
 	],
 	"subPackages": [
@@ -385,7 +381,7 @@
 		},
 		"pages/strangeMe/strangeMe": {
 			"network": "all",
-			"packages": ["packageMe"]
+			"packages": ["packageMe", "packageLogin"]
 		},
 		"pages/strangeWarehouse/strangeWarehouse": {
 			"network": "all",

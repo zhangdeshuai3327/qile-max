@@ -42,10 +42,10 @@ export const CANCEL_ACCOUNT_CONFIG = {
 	// 路由配置
 	LOGIN_ROUTES: {
 		// #ifdef MP-WEIXIN
-		WEIXIN: 'pages/login/wxLogin/wxLogin',
+		WEIXIN: 'packageLogin/wxLogin/wxLogin',
 		// #endif
 		// #ifdef APP-PLUS
-		APP: 'pages/login/appLogin/appLogin'
+		APP: 'packageLogin/appLogin/appLogin'
 		// #endif
 	},
 	

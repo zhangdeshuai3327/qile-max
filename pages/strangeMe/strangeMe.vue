@@ -4,7 +4,7 @@
 
 
 		<!-- #ifdef MP-WEIXIN -->
-		<view @click="user_info.ID == '0' ? _A.go('pages/login/wxLogin/wxLogin') : _A.go('packageMe/change/change')"
+		<view @click="user_info.ID == '0' ? _A.go('packageLogin/wxLogin/wxLogin') : _A.go('packageMe/change/change')"
 			class="f-j-c info-box">
 			<view class="f-c">
 				<view class="avatar f-c-c">
@@ -27,7 +27,7 @@
 		<!-- #endif -->
 
 		<!-- #ifndef MP-WEIXIN -->
-		<view @click="user_info.ID == '0' ? _A.go('pages/login/appLogin/appLogin') : _A.go('packageMe/change/change')"
+		<view @click="user_info.ID == '0' ? _A.go('packageLogin/appLogin/appLogin') : _A.go('packageMe/change/change')"
 			class="f-j-c info-box">
 			<view class="f-c">
 				<view class="avatar f-c-c">
