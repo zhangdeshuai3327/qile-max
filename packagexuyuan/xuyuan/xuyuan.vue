@@ -5,7 +5,7 @@
       src="~@/static/images/xuyuanbcg.png" 
       mode="aspectFill"
 	  />
-		<Header title="许愿" class="header" style="color: #FFFAE5;"></Header>
+		<Header title="许愿" class="header" titleColor="#FFFAE5" backColor="#FFFAE5"></Header>
 	
 		<view class="top2 f-j-c">
 			<view class="tab1 f-c">
@@ -21,14 +21,14 @@
 			</view>
 		</view>-->
 		
-		<swiper circular class="swiper mt52" :display-multiple-items="3" next-margin="-500rpx" previous-margin="225rpx"
+		<swiper circular class="swiper mt52" :display-multiple-items="1" previous-margin="150rpx" next-margin="150rpx"
 			:current="swiperCurrent" @change="swipeChange">
 			<template v-for="(item,index) in wishList">
 				<swiper-item v-if="item">
-					<view class="swiper-item">     
+					<view class="swiper-item" :class="{'swiper-item-active': swiperCurrent==index}">     
 					<view class="item-wrap"> 
 					
-						<view class="item f-d-c a-c j-s" :class="{item_act:swiperCurrent==index}">
+						<view class="item f-d-c a-c j-s">
 							<view class="item_img relative">
 								<image :src="item.imgurl" class="wh100 mt5"></image>
 							</view>	
