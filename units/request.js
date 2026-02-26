@@ -118,13 +118,13 @@ const requestErr = (resole, success, error) => {
 							
 							// 对于非微信小程序环境
 							// #ifndef MP-WEIXIN
-							_A.go('/pages/login/appLogin/appLogin');
+							_A.go('/packageLogin/appLogin/appLogin');
 							// #endif
 							
 							// 对于微信小程序
 							// #ifdef MP-WEIXIN
 							wx.navigateTo({
-							  url: '/pages/login/wxLogin/wxLogin'
+							  url: '/packageLogin/wxLogin/wxLogin'
 							});
 							// #endif
 
@@ -155,11 +155,11 @@ const requestErr = (resole, success, error) => {
 					success: data => {
 						if (data.confirm) {
 							// #ifdef MP-WEIXIN
-							_A.go('/pages/wxLogin/wxLogin')
+							_A.go('/packageLogin/wxLogin/wxLogin')
 							// #endif
 
 							// #ifndef MP-WEIXIN
-							_A.go('/pages/AppLogin/AppLogin')
+							_A.go('/packageLogin/appLogin/appLogin')
 							// #endif
 						} else if (data.cancel) {
 							error && error(resole.data.data)
@@ -187,11 +187,11 @@ const requestErr = (resole, success, error) => {
 					success: data => {
 						if (data.confirm) {
 							// #ifdef MP-WEIXIN
-							_A.go('/pages/wxLogin/wxLogin')
+							_A.go('/packageLogin/wxLogin/wxLogin')
 							// #endif
 
 							// #ifndef MP-WEIXIN
-							_A.go('/pages/AppLogin/AppLogin')
+							_A.go('/packageLogin/appLogin/appLogin')
 							// #endif
 						} else if (data.cancel) {
 							error && error(resole.data.data)
