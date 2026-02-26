@@ -123,7 +123,7 @@
 				type:1,
 				battleContent: '',
 				battleTitle: '',
-				scrollHeight: 520,
+				scrollHeight: 490,
 				// 下拉刷新配置
 				downOption: {},
 				// 上拉加载配置 - 禁用默认空状态
@@ -191,7 +191,6 @@
 <style lang="scss">
 .container{
 	min-height: 100vh;
-	border-radius: 0rpx 0rpx 0rpx 0rpx;
 	position: relative;
 	.container-bg{
 		position: absolute;
@@ -206,9 +205,8 @@
 	.list {
 		width: 690rpx;
 		margin: 0 auto;
-		height: 1292rpx;
-		border-radius: 34rpx;
-		border: 2rpx solid #FF9966;
+		border-radius: 24rpx 24rpx 24rpx 24rpx;
+		border:2px solid #FFD8B2 ;
 		overflow: hidden;
 		font-size: 24rpx;
 		color: #8B5A2B;
@@ -217,11 +215,8 @@
 		z-index: 0;
 	}
 
-	/* 表格容器 - 网状边框 */
 	.table-container {
-		width: 690rpx;
-		border-radius: 24rpx 24rpx 0rpx 0rpx;
-		border: 1rpx solid #FF9966;
+		width: 100%;
 		overflow: hidden;
 		background: #FFFFFF;
 	}
@@ -237,10 +232,9 @@
 
 	/* 表头 - 网状表格样式 */
 	.box2 {
-		width: 690rpx;
+		width: 100%;
 		height: 68rpx;
 		background: #FFD8B2;
-		border-radius: 24rpx 24rpx 0rpx 0rpx;
 		border-bottom: 1rpx solid #FF9966;
 		font-family: Alimama ShuHeiTi, Alimama ShuHeiTi;
 		font-weight: 700;
@@ -252,28 +246,27 @@
 		text-transform: none;
 
 		.cell-nickname {
-			width: 230rpx;
+			flex: 1;
 			text-align: center;
 			border-right: 1rpx solid #FF9966;
 		}
 
 		.cell-amount {
-			width: 230rpx;
+			flex: 1;
 			text-align: center;
 			border-right: 1rpx solid #FF9966;
 		}
 
 		.cell-status {
-			width: 230rpx;
+			flex: 1;
 			text-align: center;
-			/* 最后一列不需要右边框 */
 			border-right: none;
 		}
 	}
 
 	/* 表格行 - 网状表格样式 */
 	.box3 {
-		width: 690rpx;
+		width: 100%;
 		height: 88rpx;
 		background: #FFFFFF;
 		border-bottom: 1rpx solid #FF9966;
@@ -283,7 +276,7 @@
 		color: #965538;
 
 		.cell-nickname {
-			width: 230rpx;
+			flex: 1;
 			text-align: center;
 			border-right: 1rpx solid #FF9966;
 			display: flex;
@@ -293,19 +286,21 @@
 			text-overflow: ellipsis;
 			white-space: nowrap;
 			padding: 0 10rpx;
+			font-family: Source Han Sans, Source Han Sans;
+			color: #FF8853;
+			line-height: 34rpx;
 		}
 
 		.cell-amount {
-			width: 230rpx;
+			flex: 1;
 			text-align: center;
 			border-right: 1rpx solid #FF9966;
 			color: #FF6B35;
 		}
 
 		.cell-status {
-			width: 230rpx;
+			flex: 1;
 			text-align: center;
-			/* 最后一列不需要右边框 */
 			border-right: none;
 		}
 
@@ -352,14 +347,14 @@
 	.empty-grid-rows,
 	.empty-grid-wrapper {
 		position: relative;
-		width: 690rpx;
+		width: 100%;
 		min-height: 704rpx;
 		background: #FFFFFF;
 	}
 
 	/* 空状态行 - 独立样式 */
 	.empty-row {
-		width: 690rpx;
+		width: 100%;
 		height: 88rpx;
 		background: #FFFFFF;
 		border-bottom: 1rpx solid #FF9966;
@@ -373,24 +368,14 @@
 		border-bottom: none !important;
 	}
 
-	/* 空状态单元格 */
 	.empty-cell {
-		width: 230rpx;
+		flex: 1;
 		height: 88rpx;
 		border-right: 1rpx solid #FF9966;
 		box-sizing: border-box;
 	}
 
-	.empty-cell-nickname {
-		width: 230rpx;
-	}
-
-	.empty-cell-amount {
-		width: 230rpx;
-	}
-
 	.empty-cell-status {
-		width: 230rpx;
 		border-right: none;
 	}
 
@@ -399,20 +384,6 @@
 		top: 50%;
 		left: 50%;
 		transform: translate(-50%, -50%);
-		text {
-			font-size: 28rpx;
-			color: #999999;
-		}
-	}
-
-	/* 兼容旧样式 */
-	.empty-state {
-		width: 690rpx;
-		height: 200rpx;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		background: #FFFFFF;
 		text {
 			font-size: 28rpx;
 			color: #999999;
@@ -432,16 +403,16 @@
 		top: 0;
 		left: 0;
 		width: 642rpx;
-		height: 800rpx;
+		height: 770rpx;
 		border-radius: 24rpx;
 		z-index: -1;
 	}
 
 	.pop_content {
 		width: 642rpx;
-		height: 800rpx;
+		height: 770rpx;
 		border-radius: 24rpx;
-		padding: 140rpx 40rpx 40rpx;
+		padding: 185rpx 40rpx 50rpx;
 		display: flex;
 		flex-direction: column;
 		box-sizing: border-box;
