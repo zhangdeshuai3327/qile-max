@@ -2,13 +2,13 @@
 	<view class="container">
 		<image 
       class="container-bg" 
-      src="~@/static/images/background.png" 
+      :src="$indexImg('background.png')" 
       mode="aspectFill"
 	  />
 		<view v-if="type == 1">
 			<Header backColor="#233333" titleColor="#233333" title="礼包记录"></Header>
 			<view class="mb30" style="display: flex;justify-content: space-between;align-items: flex-end;width: 690rpx;margin: 20rpx auto;">
-				<image style="width: 146rpx;height: 44rpx;" :src="require('@/static/images/record.png')" mode=""></image>
+				<image style="width: 146rpx;height: 44rpx;" :src="$indexImg('record.png')" mode=""></image>
 				<image @click="openBattlePop" style="width: 124rpx;height: 36rpx;" :src="$indexImg('img/k213.png')" mode=""></image>
 			</view>
 			
@@ -101,7 +101,7 @@
 		<!-- 礼品说明弹窗 -->
 		<uni-popup ref="battlePop" type="center">
 			<view class="pop_wrapper">
-				<image class="pop_bg" src="/static/images/pop2.png" mode="aspectFill"></image>
+				<image class="pop_bg" :src="$indexImg('pop2.png')" mode="aspectFill"></image>
 				<view class="pop_content">
 					<scroll-view scroll-y="true" class="pop_scroll" :style="{ height: scrollHeight + 'rpx' }">
 						<u-parse :html="battleContent" :show-with-animation="true"></u-parse>

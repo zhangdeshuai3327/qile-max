@@ -207,7 +207,7 @@
 		width: 690rpx;
 		margin: 0 auto;
 		height: 288rpx;
-		background: url('~@/static/images/VIPbag.png') no-repeat 0 0 / 100% 100%;
+		background: url($indexImg + 'VIPbag.png') no-repeat 0 0 / 100% 100%;
 		display: flex;
 		flex-flow: column;
 		justify-content: space-between;

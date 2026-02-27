@@ -36,7 +36,7 @@
 			
 			<!-- 空状态 -->
 			<view v-if="showEmpty" class="empty-state">
-				<image class="empty-image" src="/static/images/nothing.png" mode="aspectFit"></image>
+				<image class="empty-image" :src="$indexImg('nothing.png')" mode="aspectFit"></image>
 				<view class="empty-text">
 					<text class="empty-title">非常抱歉</text>
 					<text class="empty-desc">没有找到相关内容</text>

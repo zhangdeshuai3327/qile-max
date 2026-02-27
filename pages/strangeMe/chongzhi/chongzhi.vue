@@ -7,7 +7,7 @@
 				<view class="left">
 					<view class="txt1 mt25">钻石余额</view>
 					<view class="txt2 mt20">{{result.userinfo.yue}}
-						<image class="diamond-icon" src="/static/images/diamond.png" mode="widthFix"></image>
+						<image class="diamond-icon":src="$indexImg('diamond.png')" mode="widthFix"></image>
 					</view>
 					
 				</view>

@@ -11,7 +11,7 @@
 			 <!-- 空购物车状态（新增） -->
 			<view v-if="shopList.length === 0" class="empty-cart f-c-c">
 				<!-- 空购物车图片 -->
-				<image class="empty-img" :src="require('@/static/images/nothing.png')" mode="widthFix"></image>
+				<image class="empty-img" :src="$indexImg('nothing.png')" mode="widthFix"></image>
 				<view class="empty-txt">空空如也~</view>
 				<!-- 去商城按钮 -->
 				<view class="go-shop-btn f-c-c" @click="goToShop">去商城</view>
@@ -64,7 +64,7 @@
 				<view class="pay1 f-j-c">
 					<view class="close"></view>
 					<view class="title">
-						<background-image :src="require('@/static/images/title.png')" mode="">订单确认</background-image>
+						<background-image :src="$indexImg('title.png')" mode="">订单确认</background-image>
 					</view>
 					<view @click="$refs.payPop.close()" class="close f-c-c">
 						<image :src="$indexImg('img/k49.png')" mode=""></image>

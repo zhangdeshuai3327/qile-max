@@ -11,7 +11,7 @@
 					<view class="pop_character">
 						<image 
 						class="character_img" 
-						src="/static/images/pop.png" 
+						:src="$indexImg('pop.png')" 
 						mode="aspectFit"
 						/>
 					</view>

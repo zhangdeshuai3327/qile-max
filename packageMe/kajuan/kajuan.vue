@@ -9,7 +9,7 @@
 		</view>
 		
 		<view :key="index" v-for="(item,index) in list" class="item">
-			<image class="item-bg" src="/static/images/kajuan.png" mode="aspectFill"></image>
+			<image class="item-bg" :src="$indexImg('kajuan.png')" mode="aspectFill"></image>
 			
 			<!-- 左侧价格 -->
 			<view class="left-price">
@@ -29,7 +29,7 @@
 			<view v-if="navIndex == 1" class="btn-used f-c-c">已使用</view>
 			
 			<!-- 已过期标识 -->
-			<image v-if="navIndex == 2" class="expired-img" :src="require('@/static/images/expired.png')" mode="aspectFit"></image>
+			<image v-if="navIndex == 2" class="expired-img" :src="$indexImg('expired.png')" mode="aspectFit"></image>
 		</view>
 	</view>
 </template>

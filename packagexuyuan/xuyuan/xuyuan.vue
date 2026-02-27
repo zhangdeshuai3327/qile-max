@@ -2,7 +2,7 @@
 	<view class="container">
 		<image 
       class="container-bg" 
-      src="~@/static/images/xuyuanbcg.png" 
+      :src="$indexImg('xuyuanbcg.png')" 
       mode="aspectFill"
 	  />
 		<Header title="许愿" class="header" titleColor="#FFFAE5" backColor="#FFFAE5"></Header>
@@ -35,7 +35,7 @@
 						</view>
 							<image 
 							class="item-frame" 
-							:src="require('@/static/images/xy_item_bcg.png')" 
+							:src="$indexImg('xy_item_bcg.png')" 
 							mode="aspectFit"
 							/>
 						</view>

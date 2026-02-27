@@ -18,7 +18,7 @@
 					<view class="label">所在地区</view>
 					<view class="placeholder">{{address == "" ? '省、市、区/县' : address}}</view>
 				</view>
-				<image class="location-icon" :src="require('@/static/images/location.png')" mode=""></image>
+				<image class="location-icon" :src="$indexImg('location.png')" mode=""></image>
 			</view>
 			
 			<view class="item-address">

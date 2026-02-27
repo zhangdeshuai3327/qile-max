@@ -305,7 +305,7 @@
         .sub-type-card {
           width: 128rpx;
           height: 128rpx;
-          background-image: url("~@/static/images/new2.png");
+          background-image: url($indexImg + 'new2.png');
           box-shadow: 0rpx 4rpx 12rpx 0rpx rgba(231,184,69,0.35);
           border: 2rpx solid;
           border-image: linear-gradient(180deg, rgba(255, 255, 255, 0.6000000238418579), rgba(255, 255, 255, 1)) 2 2;
