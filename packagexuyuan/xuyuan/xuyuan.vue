@@ -5,8 +5,11 @@
       :src="$indexImg('xuyuanbcg.png')" 
       mode="aspectFill"
 	  />
-		<Header title="许愿" class="header" titleColor="#FFFAE5" backColor="#FFFAE5"></Header>
-	
+		<Header title="许愿" class="header" titleColor="#FFFAE5" backColor="#FFFAE5" :isBack="false">
+		<view class="custom-back" :style="{ paddingTop: ($globalData.statusBarHeight || 0) + 'px' }" @click="goBack">
+			<image src="/static/images/xuyuanback.png" mode="aspectFit"></image>
+		</view>
+	</Header>
 		<view class="top2 f-j-c">
 			<view class="tab1 f-c">
 				<view @click="changeCurrent1(index)" :key="index" v-for="(item,index) in nav" class="tab1-1 mr30" :class="{'act':current1 == index}">{{item.title}}</view>
@@ -68,7 +71,7 @@
 		</view>
 		
 		<view class="f-c-c">
-			<image style="width: 206rpx;height: 46rpx;" :src="$indexImg('img/k93.png')" mode=""></image>
+			<image style="width: 548.24rpx;height: 44rpx;" src="/static/images/xuyuan.png" mode=""></image>
 		</view>
 		
 		<view class="mt15" style="color:#FFFFFF;text-align: center;font-size: 20rpx;">请选择盒库中闲置的物品作为材料</view>
@@ -98,8 +101,12 @@
 		</view>
 	
 		<view class="fixed" style="top: 10vh;display: flex;flex-flow: column;right: 0;z-index: 6;">
-			<view @click="$refs.rulePop.open()" class="fixed-item">规则</view>
-			<view @click="_A.go('packagexuyuan/xuyuanRecording/xuyuanRecording')" class="fixed-item">记录</view>
+			<view @click="$refs.rulePop.open()" class="fixed-item">
+				<image style="width: 90rpx;height: 44rpx;" src="/static/images/rule.png" mode=""></image>
+			</view>
+			<view @click="_A.go('packagexuyuan/xuyuanRecording/xuyuanRecording')" class="fixed-item">
+				<image style="width: 90rpx;height: 44rpx;" src="/static/images/record.png" mode=""></image>
+			</view>
 		</view>
 		
 		<rulePopVue img='img/k97.png' ref="rulePop"></rulePopVue>

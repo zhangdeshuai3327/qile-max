@@ -18,6 +18,20 @@
 		z-index: 1;
 	  }
 	
+	.custom-back {
+		position: fixed;
+		top: 95rpx;
+		left: 0;
+		z-index: 999;
+		display: flex;
+		align-items: center;
+		padding-left: 24rpx;
+		image {
+			width: 100rpx;
+			height: 100rpx;
+		}
+	}
+
 	.header{
 		color: #fffae5 ;
 		width: 96rpx;
@@ -35,22 +49,7 @@
 	.fixed{
 		
 		z-index: 6;  
-		font-family: Source Han Sans, Source Han Sans;
-		font-weight: 400;
-		font-size: 22rpx;
-		color: #F1D1A6;
-		line-height: 32rpx;
-		text-align: center;
-		font-style: normal;
-		text-transform: none;
-		border-radius: 24rpx 24rpx 24rpx 24rpx;
 		gap: 24rpx;
-		.fixed-item{
-			background: linear-gradient( 180deg, #372366 0%, #5131AB 100%);
-			border-radius: 40rpx 40rpx 40rpx 40rpx;
-			border: 2rpx solid;
-			border-image: linear-gradient(90deg, rgba(231.00000143051147, 185.00000417232513, 98.00000175833702, 1), rgba(234.00000125169754, 214.00000244379044, 162.00000554323196, 1)) 2 2;
-		}
 	}
 
 

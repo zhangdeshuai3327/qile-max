@@ -61,6 +61,14 @@ export default {
 		// this.$refs.resultPop.open()
 	},
 	methods: {
+		goBack() {
+			const pages = getCurrentPages();
+			if (pages.length > 1) {
+				uni.navigateBack({ delta: 1 });
+			} else {
+				uni.redirectTo({ url: '/pages/strangeHome/strangeHome' });
+			}
+		},
 		payment() {
 
 			let arr = []

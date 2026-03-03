@@ -14,8 +14,11 @@
 				<view @click="changeCurrent1(2)" class="tab1-1 ml30" :class="{'act':current1 == 2}">预售款</view>
 			</view>
 			<view class="top2-right f-c">
-				<view @click="_A.go('packagexuyuan/xuyuan/xuyuan')" class="top2-right1 mr20 f-c-c">许愿</view>
-				<view @click="_A.go('packageWarehouse/safe/safe?type=' + current)" class="top2-right2 f-c-c">保险柜</view>
+				<view @click="_A.go('packagexuyuan/xuyuan/xuyuan')" class="top2-right1 mr20 f-c-c">
+					<image style="width: 128rpx;height: 56rpx;" src="/static/images/heku1.png" mode=""></image>
+				</view>
+				<view @click="_A.go('packageWarehouse/safe/safe?type=' + current)" class="top2-right2 f-c-c"></view>
+				<image style="width: 128rpx;height: 56rpx;" src="/static/images/heku2.png" mode=""></image>
 			</view>
 		</view>
 		
