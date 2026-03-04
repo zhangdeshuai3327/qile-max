@@ -1,13 +1,14 @@
 .container{
 	min-height: 100vh;
-	background: linear-gradient(to bottom, rgba(255, 236, 220, 0.77) 0, rgba(255, 236, 220, 0.77) 548rpx, #F6F6F6 548rpx, #F6F6F6 100%);
-	width: 100%;
-	
+	background: #F6F6F6;
+	border-radius: 0rpx 0rpx 0rpx 0rpx;
+		
 	.title{
+		font-family: Source Han Sans, Source Han Sans;
 		font-family: Source Han Sans CN, Source Han Sans CN;
 		font-weight: 500;
 		font-size: 28rpx;
-		color: #FFFFFF;
+		color: #3D3834;
 		line-height: 42rpx;
 		text-align: left;
 		font-style: normal;
@@ -17,9 +18,8 @@
 	.fixedbto{
 		width: 650rpx;
 		height: 92rpx;
-		background: #FF6927;
-		border-radius: 1076rpx 1076rpx 1076rpx 1076rpx;
-		border: 2rpx solid #965538;
+		background: linear-gradient( 90deg, #FFC947 0%, #FF7029 100%);
+border-radius: 500rpx 500rpx 500rpx 500rpx;
 		
 		font-family: Source Han Sans CN, Source Han Sans CN;
 		font-weight: 500;
@@ -36,12 +36,13 @@
 	}
 	
 	.pay{
-		padding: 0 20rpx;
-		width: 690rpx;
-		margin: 0 auto;
-		background: #F0EBE4;
+		width: 680rpx;
+		height: 160rpx;
+		padding: 3rpx 25rpx;
+		margin-left: 30rpx;
+		background: #FFFDFD;
+		box-shadow: 0rpx 2rpx 12rpx 0rpx rgba(255,230,176,0.3);
 		border-radius: 24rpx 24rpx 24rpx 24rpx;
-		border: 4rpx solid #965538;
 		
 		.pay1{
 			font-family: Source Han Sans CN, Source Han Sans CN;
@@ -76,9 +77,9 @@
 		width: 690rpx;
 		margin: 0 auto;
 		height: 310rpx;
-		background: #F0EBE4;
+		background: #FFFDFD;
 		border-radius: 24rpx 24rpx 24rpx 24rpx;
-		border: 4rpx solid #965538;
+		box-shadow: 0rpx 2rpx 12rpx 0rpx rgba(255,230,176,0.3);
 		
 		.image{
 			image{
