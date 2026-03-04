@@ -24,7 +24,7 @@
 			</view>
 		</view>-->
 		
-		<swiper circular class="swiper mt52" :display-multiple-items="1" previous-margin="150rpx" next-margin="150rpx"
+		<swiper circular class="swiper mt20" :display-multiple-items="1" previous-margin="150rpx" next-margin="150rpx"
 			:current="swiperCurrent" @change="swipeChange">
 			<template v-for="(item,index) in wishList">
 				<swiper-item v-if="item">
@@ -44,10 +44,11 @@
 						</view>
 
 						<view class="item_status">
+							<image src="/static/images/item_status.png" mode="" style="position:absolute;top:0;left:0;width:324rpx;height:48rpx;z-index:0;"></image>
 							<view class="item_chosen_price">￥{{item.price}}</view>					
-							<view class="item_stock mt10 mb20">商品限量：<text>{{item.stock}}</text></view>
+							<view class="item_stock">商品限量：<text>{{item.stock}}</text></view>
 						</view>
-						<view class="item_title mt15 omit2 t-c">{{item.title}}</view>
+						<view class="item_title omit2 t-c">{{item.title}}</view>
 					</view>
 				</swiper-item>
 			</template>

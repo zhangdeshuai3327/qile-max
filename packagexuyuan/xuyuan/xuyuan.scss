@@ -62,7 +62,7 @@
 			background: #FFFCF8;
 			border-radius: 12rpx 12rpx 12rpx 12rpx;
 			border: 2rpx solid #965538;
-			
+			margin-top: -10rpx;
 			image{
 				width: 262rpx;
 				height: 262rpx;
@@ -109,18 +109,29 @@
 	
 	.top2{
 		width: 690rpx;
-		margin: 30rpx auto;
+		margin: 15rpx auto;
 		.tab1{
 			font-family: Source Han Sans, Source Han Sans;
 			font-weight: 400;
 			font-size: 24rpx;
 			color: #FFFFFF;
-			line-height: 34rpx;
 			text-align: center;
 			font-style: normal;
 			text-transform: none;
-			
-			
+			display: flex;
+			align-items: center;
+			justify-content: center;
+
+			.tab1-1{
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				line-height: 1;
+				min-height: 42rpx;
+				/* 思源黑体等字体视觉重心略偏下，微调使文字看起来居中 */
+				transform: translateY(-20rpx);
+			}
+
 			.act{
 				color: #FFFFFF;
 				position: relative;
@@ -133,16 +144,19 @@
 	}
 	
 	.box1{
-		padding: 10rpx 30rpx;
+		padding: 0 30rpx;
 		width: 690rpx;
-		margin: 40rpx auto;
-		border-radius: 0rpx 0rpx 0rpx 0rpx;
+		margin: 15rpx auto 0;
 		width: 690rpx;
 		height: 112rpx;
 		background: #6A5CC5;
-		border-radius: 24rpx 24rpx 24rpx 24rpx;
+		border-radius: 24rpx;
 		border: 1rpx solid #FFDCA5;
-		margin-top: 10rpx;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		box-sizing: border-box;
+		margin-bottom: 40rpx;
 		
 		.box1-1{
 			padding-top: 5rpx;
@@ -162,7 +176,6 @@
 			box-shadow: inset 0rpx 4rpx 12rpx 0rpx #482B98;
 			border-radius: 754rpx 754rpx 754rpx 754rpx;
 			border: 1rpx solid #D8CAD0;
-			margin-top: 24rpx;
 			padding-right: 24rpx;
 			view {
 				max-width: 100%;
@@ -180,7 +193,7 @@
 			font-weight: 400;
 			font-size: 20rpx;
 			color: #FFFFFF;
-			margin-top: 10rpx;
+			margin-top: 6rpx;
 		}
 	}
 	
@@ -308,7 +321,7 @@
 	}
 	
 	.swiper {
-		height: 650rpx;
+		height: 680rpx;
 		display: flex;
 		box-sizing: border-box;
 		.swiper-item {
@@ -331,6 +344,7 @@
 				position: relative;
 				width: 420rpx;
 				height: 420rpx;
+				margin-top: 80rpx;
 				display: flex;
 				align-items: center;
 				justify-content: center;
@@ -389,43 +403,38 @@
 			}
 			
 			.item_status{
-				display: flex;	
+				position: relative;
+				width: 324rpx;
+				height: 48rpx;
+				display: flex;
 				align-items: center;
-				justify-content: center;
-				gap: 56rpx;
-				border: 2rpx solid #FFDCA5;
-				border-radius: 24rpx;
-				background: linear-gradient( 180deg, #9E83FF 0%, #A483FF 26.71%, #9371FF 57.53%, #8263FF 67.12%, #8D84FF 79.45%, #908CFE 100%);
-				margin-top: 32rpx;
-				margin-bottom: 10rpx;
-
+				justify-content: space-between;
+				padding: 0 20rpx;
+				box-sizing: border-box;
+				margin-bottom: 12rpx;
 				.item_chosen_price {
+					position: relative;
+					z-index: 1;
 					font-family: D-DIN, D-DIN;
 					font-weight: 400;
 					font-size: 20rpx;
 					color: #FCC153;
-					line-height: 22rpx;
-					text-align: center;
-					font-style: normal;
-					text-transform: none;
+					line-height: 48rpx;
 				}
 
 				.item_stock {
+					position: relative;
+					z-index: 1;
 					font-family: Source Han Sans, Source Han Sans;
 					font-weight: 500;
 					font-size: 20rpx;
 					color: #FFFFFF;
-					line-height: 28rpx;
-					text-align: center;
-					font-style: normal;
-					text-transform: none;
+					line-height: 48rpx;
 					display: flex;
 					align-items: center;
-					justify-content: center;
 
 					text {
 						color: #FF6927;
-						opacity:1;
 					}
 				}
 			}
