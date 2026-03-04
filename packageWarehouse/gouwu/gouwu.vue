@@ -491,10 +491,6 @@
 		padding-bottom: 160rpx;
 		min-height: 100vh;
 		background: linear-gradient(180deg, #FFECDC 0%, #FFFFFF 500rpx);
-		
-		/deep/ .mescroll-body {
-			background: transparent !important;
-		}
 	}
 	
 .list{
@@ -604,7 +600,7 @@
 	border-radius: 0rpx 0rpx 0rpx 0rpx;
 }
 // 商品卡片变暗样式（仅编辑模式选中时生效）
-.item-dark {
+/*.item-dark {
   opacity: 0.85; // 整体透明度降低，基础变暗
   &::after {
     content: '';
@@ -617,7 +613,7 @@
     border-radius: 24rpx; // 和卡片圆角保持一致，避免突兀
     pointer-events: none; // 关键：遮罩不影响卡片内元素的点击事件（如复选框、图片）
   }
-}
+}*/
 
 
 .txt1{
