@@ -1,5 +1,6 @@
 <template>
 	<view class="container">
+		
 		<Header title="购物车"></Header>
 		
 		<view class="f-j-c" v-if="shopList && shopList.length > 0" style="padding: 0rpx 30rpx 20rpx; ">
@@ -489,7 +490,11 @@
 	.container{
 		padding-bottom: 160rpx;
 		min-height: 100vh;
-		background: linear-gradient(180deg, #FFECDC 0%, #FFECDC 282rpx, #FFFFFF 282rpx, #FFFFFF 100%);
+		background: linear-gradient(180deg, #FFECDC 0%, #FFFFFF 500rpx);
+		
+		/deep/ .mescroll-body {
+			background: transparent !important;
+		}
 	}
 	
 .list{
