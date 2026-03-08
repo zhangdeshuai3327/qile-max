@@ -916,12 +916,11 @@
 	}
 	
 	.bottomFixed{
-		border-radius: 30rpx 30rpx 0 0;
 		bottom: 0;
 		width: 750rpx;
-		height: 162rpx;
-		background: #5E2E04;
-		border: 2rpx solid #311C12;
+		height: 183rpx;
+		background: url('/static/images/wuxianbcg.png') no-repeat center center;
+		background-size: 100% 100%;
 		display: flex;
 		justify-content: space-evenly;
 		align-items: center;
@@ -930,31 +929,35 @@
 		
 		.title1{
 			padding: 5rpx 0 15rpx;
-			width: 174rpx;
-			height: fit-content;
-			background: url($indexImg + 'img/k41.png') no-repeat 0 0 / 100% 100%;
-			color: #fff;
+			width: 164rpx;
+			height: 92rpx;
+			background: url('/static/images/wx10.png') no-repeat 0 0 / 100% 100%;
+			margin-bottom: 30rpx;
+			margin-left: 18rpx;
+			
 		}
 		.title2{
 			padding: 5rpx 0 15rpx;
-			width: 174rpx;
-			height: fit-content;
-			background: url($indexImg + 'img/k42.png') no-repeat 0 0 / 100% 100%;
-			color: #932949;
+			width: 164rpx;
+			height: 84rpx;
+			background: url('/static/images/wx5.png') no-repeat 0 0 / 100% 100%;
+			margin-bottom: 30rpx;
 		}
 		.title3{
 			padding: 5rpx 0 15rpx;
-			width: 174rpx;
-			height: fit-content;
-			background: url($indexImg + 'img/k43.png') no-repeat 0 0 / 100% 100%;
-			color: #83590E;
+			width: 164rpx;
+			height: 84rpx;
+			background: url('/static/images/wx3.png') no-repeat 0 0 / 100% 100%;
+			margin-bottom: 30rpx;
+			margin-left: 8rpx;
 		}
 		.title4{
 			padding: 5rpx 0 15rpx;
-			width: 174rpx;
-			height: fit-content;
-			background: url($indexImg + 'img/k44.png') no-repeat 0 0 / 100% 100%;
-			color: #005C96;
+			width: 164rpx;
+			height: 84rpx;
+			background: url('/static/images/wx1.png') no-repeat 0 0 / 100% 100%;
+			margin-bottom: 30rpx;
+			margin-right: 15rpx;
 		}
 		
 		.title{
