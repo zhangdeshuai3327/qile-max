@@ -145,22 +145,22 @@
 							</view>
 							<view class="ml10">钻石抵扣{{orderDetail.result.use_yue}}钻石(钻石：￥{{yue}})</view>
 						</view>
-						<!--<view class="check f-c">
+						<view class="check f-c">
 							<image :src="$indexImg(is_yue == 0 ? 'img/k30.png' : 'img/k62.png')" mode=""></image>
-						</view>-->
+						</view>
 					</view>
 				</view>
-				<!----<view class="pay4 f-c mt20">
+				<view class="pay4 f-c mt20">
 					<view @click="ischeck = !ischeck" class="f-c-c">
 						<image style="width: 35rpx;height: 35rpx;" :src="$indexImg(ischeck ? 'img/k62.png' : 'img/k30.png')" mode=""></image>
 					</view>
-				 <view class="ml20">我已满18周岁，已阅读并同意 <text style="color:  rgba(255, 105, 39, 1);" @click="_A.go('packageRule/battle/battle?id=1&title=用户协议')">《用户协议》</text> </view> -->
-			<!--</view>
+				 <view class="ml20">我已满18周岁，已阅读并同意 <text style="color:  rgba(255, 105, 39, 1);" @click="_A.go('packageRule/battle/battle?id=1&title=用户协议')">《用户协议》</text> </view> 
+			</view>
 				 <view class="rule">
 					<scroll-view class="rule-inner" scroll-y>
 					<view v-html="content"></view>
 					</scroll-view>
-				</view> -->
+				</view>
 				
 				<view class="btn" @tap="$u.throttle(payment, 1000)">
 					支付
