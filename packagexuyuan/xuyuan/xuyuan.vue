@@ -75,24 +75,28 @@
 			<image style="width: 548.24rpx;height: 44rpx;" src="/static/images/xuyuan.png" mode=""></image>
 		</view>
 		
-		<view class="mt15" style="color:#FFFFFF;text-align: center;font-size: 20rpx;">请选择盒库中闲置的物品作为材料</view>
+		<view class="mt15" style="color: #A19F9D;;text-align: center;font-size: 20rpx;">请选择盒库中闲置的物品作为材料</view>
 	
-		<!-- <scroll-view scroll-x="true" style="width: 750rpx;">
-			<view class="subtab">
-				<view v-for="(item,index) in nav2" :class="{'act':current2 == index}" class="tab">{{item.title}}</view>
-			</view>
-		</scroll-view> -->
+		<view class="type-tabs f-c-c">
+			<view
+				v-for="(tab, idx) in typeList"
+				:key="idx"
+				class="type-tab"
+				:class="{ 'type-tab-active': currentType === tab.type }"
+				@click="changeType(tab.type)"
+			>{{tab.label}}</view>
+		</view>
 		
 		<view class="list">
-			<view :key="index" v-for="(item,index) in selectList" class="item">
-				
+			<view :key="index" v-for="(item,index) in filteredSelectList" class="item">
+				<image class="item-close" src="/static/images/close.png" mode="aspectFit" @tap.stop="removeItem(item)"></image>
 				<view class="f-c-c relative">
-					<view class="absolute back">售价: ￥{{item.out_money}}</view>
-					<image :src="item.imgurl" mode=""></image>
-					<view class="absolute back1">x{{item.buy_num}}</view>
+					<!---<view class="absolute back">售价: ￥{{item.out_money}}</view>-->
+					<image :src="item.imgurl" mode="" style="background-color: #FFFFFF ;"></image>
+				<!--	<view class="absolute back1">x{{item.buy_num}}</view>-->
 				</view>
 				<view class="omit mt5">{{item.title}}</view>
-				<view class="omit mt5" style="font-size: 20rpx;">参考价: ￥{{item.price}}</view>
+				<view class="omit mt5" style="font-size: 20rpx;">参考价: <text style="color: #FF6927;">￥{{item.price}}</text></view>
 			</view>
 			<view class="list-add" @tap="AddShop">十</view>
 		</view>

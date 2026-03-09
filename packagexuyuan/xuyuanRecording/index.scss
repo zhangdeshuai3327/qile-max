@@ -14,32 +14,46 @@
 }
 
 .item {
-		width: 694rpx;
-		padding: 20rpx 28rpx;
-		margin: 28rpx auto 0;
-		background: #FFFCF8;
-		border-radius: 16rpx 16rpx 16rpx 16rpx;
-		border: 2rpx solid #965538;
+		width: 690rpx;
+		padding: 20rpx 38rpx;
+		margin: 28rpx auto 0; 
+		height: 266rpx;
+		background: #FFFFFF;
+		box-shadow: 0rpx 4rpx 12rpx 0rpx rgba(255,230,176,0.3);
+		border-radius: 24rpx 24rpx 24rpx 24rpx;
 
 		.item_date {
+			width: 348rpx;
+			height: 34rpx;
+			font-family: Source Han Sans, Source Han Sans;
 			font-weight: 400;
 			font-size: 24rpx;
-			color: #AE7154;
-			padding-bottom: 20rpx;
-			border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+			color: #A19F9D;
+			line-height: 34rpx;
+			text-align: left;
+			font-style: normal;
+			text-transform: none;
 		}
 
 		.item_img {
-			width: 110rpx;
-			height: 110rpx;
-			border-radius: 10rpx;
+			width: 124rpx;
+			height: 124rpx;
+			background: #FFFFFF;
+			border-radius: 12rpx 12rpx 12rpx 12rpx;
+			border: 2rpx solid #F8E0A8;
 		}
 
 		.item_title {
-			width: 120rpx;
+			width: 96rpx;
+			height: 36rpx;
+			font-family: Source Han Sans, Source Han Sans;
 			font-weight: 400;
 			font-size: 24rpx;
-			color: #AE7154;
+			color: #3D3834;
+			line-height: 34rpx;
+			text-align: right;
+			font-style: normal;
+			text-transform: none;
 		}
 
 		.item_arrow {

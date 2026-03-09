@@ -12,9 +12,18 @@ export default {
 				title: '全部',
 				id: ''
 			}],
-			selectList: [],
-			result:'',
-			total_num:0
+		selectList: [],
+		result:'',
+		total_num:0,
+		currentType: 0,
+		typeList: [
+			
+			{ type: 1, label: 'A赏' },
+			{ type: 2, label: 'B赏' },
+			{ type: 3, label: 'C赏' },
+			{ type: 4, label: 'D赏' },
+			{ type: 5, label: 'E赏' },
+		]
 		}
 	},
 	onLoad(option) {
@@ -43,6 +52,10 @@ export default {
 
 			return num
 		},
+		filteredSelectList() {
+			if (this.currentType === 0) return this.selectList;
+			return this.selectList.filter(v => v.type === this.currentType);
+		},
 		shu2() {
 			const price = Number(this.wishList?.[this.swiperCurrent]?.price) || 0
 			const totalOutMoney = Array.isArray(this.selectList) ?
@@ -61,6 +74,15 @@ export default {
 		// this.$refs.resultPop.open()
 	},
 	methods: {
+		changeType(type) {
+			this.currentType = type;
+		},
+		removeItem(item) {
+			const idx = this.selectList.findIndex(v => v.id === item.id);
+			if (idx !== -1) {
+				this.selectList.splice(idx, 1);
+			}
+		},
 		goBack() {
 			const pages = getCurrentPages();
 			if (pages.length > 1) {
