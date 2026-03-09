@@ -213,14 +213,11 @@ export default {
       this.subTypeSwiperCurrent = 0;
     },
 
-    onClickTopTwo(item) {      
-      // 点击二级分类，更新navTwoIndex并重新加载数据
-      const index = this.navTwo.findIndex((nav) => nav.id === item.id);
-
-      if (index !== -1) {
-        this.navTwoIndex = index;
-        this.mescroll.resetUpScroll(true);
-      }
+    onClickTopTwo(item) {
+      const currentTypeId = this.navOne[this.navOneIndex]?.type_id || 5;
+      this._A.go(
+        `packageHome/moreList/moreList?title=${item.title}&type_id=${currentTypeId}&cate_id=${item.id}&img=5`
+      );
     },
     onClickTop4(item, index) {
       console.log("item", item, item.id, index);

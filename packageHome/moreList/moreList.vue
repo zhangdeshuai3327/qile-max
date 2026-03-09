@@ -54,8 +54,10 @@ export default {
 			num: '',
 			war_task_id: '',
 			war_id: '',
-			imgIndex: 1,
-			platform: 1
+		imgIndex: 1,
+		platform: 1,
+		type_id: '',
+		cate_id: ''
 		}
 	},
 	onLoad(option) {
@@ -93,7 +95,13 @@ export default {
 
 		if (option.war_id) {
 			this.war_id = option.war_id
-		}		
+		}
+		if (option.type_id) {
+			this.type_id = option.type_id
+		}
+		if (option.cate_id) {
+			this.cate_id = option.cate_id
+		}
 	},
 	onShow() {
 		this.$request({
@@ -145,6 +153,15 @@ export default {
 					"type_id": 5, // 固定 5
 					"cate_id": 2, // 固定 2
 					"platform": 1,
+				}
+			}
+			if (this.type_id && this.cate_id) {
+				url = 'index'
+				data = {
+					"sort": 1,
+					"type_id": this.type_id,
+					"cate_id": this.cate_id,
+					"platform": this.platform,
 				}
 			}
 			let sort = this.price_sort
