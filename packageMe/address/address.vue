@@ -18,7 +18,7 @@
 						设为默认地址
 					</view>
 				<view v-if="type == 1" class="f-c">
-					<view class="f-c" @click.stop="_A.go('pages/strangeMe/address/addressOne/addressOne?id=' + item.id + '&type=' + 2)">编辑<image style="width: 30rpx;height: 30rpx;" :src="$indexImg('change.png')"></image></view>
+					<view class="f-c" @click.stop="_A.go('packageMe/address/addressOne/addressOne?id=' + item.id + '&type=' + 2)">编辑<image style="width: 30rpx;height: 30rpx;" :src="$indexImg('change.png')"></image></view>
 					<view @click.stop="deleteAddress(item)" class="f-c ml30">删除<image style="width: 30rpx;height: 30rpx;" :src="$indexImg('delete.png')"></image></view>
 				</view>
 				</view>

@@ -17,7 +17,7 @@
 				<view @click="_A.go('packagexuyuan/xuyuan/xuyuan')" class="top2-right1 mr20 f-c-c">
 					<image style="width: 128rpx;height: 56rpx;" src="/static/images/heku1.png" mode=""></image>
 				</view>
-				<view @click="_A.go('packageWarehouse/safe/safe?type=' + current)" class="top2-right2 f-c-c"></view>
+				<view @click="_A.go('pages/strangeWarehouse/safe?type=' + current)" class="top2-right2 f-c-c"></view>
 				<image style="width: 128rpx;height: 56rpx;" src="/static/images/heku2.png" mode=""></image>
 			</view>
 		</view>
@@ -83,7 +83,8 @@
 				<view class="fahuopop1 f-j-c">
 					<view class="close"></view>
 					<view class="title">
-						<image class="wh100" :src="$indexImg('img/k89.png')" mode=""></image>
+						<!--<image class="wh100" :src="$indexImg('img/k89.png')" mode=""></image>-->
+						<text>立即发货</text>
 					</view>
 					<view @click="$refs.fahuoPop.close()" class="close f-c-c">
 						<image :src="$indexImg('img/k49.png')" mode=""></image>
@@ -92,7 +93,7 @@
 				
 				<view class="fahuopop2">
 					<view class="title f-j-c mb30">
-						<view>已选赏品</view>
+						<view style="color: #A19F9D;">已选赏品</view>
 						<view class="tex1">共<text>{{selectNum}}</text>件</view>
 					</view>
 					<scroll-view scroll-x="true" style="width: 650rpx;">
@@ -102,7 +103,7 @@
 								<view>
 									<image class="image1" :src="item.imgurl" mode=""></image>
 								</view>
-								<view>{{item.title}}</view>
+								<view style="color: #000000;">{{item.title}}</view>
 								<view class="price">¥{{item.price}}</view>
 							</view>
 						</view>
@@ -123,7 +124,7 @@
 						</view>
 						<view>{{fahuoResult.address.province}}{{fahuoResult.address.county}}{{fahuoResult.address.city}}{{fahuoResult.address.address}}</view>
 					</view>
-					<view>
+					<view class="f-c" @click="checkAddress" v-if="fahuoResult.address == ''">
 						<image :src="$indexImg('img/k90.png')" mode=""></image>
 					</view>
 				</view>
