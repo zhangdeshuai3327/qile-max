@@ -17,14 +17,17 @@ export default {
 			
 		},
 		computed:{
-			selectNum(){
-				let num = 0
-				this.list.forEach(v=>{
-					num = Number(v.buy_num) + Number(num)
-				})
-				
-				return num
-			}
+		selectNum(){
+			let num = 0
+			this.list.forEach(v=>{
+				num = Number(v.buy_num) + Number(num)
+			})
+			
+			return num
+		},
+		selectedGoods(){
+			return this.list.filter(v => v.buy_num > 0)
+		}
 		},
 		methods: {
 			checkAddress(){

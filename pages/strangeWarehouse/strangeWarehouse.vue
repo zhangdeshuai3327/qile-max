@@ -66,12 +66,39 @@
 			<view class="moveIn" @click="$refs.tishiPop.open()">移进保险柜</view>
 		</view>
 		
-		<uni-popup ref="tishiPop" type="center">
-			<view class="tishipop">
-				<view>请问您是否要将所选择赏品移至保险柜?</view>
-				<view class="f-c-c mt80">
-					<view class="btn f-c-c mr50" @click="$refs.tishiPop.close()">取消</view>
-					<view @tap="$u.throttle(yiru, 1000)" class="btn1 f-c-c">确定</view>
+		<uni-popup ref="tishiPop" type="bottom">
+			<view class="safepop">
+				<view class="fahuopop1 f-j-c">
+					<view class="close"></view>
+					<view class="title">
+						<text>存入保险箱</text>
+					</view>
+					<view @click="$refs.tishiPop.close()" class="close f-c-c">
+						<image :src="$indexImg('img/k49.png')" mode=""></image>
+					</view>
+				</view>
+				
+				<view class="fahuopop2">
+					<view class="title f-j-c mb30">
+						<view style="color: #A19F9D;">已选赏品</view>
+						<view class="tex1">共<text>{{selectNum}}</text>件</view>
+					</view>
+					<scroll-view scroll-x="true" style="width: 650rpx;">
+						<view class="list">
+							<view v-for="item in selectedGoods" class="content relative">
+								<view class="absolute w100" style="background: rgba(0,0,0,0.3);top: 140rpx;border-radius: 0 0 20rpx 20rpx;color: #fff;z-index: 2;font-size: 20rpx;">x{{item.buy_num}}</view>
+								<view>
+									<image class="image1" :src="item.imgurl" mode=""></image>
+								</view>
+								<view style="color: #000000;">{{item.title}}</view>
+								<view class="price">¥{{Number(item.price).toFixed(2)}}</view>
+							</view>
+						</view>
+					</scroll-view>
+				</view>
+				
+				<view @tap="$u.throttle(yiru, 1000)" class="btn f-c-c">
+					确定存入保险柜
 				</view>
 			</view>
 		</uni-popup>

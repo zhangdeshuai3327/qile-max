@@ -39,12 +39,39 @@
 			<view class="btn" @click="$refs.tishiPop.open()">移除保险柜</view>
 		</view>
 		
-		<uni-popup ref="tishiPop" type="center">
-			<view class="tishipop">
-				<view>请问您是否要将所选赏品移出保险柜？</view>
-				<view class="f-c-c mt80">
-					<view class="btn f-c-c mr50" @click="$refs.tishiPop.close()">取消</view>
-					<view class="btn1 f-c-c" @tap="$u.throttle(yichu, 1000)">确定</view>
+		<uni-popup ref="tishiPop" type="bottom">
+			<view class="safepop">
+				<view class="fahuopop1 f-j-c">
+					<view class="close"></view>
+					<view class="title">
+						<text>移除保险柜</text>
+					</view>
+					<view @click="$refs.tishiPop.close()" class="close f-c-c">
+						<image :src="$indexImg('img/k49.png')" mode=""></image>
+					</view>
+				</view>
+				
+				<view class="fahuopop2">
+					<view class="title f-j-c mb30">
+						<view style="color: #A19F9D;">已选赏品</view>
+						<view class="tex1">共<text>{{selectNum}}</text>件</view>
+					</view>
+					<scroll-view scroll-x="true" style="width: 650rpx;">
+						<view class="list">
+							<view v-for="item in selectedGoods" class="content relative">
+								<view class="absolute w100" style="background: rgba(0,0,0,0.3);top: 140rpx;border-radius: 0 0 20rpx 20rpx;color: #fff;z-index: 2;font-size: 20rpx;">x{{item.buy_num}}</view>
+								<view>
+									<image class="image1" :src="item.imgurl" mode=""></image>
+								</view>
+								<view style="color: #000000;">{{item.title}}</view>
+								<view class="price">¥{{Number(item.out_money).toFixed(2)}}</view>
+							</view>
+						</view>
+					</scroll-view>
+				</view>
+				
+				<view @tap="$u.throttle(yichu, 1000)" class="btn f-c-c">
+					确定移除保险柜
 				</view>
 			</view>
 		</uni-popup>
@@ -59,6 +86,18 @@
 				list:[],
 				type:2,
 				total:false
+			}
+		},
+		computed:{
+			selectNum(){
+				let num = 0
+				this.list.forEach(v=>{
+					num = Number(v.buy_num) + Number(num)
+				})
+				return num
+			},
+			selectedGoods(){
+				return this.list.filter(v => v.buy_num > 0)
 			}
 		},
 		onLoad(option) {
@@ -148,37 +187,108 @@
 	.container{
 		width: 100%;
 		padding-bottom: 198rpx;
-		.tishipop{
-			text-align: center;
-			padding-top: 260rpx;
-			width: 690rpx;
-			height: 548rpx;
-			background: url($indexImg + 'img/k91.png') no-repeat 0 0 / 100% 100%;
+		.safepop{
+		width: 750rpx;
+		padding-bottom: 46rpx;
+		background: linear-gradient( 180deg, #FFFAED 0%, #FFFFFF 100%);
+		border-radius: 40rpx 40rpx 0rpx 0rpx;
+		border: 4rpx solid #FFE8C8;
 		
-			.btn{
-				width: 232rpx;
-				height: 72rpx;
-				background: #FFE5A7;
-				border-radius: 1076rpx 1076rpx 1076rpx 1076rpx;
-				border: 4rpx solid #965538;
-				font-weight: 500;
-				font-size: 28rpx;
-				color: #894B32;
-				opacity: 0.6;
+		.fahuopop1{
+			.title{
+				width: 158rpx;
+				height: 40rpx;
+				font-family: Alimama ShuHeiTi, Alimama ShuHeiTi;
+				font-weight: 700;
+				font-size: 32rpx;
+				color: #3D3834;
+				line-height: 44rpx;
+				text-align: left;
+				font-style: normal;
+				text-transform: none;
 			}
-			
-			.btn1{
-				width: 232rpx;
-				height: 72rpx;
-				background: #FFE5A7;
-				border-radius: 1076rpx 1076rpx 1076rpx 1076rpx;
-				border: 4rpx solid #965538;
-				
-				font-weight: 500;
-				font-size: 28rpx;
-				color: #894B32;
+			.close{
+				width: 100rpx;
+				height: 100rpx;
+				image{
+					width: 50rpx;
+					height: 50rpx;
+				}
 			}
 		}
+		
+		.fahuopop2{
+			padding: 20rpx 20rpx;
+			width: 690rpx;
+			margin: 0rpx auto 30rpx;
+			background: #FFFDFD;
+			box-shadow: 0rpx 2rpx 12rpx 0rpx rgba(255,230,176,0.3);
+			border-radius: 24rpx 24rpx 24rpx 24rpx;
+			font-family: Source Han Sans CN, Source Han Sans CN;
+			font-weight: 500;
+			font-size: 30rpx;
+			color: #35302D;
+			
+			.tex1{
+				font-family: Source Han Sans, Source Han Sans;
+				font-weight: 400;
+				font-size: 24rpx;
+				color: #A19F9D;
+				line-height: 34rpx;
+				text-align: right;
+				font-style: normal;
+				text-transform: none;
+				text{
+					color: #FF6927;
+				}
+			}
+			
+			.list{
+				display: flex;
+				.content{
+					width: 172rpx;
+					margin-right: 30rpx;
+					font-weight: 500;
+					font-size: 28rpx;
+					color: #35302D;
+					text-align: center;
+					.image1{
+						width: 172rpx;
+						height: 172rpx;
+						border-radius: 20rpx;
+					}
+					.price{
+						width: 100rpx;
+						height: 34rpx;
+						font-family: D-DIN, D-DIN;
+						font-weight: 700;
+						font-size: 22rpx;
+						color: #FF6927;
+						line-height: 30rpx;
+						text-align: left;
+						font-style: normal;
+						text-transform: none;
+					}
+				}
+			}
+		}
+		
+		.btn{
+			width: 650rpx;
+			margin: 0 auto;
+			height: 92rpx;
+			background: linear-gradient( 90deg, #FFC947 0%, #FF7029 100%);
+			border-radius: 500rpx 500rpx 500rpx 500rpx;
+			font-family: Source Han Sans CN, Source Han Sans CN;
+			font-weight: 500;
+			font-size: 36rpx;
+			color: #FFFFFF;
+			line-height: 54rpx;
+			text-align: center;
+			font-style: normal;
+			text-transform: none;
+		}
+	}
 		
 		.indexBottom{
 			position: fixed;
