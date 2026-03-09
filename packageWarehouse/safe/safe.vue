@@ -7,11 +7,11 @@
 				<view @click="changeCurrent1(1)" class="tab1-1" :class="{'act':current1 == 1}">待发货</view>
 				<view @click="changeCurrent1(2)" class="tab1-1" :class="{'act':current1 == 2}">预售款</view>
 			</view>
-			<view class="total">
+			<!--<view class="total">
 				<view @click="totalCheck" class="f-c">
 					<image :src="$indexImg(total ? 'img/k62.png' : 'img/k19.png')" style="width: 30rpx;height: 30rpx;margin-right: 10rpx;" mode=""></image>全选
 				</view>
-			</view>
+			</view>-->
 		</view>
 		
 		<view class="cang-list">
@@ -147,6 +147,7 @@
 <style lang="scss" scoped>
 	.container{
 		width: 100%;
+		padding-bottom: 198rpx;
 		.tishipop{
 			text-align: center;
 			padding-top: 260rpx;
@@ -160,7 +161,6 @@
 				background: #FFE5A7;
 				border-radius: 1076rpx 1076rpx 1076rpx 1076rpx;
 				border: 4rpx solid #965538;
-				
 				font-weight: 500;
 				font-size: 28rpx;
 				color: #894B32;
@@ -181,19 +181,22 @@
 		}
 		
 		.indexBottom{
-			width: 100%;
+			position: fixed;
 			left: 0;
 			bottom: 0;
-			padding: 20rpx 30rpx;
-			padding-bottom: 20rpx;
-			background: #F0EBE4;
-			box-shadow: 0 4rpx 16rpx 0 rgba(0, 0, 0, 0.1);
+			z-index: 99;
+			width: 750rpx;
+			height: 198rpx;
+			background: linear-gradient( 180deg, #FFF2ED 0%, #FFFFFF 100%);
+			display: flex;
+			justify-content: center;
+			align-items: center;
 			
 			.btn{
-				width: 100%;
-				height: 88rpx;
-				background: linear-gradient(90deg, #FFC947 0%, #FF7029 100%);
-				border-radius: 24rpx;
+				width: 650rpx;
+				height: 92rpx;
+				background: linear-gradient( 90deg, #FFC947 0%, #FF7029 100%);
+				border-radius: 500rpx 500rpx 500rpx 500rpx;
 				display: flex;
 				justify-content: center;
 				align-items: center;
@@ -203,7 +206,6 @@
 				color: #FFFFFF;
 				line-height: 88rpx;
 				text-align: center;
-				margin-bottom: 86rpx;
 			}
 		}
 		
@@ -211,8 +213,9 @@
 			width: 690rpx;
 			margin: 40rpx auto;
 			display: flex;
-			justify-content: space-around;
+			justify-content: flex-start;
 			flex-wrap: wrap;
+			gap: 0 6rpx;
 			
 			.cang-item{
 				width: 226rpx;
@@ -224,6 +227,8 @@
 				box-shadow: 0rpx 4rpx 12rpx 0rpx rgba(196, 196, 196, 0.1216);
 				z-index: 10;
 				position: relative;
+				margin-bottom: 10rpx;
+				
 				
 				.back{
 					width: 56rpx;

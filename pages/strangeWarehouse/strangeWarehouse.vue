@@ -17,8 +17,9 @@
 				<view @click="_A.go('packagexuyuan/xuyuan/xuyuan')" class="top2-right1 mr20 f-c-c">
 					<image style="width: 128rpx;height: 56rpx;" src="/static/images/heku1.png" mode=""></image>
 				</view>
-				<view @click="_A.go('pages/strangeWarehouse/safe?type=' + current)" class="top2-right2 f-c-c"></view>
-				<image style="width: 128rpx;height: 56rpx;" src="/static/images/heku2.png" mode=""></image>
+				<view @click="_A.go('packageWarehouse/safe/safe?type=' + current)" class="top2-right2 f-c-c">
+					<image style="width: 128rpx;height: 56rpx;" src="/static/images/heku2.png" mode=""></image>
+				</view>
 			</view>
 		</view>
 		
