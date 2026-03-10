@@ -98,11 +98,17 @@
 	}
 	
 	.cang-list{
-		width: 690rpx;
-		margin: 40rpx auto;
+		width: 100%;
+		max-height: 1100rpx;
+		min-height: 1100rpx;
+		overflow: auto;
+		margin: 20rpx auto;
+		padding: 14rpx 20rpx;
 		display: flex;
-		// justify-content: space-between;
+		justify-content: flex-start;
+		gap: 14rpx;
 		flex-wrap: wrap;
+		border-radius: 20rpx;
 		background: linear-gradient( 180deg, #FFF9E8 0%, #F6F6F6 100%);
 		
 		.cang-item{
@@ -247,14 +253,16 @@
 		width: 750rpx;
 		height: 284rpx;
 		padding-bottom: 194rpx;
-		background: #F0EBE4;
 		border-radius: 32rpx 32rpx 0rpx 0rpx;
 		bottom: 0;
 		display: flex;
 		align-items: center;
 		justify-content: center;
 		gap:34rpx;
-		
+		position: fixed;
+		bottom: 20rpx;
+		z-index: 10;
+
 		.fahuo{
 			width: 320rpx;
 			height: 92rpx;
