@@ -32,8 +32,8 @@
 	  gap: 20rpx;
 	  .history-item {
 		background: #FFFFFF;
-		border-radius: 646rpx 646rpx 646rpx 646rpx;
-		padding:  20rpx;
+		border-radius: 40rpx;
+		padding:  10rpx 15rpx;
 		border: 2rpx solid #E5E5E5;
 		font-family: PingFang SC, PingFang SC;
 		font-weight: 400;
@@ -43,7 +43,6 @@
 		text-align: left;
 		font-style: normal;
 		text-transform: none;
-		margin-bottom: 26rpx;
 	  }
 	}
   }
@@ -51,7 +50,7 @@
 
 
 	
-	.shop-list{
+	.search-shop-list ::v-deep .shop-list{
 		margin-top: 20rpx;
 	}
 	.header-title {

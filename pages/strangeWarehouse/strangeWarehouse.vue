@@ -7,6 +7,7 @@
 		<view class="top1 f-c">
 			<view @click="changeCurrent(1)" class="top1-1" :class="{'act':current == 1}">赏品</view>
 			<view @click="changeCurrent(5)" class="top1-1" :class="{'act':current == 5}">商城</view>
+			<view @click="changeCurrent(6)" class="top1-1" :class="{'act':current == 6}">许愿</view>
 		</view>
 		
 		<view class="top2 f-j-c">
