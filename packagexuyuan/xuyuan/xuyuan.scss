@@ -21,7 +21,7 @@
 	.custom-back {
 		position: fixed;
 		top: 95rpx;
-		left: 0;
+		left: 0rpx;
 		z-index: 999;
 		display: flex;
 		align-items: center;
@@ -109,7 +109,8 @@
 	
 	.top2{
 		width: 690rpx;
-		margin: 15rpx auto;
+		margin-left: 48rpx;
+		margin-top: 48rpx;
 		.tab1{
 			font-family: Source Han Sans, Source Han Sans;
 			font-weight: 400;
@@ -128,14 +129,13 @@
 				justify-content: center;
 				line-height: 1;
 				min-height: 42rpx;
-				/* 思源黑体等字体视觉重心略偏下，微调使文字看起来居中 */
 				transform: translateY(-20rpx);
 			}
 
 			.act{
 				color: #FFFFFF;
 				position: relative;
-				width: 116rpx;
+				width: 96rpx;
 				height: 42rpx;
 				background: linear-gradient( 270deg, #FFD54B 0%, #FF6927 100%);
 				border-radius: 1182rpx 1182rpx 1182rpx 1182rpx;
@@ -147,6 +147,7 @@
 		padding: 0 30rpx;
 		width: 690rpx;
 		margin: 15rpx auto 0;
+		margin-top: -15rpx;
 		width: 690rpx;
 		height: 112rpx;
 		background: #6A5CC5;
@@ -259,13 +260,12 @@
 		text-align: center;
 	
 		.item{
+			
 			width: 214rpx;
 			height: 292rpx;
 			background: linear-gradient( 180deg, #9081F4 0%, #A6FBFF 100%);
 			border-radius: 12rpx 12rpx 12rpx 12rpx;
 			margin: 10rpx 7rpx;
-			width: 160rpx;
-			height: 242rpx;
 			position: relative;
 			overflow: visible;
 			.item-close {
@@ -322,8 +322,8 @@
 			}*/
 			
 			.f-c-c image{
-				width: 152rpx;
-				height: 152rpx;
+				width: 198rpx;
+				height: 198rpx;
 				border-radius: 16rpx 16rpx 16rpx 16rpx;
 			}
 		}
@@ -370,6 +370,7 @@
 	}
 	
 	.swiper {
+		margin-top: -40rpx;
 		height: 680rpx;
 		display: flex;
 		box-sizing: border-box;
@@ -533,6 +534,7 @@
 }
 
 .xuyuan-img{
+	margin-top: -25rpx;
 	width: 274px;
     height: 50px;
 }

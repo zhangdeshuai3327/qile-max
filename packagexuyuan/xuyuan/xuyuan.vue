@@ -75,7 +75,7 @@
 			<image class="xuyuan-img" src="/static/images/xuyuan.png" mode=""></image>
 		</view>
 		
-		<view class="mt15" style="color: #A19F9D;;text-align: center;font-size: 20rpx;">请选择盒库中闲置的物品作为材料</view>
+		<view class="mt15" style="color: #A19F9D;;text-align: center;font-size: 20rpx; margin-top:-25rpx; margin-bottom: 15rpx;">请选择盒库中闲置的物品作为材料</view>
 	
 		<view class="type-tabs f-c-c">
 			<view
@@ -105,7 +105,7 @@
 			<text>{{ selectList && selectList.length > 0 ? '立即许愿' : '去抽赏' }}</text>
 		</view>
 	
-		<view class="fixed" style="top: 10vh;display: flex;flex-flow: column;right: 0;z-index: 6;">
+		<view class="fixed" style="top: 13vh;display: flex;flex-flow: column;right: 0;z-index: 6;">
 			<view @click="$refs.rulePop.open()" class="fixed-item">
 				<image style="width: 90rpx;height: 44rpx;" src="/static/images/rule.png" mode=""></image>
 			</view>
