@@ -112,9 +112,12 @@
 						page: page.num
 					},
 					success: res => {
-						// 兼容多种后端返回结构：res.order.list / res.list / res.data.list
-						const list = (res.order && res.order.list) ? res.order.list
+						let list = (res.order && res.order.list) ? res.order.list
 							: (Array.isArray(res.list) ? res.list : (res.data && Array.isArray(res.data.list) ? res.data.list : []));
+						
+						const currentOrderType = this.categoryList[this.categoryIndex].id;
+						list = list.filter(item => item.order_type == currentOrderType);
+						
 						const count = (res.order && res.order.count != null) ? res.order.count
 							: (res.count != null ? res.count : (res.data && res.data.count != null ? res.data.count : list.length));
 						if (page.num === 1) {

@@ -141,13 +141,14 @@ export default {
 						arr.push({goodslist_id:v.goodslist_id,number:v.buy_num,type:v.type})
 					}
 				})
+				console.log('===== 发货 send_info2 参数 =====', 'current:', this.current, 'type传值:', this.current, 'arr:', JSON.stringify(arr))
 				
 				this.$request({
 					url: 'send_info2',
 					data: {
 						address_id:this.address_id,
 						recovery_info:JSON.stringify(arr),
-						type:1,
+						type:this.current,
 						pay_type:this.payType,
 						is_yue:this.is_stone?1:0
 					},
@@ -166,16 +167,18 @@ export default {
 					}
 				})
 				
+				console.log('===== 确认发货 send_add2 参数 =====', 'current:', this.current, 'type传值:', this.current)
 				this.$request({
 					url: 'send_add2',
 					data: {
 						recovery_info:JSON.stringify(arr),
-						type:1,
+						type:this.current,
 						address_id:this.fahuoResult.address.id,
 						pay_type:this.payType,
 						is_yue:this.is_stone?1:0
 					},
 					success: res => {
+						console.log('===== send_add2 返回 =====', JSON.stringify(res))
 						uni.showToast({
 							icon:'none',
 							title:'发货成功'

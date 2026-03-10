@@ -1,5 +1,8 @@
 <template>
 	<view @click="handleClick" class="shop-item" :class="[customClass, `mode-${mode}`, `mode-home`]" :style="itemStyle">
+		<!-- 类型标签 -->
+		<image v-if="typeTagImg" class="shop-item-type-tag" :src="typeTagImg" mode="aspectFit"></image>
+
 		<!-- 新人折扣标签 -->
 		<view v-if="showDiscount && item.discount > 0" class="type1 absolute">
 			<view class="f-c-c">新人</view>
@@ -91,6 +94,14 @@ export default {
 		}
 	},
 	computed: {
+		typeTagImg() {
+			const map = {
+				1: '/static/images/02.png',
+				2: '/static/images/01.png',
+				3: '/static/images/03.png',
+			};
+			return map[this.item.type_id] || '';
+		},
 		// 是否显示新人折扣
 		showDiscount() {
 			if (this.mode === 'shop') return false;
@@ -138,6 +149,15 @@ export default {
 	margin-bottom: 20rpx;
 	display: inline-block;
 	position: relative;
+
+	.shop-item-type-tag {
+		position: absolute;
+		top: 0;
+		left: 0;
+		z-index: 9;
+		width: 100rpx;
+		height: 40rpx;
+	}
 
 	.type1 {
 		font-family: Source Han Sans CN, Source Han Sans CN;

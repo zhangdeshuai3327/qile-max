@@ -121,32 +121,12 @@
 						page: page.num
 					},
 				success: res => {
-					// 兼容多种后端返回结构：res.order.list / res.list / res.data.list
 					let list = (res.order && res.order.list) ? res.order.list
 						: (Array.isArray(res.list) ? res.list : (res.data && Array.isArray(res.data.list) ? res.data.list : []));
+					console.log('===== myorder 返回订单 =====', list.map(o => ({id: o.id, order_type: o.order_type, addtime: o.addtime, title: o.order_list && o.order_list[0] && o.order_list[0].title})))
 					
-					// 前端筛选：确保只显示符合当前order_type的商品
 					const currentOrderType = this.categoryList[this.categoryIndex].id;
-					
-					list = list.map(item => {
-						if (item.order_list && Array.isArray(item.order_list)) {
-							// 过滤订单列表中的商品，只保留符合当前筛选条件的
-							const filteredOrderList = item.order_list.filter(orderItem => {
-								return orderItem.order_type == currentOrderType;
-							});
-							
-							// 如果过滤后订单列表为空，则整个订单项不显示
-							if (filteredOrderList.length === 0) {
-								return null;
-							}
-							
-							return {
-								...item,
-								order_list: filteredOrderList
-							};
-						}
-						return item;
-					}).filter(item => item !== null);
+					list = list.filter(item => item.order_type == currentOrderType);
 					
 					const count = (res.order && res.order.count != null) ? res.order.count
 						: (res.count != null ? res.count : (res.data && res.data.count != null ? res.data.count : list.length));
