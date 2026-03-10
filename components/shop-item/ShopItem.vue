@@ -99,6 +99,7 @@ export default {
 				1: '/static/images/02.png',
 				2: '/static/images/01.png',
 				3: '/static/images/03.png',
+				4: '/static/images/04.png',
 			};
 			return map[this.item.type_id] || '';
 		},

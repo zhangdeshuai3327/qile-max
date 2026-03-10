@@ -486,45 +486,46 @@
 		bottom: 0;
 		width: 750rpx;
 		height: 162rpx;
-		background: #FFDFF0;
-		border: 2rpx solid #311C12;
+		background-image: url('/static/images/yifanbcg.png');
+		background-size: 100% 100%;
 		display: flex;
 		justify-content: space-evenly;
 		align-items: center;
 		text-align: center;
 		z-index: 99;
 		
+		
 		.title1{
 			padding: 5rpx 0 15rpx;
-			width: 164rpx;
-			height: fit-content;
-			background: url($indexImg + 'img/k41_1.png') no-repeat 0 0 / 100% 100%;
+			width: 147.84rpx;
+			height: 64.9rpx;
+			background: url('/static/images/yf1.png') no-repeat 0 0 / 100% 100%;
 			color: #A20808;
 			
 		}
 		.title2{
 			padding: 5rpx 0 15rpx;
-			width: 164rpx;
-			height: fit-content;
-			background: url($indexImg + 'img/k42_1.png') no-repeat 0 0 / 100% 100%;
+			width: 165.87rpx;
+			height: 64.9rpx;
+			background: url('/static/images/yf2.png') no-repeat 0 0 / 100% 100%;
 			color: #985000;
 		}
 		.title3{
 			padding: 5rpx 0 15rpx;
-			width: 164rpx;
-			height: fit-content;
-			background: url($indexImg + 'img/k43_1.png') no-repeat 0 0 / 100% 100%;
+			width: 165.87rpx;
+			height: 64.9rpx;
+			background: url('/static/images/yf3.png') no-repeat 0 0 / 100% 100%;
 			color: #AF1B97;
 		}
 		.title4{
 			padding: 5rpx 0 15rpx;
-			width: 164rpx;
-			height: fit-content;
-			background: url($indexImg + 'img/k44_1.png') no-repeat 0 0 / 100% 100%;
+			width: 167.67rpx;
+			height: 108.17rpx;
+			background: url('/static/images/yfall.png') no-repeat 0 0 / 100% 100%;
 			color: #005C96;
 		}
 		
-		.title{
+		/*.title{
 			font-size: 30rpx;
 			font-weight: 600;
 		}
@@ -532,6 +533,6 @@
 		.price{
 			font-size: 25rpx;
 			font-weight: 600;
-		}
+		}*/
 	}
 }
