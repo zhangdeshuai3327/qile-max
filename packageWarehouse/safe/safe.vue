@@ -320,24 +320,30 @@
 		}
 		
 		.cang-list{
-			width: 690rpx;
-			margin: 40rpx auto;
-			display: flex;
-			justify-content: flex-start;
-			flex-wrap: wrap;
-			gap: 0 6rpx;
+			width: 100%;
+    min-height: 60vh;
+    margin: 0rpx auto;
+    padding: 14rpx 20rpx;
+		padding-bottom: 60rpx;
+    display: flex;
+    justify-content: flex-start;
+    align-content: flex-start;
+    gap: 14rpx;
+    flex-wrap: wrap;
+    border-radius: 20rpx;
+    background: linear-gradient(180deg, #fff9e8 0%, #f6f6f6 100%);
 			
 			.cang-item{
 				width: 226rpx;
-				height: 368rpx;
-				background: #FFFFFF;
-				font-size: 30rpx;
-				border-radius: 16rpx 16rpx 16rpx 16rpx;
-				border: 2rpx solid #FFFFFF;
-				box-shadow: 0rpx 4rpx 12rpx 0rpx rgba(196, 196, 196, 0.1216);
-				z-index: 10;
-				position: relative;
-				margin-bottom: 10rpx;
+      height: 340rpx;
+      background: #ffffff;
+      font-size: 30rpx;
+      border-radius: 16rpx 16rpx 16rpx 16rpx;
+      border: 2rpx solid #ffffff;
+      box-shadow: 0rpx 4rpx 12rpx 0rpx rgba(196, 196, 196, 0.1216);
+      z-index: 10;
+      position: relative;
+			margin-bottom: 40rpx;
 				
 				
 				.back{
@@ -398,7 +404,7 @@
 			
 				
 				.bottom-box{
-					margin: 12rpx auto 16rpx;
+					margin: 20rpx auto 16rpx;
 					display: flex;
 					align-items: center;
 					gap: 8rpx;
