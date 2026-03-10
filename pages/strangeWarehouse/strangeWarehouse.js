@@ -1,21 +1,31 @@
 export default {
-		data() {
-			return {
-				current:1,
-				current1:1,
-				list:[],
-				fahuoResult:'',
-				total:false,
-				payType:1,
-				is_stone:true,
-				yue:'',
-				info:'',
-				address_id:''
-			}
-		},
-		onLoad(){
-			
-		},
+	data() {
+		return {
+			current:1,
+			current1:1,
+			list:[],
+			fahuoResult:'',
+			total:false,
+			payType:1,
+			is_stone:true,
+			yue:'',
+			info:'',
+			address_id:'',
+			boxHeadHeight: 0
+		}
+	},
+	onLoad(){
+		
+	},
+	onReady() {
+		this.$nextTick(() => {
+			uni.createSelectorQuery().in(this).select('.box-head').boundingClientRect(rect => {
+				if (rect) {
+					this.boxHeadHeight = rect.height
+				}
+			}).exec()
+		})
+	},
 		computed:{
 		selectNum(){
 			let num = 0
@@ -197,20 +207,18 @@ export default {
 					}
 				})
 				
-				this.$request({
-					url: 'safe2',
-					data: {
-						recovery_info:JSON.stringify(arr),
-						is_lock:1
-					},
-					success: res => {
-						this.$refs.tishiPop.close()
-						this.list = []
-						this.init({num:1})
-					}
-				})
-			}
-		},
-		onReady() {
+			this.$request({
+				url: 'safe2',
+				data: {
+					recovery_info:JSON.stringify(arr),
+					is_lock:1
+				},
+				success: res => {
+					this.$refs.tishiPop.close()
+					this.list = []
+					this.init({num:1})
+				}
+			})
 		}
-	}
+	},
+}

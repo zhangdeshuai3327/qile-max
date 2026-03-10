@@ -1,11 +1,13 @@
 <template>
 	<view class="container">
+		<view class="box-head">
 		<Header :isBack="false" titleColor="#3D3834" ></Header>
 		
 		
 		<view class="top1 f-c">
 			<view @click="changeCurrent(1)" class="top1-1" :class="{'act':current == 1}">赏品</view>
 			<view @click="changeCurrent(5)" class="top1-1" :class="{'act':current == 5}">商城</view>
+			<view @click="changeCurrent(6)" class="top1-1" :class="{'act':current == 6}">许愿</view>
 		</view>
 		
 		<view class="top2 f-j-c">
@@ -31,11 +33,12 @@
 				<image :src="$indexImg(total ? 'img/k62.png' : 'img/k19.png')" style="width: 30rpx;height: 30rpx;margin-right: 10rpx;" mode=""></image>全选
 			</view>
 		</view>
-		
-		<mescroll-uni height="1200rpx" ref="mescrollRef" @init="mescrollInit" @down="downCallback" @up="init" :down="downOption"
+	</view>
+		<view  :style="{ height: 10 + 'px' }"></view>
+		<mescroll-uni height="1100rpx" ref="mescrollRef" @init="mescrollInit" @down="downCallback" @up="init" :down="downOption"
 			:up="upOption">
 			
-			<view class="cang-list">
+			<view class="cang-list"  >
 				<view v-for="(item,index) in list" class="cang-item mb40">
 					<view class="relative">
 						<image :src="item.imgurl" mode=""></image>

@@ -1,409 +1,443 @@
-.container{
-	// background:url($img1 + 'img/k1_1.png') no-repeat 0 0 / 100% auto,#2F2013;
-	// background-attachment: fixed;
-	min-height: 100vh;
-	padding-bottom: 140rpx;
-	
-	.top1{
-		gap: 40rpx;
-		padding-left: 30rpx;
-		.top1-1{
-			display: flex;
-			flex-direction: column;
-			align-items: center;
-			gap: 40rpx;
-			font-family: Alimama ShuHeiTi, Alimama ShuHeiTi;
-			font-weight: 700;
-			font-size: 36rpx;
-			color: #A19F9D;
-			line-height: 44rpx;
-			text-align: left;
-			font-style: normal;
-			text-transform: none;
-			position: relative;
-		}
-		
-		.top1-1.act{
-			color: #000000;
-			&::after{
-				content: '';
-				position: absolute;
-				width: 46rpx;
-				height: 8rpx;
-				background: linear-gradient( 90deg, #FFC947 0%, #FF7029 100%);
-				border-radius: 0rpx 0rpx 0rpx 0rpx;
-				bottom: -10rpx;
-				left: 50%;
-				transform: translateX(-50%);
-				color: #000000;
-			}
-		}
+.container {
+  // background:url($img1 + 'img/k1_1.png') no-repeat 0 0 / 100% auto,#2F2013;
+  // background-attachment: fixed;
+  min-height: 100vh;
+  padding-bottom: 0rpx;
+	.box-head{
+		// position: fixed;
+		top: 0;
+		left: 0;
+		width: 100%;
+		z-index: 100;
+		// background: #fff;
 	}
-	
-	.top2{
-		width: 750rpx;
-		padding-left: 30rpx;
-		.tab1{
-			margin-top: 32rpx;
-			display: flex;
-			align-items: center;
-			
-			.tab1-1{
-				font-family: Source Han Sans, Source Han Sans;
-				font-weight: 400;
-				font-size: 28rpx;
-				line-height: 40rpx;
-				text-align: center;
-				color: #3D3834;
-				transition: all 0.3s;
-				padding: 8rpx 24rpx;
-				cursor: pointer;
-				display: flex;	
-				align-items: center;
-			}
-			
-			.act{
-				
-				height: 42rpx;
-				background: linear-gradient(90deg, #FF6927 0%, #FFD54B 100%);
-				border-radius: 40rpx;
-				color: #FFFFFF !important;
+  .top1 {
+    gap: 40rpx;
+    padding-left: 30rpx;
+    .top1-1 {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 40rpx;
+      font-family:
+        Alimama ShuHeiTi,
+        Alimama ShuHeiTi;
+      font-weight: 700;
+      font-size: 36rpx;
+      color: #a19f9d;
+      line-height: 44rpx;
+      text-align: left;
+      font-style: normal;
+      text-transform: none;
+      position: relative;
+    }
 
+    .top1-1.act {
+      color: #000000;
+      &::after {
+        content: "";
+        position: absolute;
+        width: 46rpx;
+        height: 8rpx;
+        background: linear-gradient(90deg, #ffc947 0%, #ff7029 100%);
+        border-radius: 0rpx 0rpx 0rpx 0rpx;
+        bottom: -10rpx;
+        left: 50%;
+        transform: translateX(-50%);
+        color: #000000;
+      }
+    }
+  }
 
-				font-weight: 500;
-			}
-		}
-		
-		
-	}
-	
-	.topfixed{
-		margin-top: 20rpx;
-		width: 690rpx;
-		margin: 0 auto;
-		font-family: Source Han Sans CN, Source Han Sans CN;
-		font-weight: 400;
-		font-size: 24rpx;
-		color: #A19F9D;
-		line-height: 36rpx;
-		text-align: left;
-		font-style: normal;
-		text-transform: none;
-		.f-c{
-			font-family: Source Han Sans, Source Han Sans;
-			font-weight: 400;
-			font-size: 28rpx;
-			color: #FF6927;
-		}
-	}
-	
-	.cang-list{
-		width: 690rpx;
-		margin: 40rpx auto;
-		display: flex;
-		// justify-content: space-between;
-		flex-wrap: wrap;
-		background: linear-gradient( 180deg, #FFF9E8 0%, #F6F6F6 100%);
-		
-		.cang-item{
-				width: 226rpx;
-				height: 368rpx;
-				background: #FFFFFF;
-				font-size: 30rpx;
-				border-radius: 16rpx 16rpx 16rpx 16rpx;
-				border: 2rpx solid #FFFFFF;
-				box-shadow: 0rpx 4rpx 12rpx 0rpx rgba(196, 196, 196, 0.1216);
-				z-index: 10;
-				position: relative;
-			
-			.image3{
-				width: 70rpx;
-				height: 40rpx;
-				position: absolute;
-				top: 0rpx;
-				left:0rpx;
-				z-index: 3;
-				border-radius: 0;
-			}
-			
-			.image4{
-				width: 100rpx;
-				height: 40rpx;
-				position: absolute;
-				top: 0rpx;
-				left:0rpx;
-				z-index: 3;
-				border-radius: 0;
-			}
-			.image5{
-				width: 90rpx;
-				height: 40rpx;
-				position: absolute;
-				top: 0rpx;
-				left:0rpx;
-				z-index: 3;
-				border-radius: 0;
-			}
-			
-			.back{
-				padding: 2rpx 30rpx;
-				background: rgba(0, 0, 0, 0.6);
-				border-radius: 14rpx 0rpx 0rpx 0rpx;
-				bottom: 10rpx;
-				right: 0;
-				font-family: Source Han Sans, Source Han Sans;
-				font-weight: 400;
-				font-size: 20rpx;
-				color: #FFFFFF;
-			}
-			
-			.suo{
-				width: 45rpx;
-				height: 45rpx;
-				top: 5rpx;
-				right: 5rpx;
-			}
-			
-			image{
-				width: 214rpx;
-				height: 214rpx;
-				border-radius: 16rpx 16rpx 0 0;
-			}
-			
-			.price{
-				font-family: Source Han Sans CN, Source Han Sans CN;
-				font-weight: 500;
-				font-size: 30rpx;
-				color: #FF6927;
-				line-height: 34rpx;
-				text-align: left;
-				font-style: normal;
-				text-transform: none;
-			}
-			
-			.bottom-box{
-				margin: 12rpx auto 16rpx;
-				display: flex;
-				align-items: center;
-				gap: 8rpx;
-				width: 170rpx;
-				height: 56rpx;
-				background: linear-gradient(270deg, #FFE8C8 0%, #FFD7C2 100%);
-				border-radius: 682rpx 682rpx 682rpx 682rpx;
-				justify-content: space-between;
-				padding: 0 6rpx;
-				.minus-btn{
-					width: 44rpx;
-					height: 44rpx;
-					background: #FFFFFF;
-					border-radius: 22rpx;
-					display: flex;
-					justify-content: center;
-					align-items: center;
-					font-family: D-DIN, D-DIN;
-					font-weight: 700;
-					font-size: 32rpx;
-					color: #FF6927;
-					line-height: 1;
-					text-align: center;
-					flex-shrink: 0;
-				}
-				
-				.quantity-display{
-					flex: 1;
-					height: 44rpx;
-					display: flex;
-					justify-content: center;
-					align-items: center;
-					font-family: D-DIN, D-DIN;
-					font-weight: 700;
-					font-size: 28rpx;
-					color: #3D3834;
-					line-height: 1;
-					text-align: center;
-				}
-				
-				.plus-btn{
-					width: 44rpx;
-					height: 44rpx;
-					background: #FFFFFF;
-					border-radius: 22rpx;
-					display: flex;
-					justify-content: center;
-					align-items: center;
-					font-family: D-DIN, D-DIN;
-					font-weight: 700;
-					font-size: 32rpx;
-					color: #FF6927;
-					line-height: 1;
-					text-align: center;
-					flex-shrink: 0;
-				}
-			}
-		}
-	}
-	
-	.indexBottom{
-		width: 750rpx;
-		height: 284rpx;
-		padding-bottom: 194rpx;
-		background: #F0EBE4;
-		border-radius: 32rpx 32rpx 0rpx 0rpx;
-		bottom: 0;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		gap:34rpx;
-		
-		.fahuo{
-			width: 320rpx;
-			height: 92rpx;
-			background: linear-gradient( 90deg, #FFC947 0%, #FF7029 100%);
-			border-radius: 500rpx 500rpx 500rpx 500rpx;
-			font-family: Source Han Sans, Source Han Sans;
-			font-weight: 500;
-			font-size: 36rpx;
-			color: #FFFFFF;
-			line-height: 52rpx;
-			text-align: center;
-			font-style: normal;
-			text-transform: none;
-			align-items: center;
-			display: flex;
-			justify-content: center;
-		}
-		.moveIn{
-			width: 320rpx;
-			height: 92rpx;
-			background: linear-gradient( 270deg, #FFE924 0%, #C3FF2A 100%);
-			border-radius: 1386rpx 1386rpx 1386rpx 1386rpx;
-			font-family: Source Han Sans, Source Han Sans;
-			font-weight: 500;
-			font-size: 36rpx;
-			color: #000000;
-			line-height: 52rpx;
-			text-align: center;
-			font-style: normal;
-			text-transform: none;
-			align-items: center;
-			display: flex;
-			justify-content: center;
-		}
-	}
-	
-	
-	.safepop{
-		width: 750rpx;
-		padding-bottom: 46rpx;
-		background: linear-gradient( 180deg, #FFFAED 0%, #FFFFFF 100%);
-		border-radius: 40rpx 40rpx 0rpx 0rpx;
-		border: 4rpx solid #FFE8C8;
-		
-		.fahuopop1{
-			.title{
-				width: 158rpx;
-				height: 40rpx;
-				font-family: Alimama ShuHeiTi, Alimama ShuHeiTi;
-				font-weight: 700;
-				font-size: 32rpx;
-				color: #3D3834;
-				line-height: 44rpx;
-				text-align: left;
-				font-style: normal;
-				text-transform: none;
-			}
-			.close{
-				width: 100rpx;
-				height: 100rpx;
-				image{
-					width: 50rpx;
-					height: 50rpx;
-				}
-			}
-		}
-		
-		.fahuopop2{
-			padding: 20rpx 20rpx;
-			width: 690rpx;
-			margin: 0rpx auto 30rpx;
-			background: #FFFDFD;
-			box-shadow: 0rpx 2rpx 12rpx 0rpx rgba(255,230,176,0.3);
-			border-radius: 24rpx 24rpx 24rpx 24rpx;
-			font-family: Source Han Sans CN, Source Han Sans CN;
-			font-weight: 500;
-			font-size: 30rpx;
-			color: #35302D;
-			
-			.tex1{
-				font-family: Source Han Sans, Source Han Sans;
-				font-weight: 400;
-				font-size: 24rpx;
-				color: #A19F9D;
-				line-height: 34rpx;
-				text-align: right;
-				font-style: normal;
-				text-transform: none;
-				text{
-					color: #FF6927;
-				}
-			}
-			
-			.list{
-				display: flex;
-				.content{
-					width: 172rpx;
-					margin-right: 30rpx;
-					font-weight: 500;
-					font-size: 28rpx;
-					color: #35302D;
-					text-align: center;
-					.image1{
-						width: 172rpx;
-						height: 172rpx;
-						border-radius: 20rpx;
-					}
-					.price{
-						width: 100rpx;
-						height: 34rpx;
-						font-family: D-DIN, D-DIN;
-						font-weight: 700;
-						font-size: 22rpx;
-						color: #FF6927;
-						line-height: 30rpx;
-						text-align: left;
-						font-style: normal;
-						text-transform: none;
-					}
-				}
-			}
-		}
-		
-		.btn{
-			width: 650rpx;
-			margin: 0 auto;
-			height: 92rpx;
-			background: linear-gradient( 90deg, #FFC947 0%, #FF7029 100%);
-			border-radius: 500rpx 500rpx 500rpx 500rpx;
-			font-family: Source Han Sans CN, Source Han Sans CN;
-			font-weight: 500;
-			font-size: 36rpx;
-			color: #FFFFFF;
-			line-height: 54rpx;
-			text-align: center;
-			font-style: normal;
-			text-transform: none;
-		}
-	}
-	
-	.fahuopop{
-		width: 750rpx;
-		// height: 858rpx;
-		padding-bottom: 46rpx;
-		background: linear-gradient( 180deg, #FFFAED 0%, #FFFFFF 100%);
-		border-radius: 40rpx 40rpx 0rpx 0rpx;
-		border: 4rpx solid #FFE8C8;
-		
-		/*.top2{
+  .top2 {
+    width: 750rpx;
+    padding-left: 30rpx;
+    .tab1 {
+      margin-top: 32rpx;
+      display: flex;
+      align-items: center;
+
+      .tab1-1 {
+        font-family:
+          Source Han Sans,
+          Source Han Sans;
+        font-weight: 400;
+        font-size: 28rpx;
+        line-height: 40rpx;
+        text-align: center;
+        color: #3d3834;
+        transition: all 0.3s;
+        padding: 8rpx 24rpx;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+      }
+
+      .act {
+        height: 42rpx;
+        background: linear-gradient(90deg, #ff6927 0%, #ffd54b 100%);
+        border-radius: 40rpx;
+        color: #ffffff !important;
+
+        font-weight: 500;
+      }
+    }
+  }
+
+  .topfixed {
+    margin-top: 20rpx;
+    width: 690rpx;
+    margin: 0 auto;
+    font-family:
+      Source Han Sans CN,
+      Source Han Sans CN;
+    font-weight: 400;
+    font-size: 24rpx;
+    color: #a19f9d;
+    line-height: 36rpx;
+    text-align: left;
+    font-style: normal;
+    text-transform: none;
+    .f-c {
+      font-family:
+        Source Han Sans,
+        Source Han Sans;
+      font-weight: 400;
+      font-size: 28rpx;
+      color: #ff6927;
+    }
+  }
+
+  .cang-list {
+    width: 100%;
+    min-height: 60vh;
+    margin: 0rpx auto;
+    padding: 14rpx 20rpx;
+		padding-bottom: 60rpx;
+    display: flex;
+    justify-content: flex-start;
+    align-content: flex-start;
+    gap: 14rpx;
+    flex-wrap: wrap;
+    border-radius: 20rpx;
+    background: linear-gradient(180deg, #fff9e8 0%, #f6f6f6 100%);
+
+    .cang-item {
+      width: 226rpx;
+      height: 340rpx;
+      background: #ffffff;
+      font-size: 30rpx;
+      border-radius: 16rpx 16rpx 16rpx 16rpx;
+      border: 2rpx solid #ffffff;
+      box-shadow: 0rpx 4rpx 12rpx 0rpx rgba(196, 196, 196, 0.1216);
+      z-index: 10;
+      position: relative;
+			margin-bottom: 40rpx;
+      .image3 {
+        width: 70rpx;
+        height: 40rpx;
+        position: absolute;
+        top: 0rpx;
+        left: 0rpx;
+        z-index: 3;
+        border-radius: 0;
+      }
+
+      .image4 {
+        width: 100rpx;
+        height: 40rpx;
+        position: absolute;
+        top: 0rpx;
+        left: 0rpx;
+        z-index: 3;
+        border-radius: 0;
+      }
+      .image5 {
+        width: 90rpx;
+        height: 40rpx;
+        position: absolute;
+        top: 0rpx;
+        left: 0rpx;
+        z-index: 3;
+        border-radius: 0;
+      }
+
+      .back {
+        padding: 2rpx 30rpx;
+        background: rgba(0, 0, 0, 0.6);
+        border-radius: 14rpx 0rpx 0rpx 0rpx;
+        bottom: 10rpx;
+        right: 0;
+        font-family:
+          Source Han Sans,
+          Source Han Sans;
+        font-weight: 400;
+        font-size: 20rpx;
+        color: #ffffff;
+      }
+
+      .suo {
+        width: 45rpx;
+        height: 45rpx;
+        top: 5rpx;
+        right: 5rpx;
+      }
+
+      image {
+        width: 214rpx;
+        height: 214rpx;
+        border-radius: 16rpx 16rpx 0 0;
+      }
+
+      .price {
+        font-family:
+          Source Han Sans CN,
+          Source Han Sans CN;
+        font-weight: 500;
+        font-size: 30rpx;
+        color: #ff6927;
+        line-height: 34rpx;
+        text-align: left;
+        font-style: normal;
+        text-transform: none;
+      }
+
+      .bottom-box {
+        margin: 12rpx auto 16rpx;
+        display: flex;
+        align-items: center;
+        gap: 8rpx;
+        width: 170rpx;
+        height: 56rpx;
+        background: linear-gradient(270deg, #ffe8c8 0%, #ffd7c2 100%);
+        border-radius: 682rpx 682rpx 682rpx 682rpx;
+        justify-content: space-between;
+        padding: 0 6rpx;
+        .minus-btn {
+          width: 44rpx;
+          height: 44rpx;
+          background: #ffffff;
+          border-radius: 22rpx;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          font-family: D-DIN, D-DIN;
+          font-weight: 700;
+          font-size: 32rpx;
+          color: #ff6927;
+          line-height: 1;
+          text-align: center;
+          flex-shrink: 0;
+        }
+
+        .quantity-display {
+          flex: 1;
+          height: 44rpx;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          font-family: D-DIN, D-DIN;
+          font-weight: 700;
+          font-size: 28rpx;
+          color: #3d3834;
+          line-height: 1;
+          text-align: center;
+        }
+
+        .plus-btn {
+          width: 44rpx;
+          height: 44rpx;
+          background: #ffffff;
+          border-radius: 22rpx;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          font-family: D-DIN, D-DIN;
+          font-weight: 700;
+          font-size: 32rpx;
+          color: #ff6927;
+          line-height: 1;
+          text-align: center;
+          flex-shrink: 0;
+        }
+      }
+    }
+  }
+
+  .indexBottom {
+    width: 750rpx;
+    height: 284rpx;
+    padding-bottom: 194rpx;
+    border-radius: 32rpx 32rpx 0rpx 0rpx;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 34rpx;
+    position: fixed;
+    bottom: 20rpx;
+    z-index: 10;
+
+    .fahuo {
+      width: 320rpx;
+      height: 92rpx;
+      background: linear-gradient(90deg, #ffc947 0%, #ff7029 100%);
+      border-radius: 500rpx 500rpx 500rpx 500rpx;
+      font-family:
+        Source Han Sans,
+        Source Han Sans;
+      font-weight: 500;
+      font-size: 36rpx;
+      color: #ffffff;
+      line-height: 52rpx;
+      text-align: center;
+      font-style: normal;
+      text-transform: none;
+      align-items: center;
+      display: flex;
+      justify-content: center;
+    }
+    .moveIn {
+      width: 320rpx;
+      height: 92rpx;
+      background: linear-gradient(270deg, #ffe924 0%, #c3ff2a 100%);
+      border-radius: 1386rpx 1386rpx 1386rpx 1386rpx;
+      font-family:
+        Source Han Sans,
+        Source Han Sans;
+      font-weight: 500;
+      font-size: 36rpx;
+      color: #000000;
+      line-height: 52rpx;
+      text-align: center;
+      font-style: normal;
+      text-transform: none;
+      align-items: center;
+      display: flex;
+      justify-content: center;
+    }
+  }
+
+  .safepop {
+    width: 750rpx;
+    padding-bottom: 46rpx;
+    background: linear-gradient(180deg, #fffaed 0%, #ffffff 100%);
+    border-radius: 40rpx 40rpx 0rpx 0rpx;
+    border: 4rpx solid #ffe8c8;
+
+    .fahuopop1 {
+      .title {
+        width: 158rpx;
+        height: 40rpx;
+        font-family:
+          Alimama ShuHeiTi,
+          Alimama ShuHeiTi;
+        font-weight: 700;
+        font-size: 32rpx;
+        color: #3d3834;
+        line-height: 44rpx;
+        text-align: left;
+        font-style: normal;
+        text-transform: none;
+      }
+      .close {
+        width: 100rpx;
+        height: 100rpx;
+        image {
+          width: 50rpx;
+          height: 50rpx;
+        }
+      }
+    }
+
+    .fahuopop2 {
+      padding: 20rpx 20rpx;
+      width: 690rpx;
+      margin: 0rpx auto 30rpx;
+      background: #fffdfd;
+      box-shadow: 0rpx 2rpx 12rpx 0rpx rgba(255, 230, 176, 0.3);
+      border-radius: 24rpx 24rpx 24rpx 24rpx;
+      font-family:
+        Source Han Sans CN,
+        Source Han Sans CN;
+      font-weight: 500;
+      font-size: 30rpx;
+      color: #35302d;
+
+      .tex1 {
+        font-family:
+          Source Han Sans,
+          Source Han Sans;
+        font-weight: 400;
+        font-size: 24rpx;
+        color: #a19f9d;
+        line-height: 34rpx;
+        text-align: right;
+        font-style: normal;
+        text-transform: none;
+        text {
+          color: #ff6927;
+        }
+      }
+
+      .list {
+        display: flex;
+        .content {
+          width: 172rpx;
+          margin-right: 30rpx;
+          font-weight: 500;
+          font-size: 28rpx;
+          color: #35302d;
+          text-align: center;
+          .image1 {
+            width: 172rpx;
+            height: 172rpx;
+            border-radius: 20rpx;
+          }
+          .price {
+            width: 100rpx;
+            height: 34rpx;
+            font-family: D-DIN, D-DIN;
+            font-weight: 700;
+            font-size: 22rpx;
+            color: #ff6927;
+            line-height: 30rpx;
+            text-align: left;
+            font-style: normal;
+            text-transform: none;
+          }
+        }
+      }
+    }
+
+    .btn {
+      width: 650rpx;
+      margin: 0 auto;
+      height: 92rpx;
+      background: linear-gradient(90deg, #ffc947 0%, #ff7029 100%);
+      border-radius: 500rpx 500rpx 500rpx 500rpx;
+      font-family:
+        Source Han Sans CN,
+        Source Han Sans CN;
+      font-weight: 500;
+      font-size: 36rpx;
+      color: #ffffff;
+      line-height: 54rpx;
+      text-align: center;
+      font-style: normal;
+      text-transform: none;
+    }
+  }
+
+  .fahuopop {
+    width: 750rpx;
+    // height: 858rpx;
+    padding-bottom: 46rpx;
+    background: linear-gradient(180deg, #fffaed 0%, #ffffff 100%);
+    border-radius: 40rpx 40rpx 0rpx 0rpx;
+    border: 4rpx solid #ffe8c8;
+
+    /*.top2{
 			width: 148rpx;
 			height: 40rpx;
 			font-family: Alimama ShuHeiTi, Alimama ShuHeiTi;
@@ -415,191 +449,199 @@
 			font-style: normal;
 			text-transform: none;
 		}*/
-		
-		.fahuopop1{
-			
-			.title{	
-			width: 128rpx;
-			height: 40rpx;
-			font-family: Alimama ShuHeiTi, Alimama ShuHeiTi;
-			font-weight: 700;
-			font-size: 32rpx;
-			color: #3D3834;
-			line-height: 44rpx;
-			text-align: left;
-			font-style: normal;
-			text-transform: none
-			}
-			
-			.title1{
-				
-				width: 160rpx;
-				height: 50rpx;
-			}
-			
-			.close{
-				width: 100rpx;
-				height: 100rpx;
-				
-				image{
-					width: 50rpx;
-					height: 50rpx;
-				}
-			}
-			
-		}
-		
-		.fahuopop3{
-			font-family: Source Han Sans, Source Han Sans;
-			font-weight: 400;
-			font-size: 28rpx;
-			color: #3D3834;
-			line-height: 37rpx;
-			text-align: right;
-			font-style: normal;
-			text-transform: none;
-			.fahuopop3-1{
-				width: 690rpx;
-				padding: 0 15rpx;
-				margin: 20rpx auto 50rpx;
-				
-				.number{
-					background: #F0EBE4;
-					border-radius: 12rpx 12rpx 12rpx 12rpx;
-					border: 2rpx solid #965538;
-					width: 170rpx;
-					padding: 5rpx;
-					image{
-						width: 44rpx;
-						height: 44rpx;
-					}
-				}
-			}
-			
-			.price{
-				font-weight: 500;
-				font-size: 28rpx;
-				// color: #FF6927;
-			}
-		}
-		
-		.pay{
-			padding: 0 20rpx;
-			width: 690rpx;
-			margin: 0 auto 20rpx;
-			
-			border-radius: 0rpx 0rpx 0rpx 0rpx;
-			
-			
-			.pay1{
-				font-family: Source Han Sans CN, Source Han Sans CN;
-				font-weight: 500;
-				font-size: 28rpx;
-				color: #1F1F1F;
-				margin: 30rpx 0;
-				
-				.image1{
-					width: 40rpx;
-					height: 40rpx;
-					margin-right: 15rpx;
-				}
-				.image2{
-					width: 30rpx;
-					height: 30rpx;
-				}
-			}
-		}
-		
-		.fahuopop4{
-			padding: 20rpx;
-			width: 690rpx;
-			margin: 30rpx auto;
-			height: 140rpx;
-			background: #FFFDFD;
-			box-shadow: 0rpx 2rpx 12rpx 0rpx rgba(255,230,176,0.3);
-			border-radius: 24rpx 24rpx 24rpx 24rpx;
-			
-			image{
-				width: 30rpx;
-				height: 30rpx;
-			}
-		}
-		
-		.fahuopop2{
-			padding: 20rpx 20rpx;
-			width: 690rpx;
-			margin: 0rpx auto 30rpx;
-			background: #FFFDFD;
-			box-shadow: 0rpx 2rpx 12rpx 0rpx rgba(255,230,176,0.3);
-			border-radius: 24rpx 24rpx 24rpx 24rpx;
-			font-family: Source Han Sans CN, Source Han Sans CN;
-			font-weight: 500;
-			font-size: 30rpx;
-			color: #35302D;
-			
-			.tex1{
-				font-family: Source Han Sans, Source Han Sans;
-				font-weight: 400;
-				font-size: 24rpx;
-				color: #A19F9D;
-				line-height: 34rpx;
-				text-align: right;
-				font-style: normal;
-				text-transform: none;
-				
-				text{
-					color: #FF6927;
-				}
-			}
-			
-			.list{
-				display: flex;
-				
-				.content{
-					width: 172rpx;
-					margin-right: 30rpx;
-					font-weight: 500;
-					font-size: 28rpx;
-					color: #35302D;
-					text-align: center;
-					
-					.image1{
-						width: 172rpx;
-						height: 172rpx;
-						border-radius: 20rpx;
-					}
-					
-					.price{
-						width: 100rpx;
-						height: 34rpx;
-						font-family: D-DIN, D-DIN;
-						font-weight: 700;
-						font-size: 22rpx;
-						color: #FF6927;
-						line-height: 30rpx;
-						text-align: left;
-						font-style: normal;
-						text-transform: none;
-					}
-				}
-			}
-		}
-		
-		.btn{
-			width: 650rpx;
-			margin: 0 auto;
-			height: 92rpx;
-			background: linear-gradient( 90deg, #FFC947 0%, #FF7029 100%);
-			border-radius: 500rpx 500rpx 500rpx 500rpx;
-			
-			font-family: Source Han Sans CN, Source Han Sans CN;
-			font-weight: 500;
-			font-size: 36rpx;
-			color: #FFFFFF;
-			line-height: 54rpx;
-			text-align: center;
-			font-style: normal;
-			text-transform: none;
-		}
-	}
+
+    .fahuopop1 {
+      .title {
+        width: 128rpx;
+        height: 40rpx;
+        font-family:
+          Alimama ShuHeiTi,
+          Alimama ShuHeiTi;
+        font-weight: 700;
+        font-size: 32rpx;
+        color: #3d3834;
+        line-height: 44rpx;
+        text-align: left;
+        font-style: normal;
+        text-transform: none;
+      }
+
+      .title1 {
+        width: 160rpx;
+        height: 50rpx;
+      }
+
+      .close {
+        width: 100rpx;
+        height: 100rpx;
+
+        image {
+          width: 50rpx;
+          height: 50rpx;
+        }
+      }
+    }
+
+    .fahuopop3 {
+      font-family:
+        Source Han Sans,
+        Source Han Sans;
+      font-weight: 400;
+      font-size: 28rpx;
+      color: #3d3834;
+      line-height: 37rpx;
+      text-align: right;
+      font-style: normal;
+      text-transform: none;
+      .fahuopop3-1 {
+        width: 690rpx;
+        padding: 0 15rpx;
+        margin: 20rpx auto 50rpx;
+
+        .number {
+          background: #f0ebe4;
+          border-radius: 12rpx 12rpx 12rpx 12rpx;
+          border: 2rpx solid #965538;
+          width: 170rpx;
+          padding: 5rpx;
+          image {
+            width: 44rpx;
+            height: 44rpx;
+          }
+        }
+      }
+
+      .price {
+        font-weight: 500;
+        font-size: 28rpx;
+        // color: #FF6927;
+      }
+    }
+
+    .pay {
+      padding: 0 20rpx;
+      width: 690rpx;
+      margin: 0 auto 20rpx;
+
+      border-radius: 0rpx 0rpx 0rpx 0rpx;
+
+      .pay1 {
+        font-family:
+          Source Han Sans CN,
+          Source Han Sans CN;
+        font-weight: 500;
+        font-size: 28rpx;
+        color: #1f1f1f;
+        margin: 30rpx 0;
+
+        .image1 {
+          width: 40rpx;
+          height: 40rpx;
+          margin-right: 15rpx;
+        }
+        .image2 {
+          width: 30rpx;
+          height: 30rpx;
+        }
+      }
+    }
+
+    .fahuopop4 {
+      padding: 20rpx;
+      width: 690rpx;
+      margin: 30rpx auto;
+      height: 140rpx;
+      background: #fffdfd;
+      box-shadow: 0rpx 2rpx 12rpx 0rpx rgba(255, 230, 176, 0.3);
+      border-radius: 24rpx 24rpx 24rpx 24rpx;
+
+      image {
+        width: 30rpx;
+        height: 30rpx;
+      }
+    }
+
+    .fahuopop2 {
+      padding: 20rpx 20rpx;
+      width: 690rpx;
+      margin: 0rpx auto 30rpx;
+      background: #fffdfd;
+      box-shadow: 0rpx 2rpx 12rpx 0rpx rgba(255, 230, 176, 0.3);
+      border-radius: 24rpx 24rpx 24rpx 24rpx;
+      font-family:
+        Source Han Sans CN,
+        Source Han Sans CN;
+      font-weight: 500;
+      font-size: 30rpx;
+      color: #35302d;
+
+      .tex1 {
+        font-family:
+          Source Han Sans,
+          Source Han Sans;
+        font-weight: 400;
+        font-size: 24rpx;
+        color: #a19f9d;
+        line-height: 34rpx;
+        text-align: right;
+        font-style: normal;
+        text-transform: none;
+
+        text {
+          color: #ff6927;
+        }
+      }
+
+      .list {
+        display: flex;
+
+        .content {
+          width: 172rpx;
+          margin-right: 30rpx;
+          font-weight: 500;
+          font-size: 28rpx;
+          color: #35302d;
+          text-align: center;
+
+          .image1 {
+            width: 172rpx;
+            height: 172rpx;
+            border-radius: 20rpx;
+          }
+
+          .price {
+            width: 100rpx;
+            height: 34rpx;
+            font-family: D-DIN, D-DIN;
+            font-weight: 700;
+            font-size: 22rpx;
+            color: #ff6927;
+            line-height: 30rpx;
+            text-align: left;
+            font-style: normal;
+            text-transform: none;
+          }
+        }
+      }
+    }
+
+    .btn {
+      width: 650rpx;
+      margin: 0 auto;
+      height: 92rpx;
+      background: linear-gradient(90deg, #ffc947 0%, #ff7029 100%);
+      border-radius: 500rpx 500rpx 500rpx 500rpx;
+
+      font-family:
+        Source Han Sans CN,
+        Source Han Sans CN;
+      font-weight: 500;
+      font-size: 36rpx;
+      color: #ffffff;
+      line-height: 54rpx;
+      text-align: center;
+      font-style: normal;
+      text-transform: none;
+    }
+  }
 }

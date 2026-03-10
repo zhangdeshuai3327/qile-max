@@ -72,7 +72,7 @@
 		</view>
 		
 		<view class="f-c-c">
-			<image style="width: 548.24rpx;height: 44rpx;" src="/static/images/xuyuan.png" mode=""></image>
+			<image class="xuyuan-img" src="/static/images/xuyuan.png" mode=""></image>
 		</view>
 		
 		<view class="mt15" style="color: #A19F9D;;text-align: center;font-size: 20rpx;">请选择盒库中闲置的物品作为材料</view>
