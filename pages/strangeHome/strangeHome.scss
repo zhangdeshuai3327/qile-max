@@ -302,60 +302,26 @@
         transition: all 0.3s ease;
         
         
-        .sub-type-card {
+        .sub-type-img {
           width: 128rpx;
           height: 128rpx;
-          background-image: url($indexImg + 'new2.png');
-          box-shadow: 0rpx 4rpx 12rpx 0rpx rgba(231,184,69,0.35);
-          border: 2rpx solid;
-          border-image: linear-gradient(180deg, rgba(255, 255, 255, 0.6000000238418579), rgba(255, 255, 255, 1)) 2 2;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          position: relative;
-          overflow: hidden;
-          transition: all 0.3s ease;
-          border-radius: 24rpx 24rpx 24rpx 24rpx;
-          box-sizing: border-box;
-          
-          &::before {
-            content: '';
-            position: absolute;
-            top: -10rpx;
-            right: -10rpx;
-            width: 60rpx;
-            height: 60rpx;
-            background: rgba(255, 255, 255, 0.3);
-            border-radius: 50%;
-          }
-          
-          .card-content {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            z-index: 1;
-          }
-          .type-item-title {
-            font-family: Alimama FangYuanTi VF, Alimama FangYuanTi VF;
-            font-weight: 700;
-            font-size: 28rpx;
-            line-height: 40rpx;
-            text-align: left;
-            font-style: normal;
-            text-transform: none;
-          }
+          border-radius: 50%;
+        }
+        
+        .type-item-title {
+          font-family: Alimama FangYuanTi VF, Alimama FangYuanTi VF;
+          font-weight: 700;
+          font-size: 28rpx;
+          line-height: 40rpx;
+          text-align: center;
+          font-style: normal;
+          text-transform: none;
+          margin-top: 10rpx;
         }
         
         &.active {
-          .sub-type-card {
-            background: linear-gradient(135deg, #FF8E5B 0%, #FF6B35 100%);
-            box-shadow: 0px 6px 16rpx 0px rgba(255, 142, 91, 0.4);
-            transform: scale(1.05);
-            
-            .type-item-title {
-              color: #FFF;
-            }
+          .type-item-title {
+            color: #FF6B35;
           }
         }
       }
