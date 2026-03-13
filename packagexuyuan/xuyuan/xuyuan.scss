@@ -19,8 +19,8 @@
 	  }
 	
 	.custom-back {
-		position: fixed;
-		top: 95rpx;
+		position: absolute;
+		top: 0rpx;
 		left: 0rpx;
 		z-index: 999;
 		display: flex;

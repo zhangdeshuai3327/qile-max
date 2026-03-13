@@ -66,7 +66,7 @@
 		
 		<view class="indexBottom fixed f-j-c z-5">
 			<view class="fahuo" @click="fahuo">立即发货</view>
-			<view class="moveIn" @click="$refs.tishiPop.open()">移进保险柜</view>
+			<view class="moveIn" @click="$refs.tishiPop.open()">存入保险柜</view>
 		</view>
 		
 		<uni-popup ref="tishiPop" type="bottom">

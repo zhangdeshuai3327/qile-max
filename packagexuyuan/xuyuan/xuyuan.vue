@@ -105,7 +105,7 @@
 			<text>{{ selectList && selectList.length > 0 ? '立即许愿' : '去抽赏' }}</text>
 		</view>
 	
-		<view class="fixed" style="top: 13vh;display: flex;flex-flow: column;right: 0;z-index: 6;">
+		<view class="fixed" style="top: 13vh;display: flex;flex-flow: column;right: 0;z-index: 6; position: absolute;">
 			<view @click="$refs.rulePop.open()" class="fixed-item">
 				<image style="width: 90rpx;height: 44rpx;" src="/static/images/rule.png" mode=""></image>
 			</view>
