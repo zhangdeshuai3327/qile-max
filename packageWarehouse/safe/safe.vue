@@ -187,6 +187,10 @@
 	.container{
 		width: 100%;
 		padding-bottom: 198rpx;
+		background: rgba(255,236,220,0.77);
+		min-height: 100vh;
+		display: flex;
+    	flex-direction: column;
 		.safepop{
 		width: 750rpx;
 		padding-bottom: 46rpx;
@@ -321,31 +325,30 @@
 		
 		.cang-list{
 			width: 100%;
-    min-height: 60vh;
-    margin: 0rpx auto;
-    padding: 14rpx 20rpx;
-		padding-bottom: 60rpx;
-    display: flex;
-    justify-content: flex-start;
-    align-content: flex-start;
-    gap: 14rpx;
-    flex-wrap: wrap;
-    border-radius: 20rpx;
-    background: linear-gradient(180deg, #fff9e8 0%, #f6f6f6 100%);
+			flex: 1;
+			margin: 0rpx auto;
+			padding: 14rpx 20rpx;
+			padding-bottom: 60rpx;
+			display: flex;
+			justify-content: flex-start;
+			align-content: flex-start;
+			gap: 14rpx;
+			flex-wrap: wrap;
+			border-radius: 20rpx;
+			background: #F6F6F6;
 			
 			.cang-item{
 				width: 226rpx;
-      height: 340rpx;
-      background: #ffffff;
-      font-size: 30rpx;
-      border-radius: 16rpx 16rpx 16rpx 16rpx;
-      border: 2rpx solid #ffffff;
-      box-shadow: 0rpx 4rpx 12rpx 0rpx rgba(196, 196, 196, 0.1216);
-      z-index: 10;
-      position: relative;
-			margin-bottom: 40rpx;
-				
-				
+				height: 340rpx;
+				background: #ffffff;
+				font-size: 30rpx;
+				border-radius: 16rpx 16rpx 16rpx 16rpx;
+				border: 2rpx solid #ffffff;
+				box-shadow: 0rpx 4rpx 12rpx 0rpx rgba(196, 196, 196, 0.1216);
+				z-index: 10;
+				position: relative;
+				margin-bottom: 40rpx;
+		
 				.back{
 					width: 56rpx;
 					height: 32rpx;
@@ -415,8 +418,9 @@
 					justify-content: space-between;
 					padding: 0 6rpx;
 					.minus-btn{
-						width: 44rpx;
-						height: 44rpx;
+						position: relative;
+						width: 46rpx;
+						height: 46rpx;
 						background: #FFFFFF;
 						border-radius: 22rpx;
 						display: flex;
@@ -446,8 +450,8 @@
 					}
 					
 					.plus-btn{
-						width: 44rpx;
-						height: 44rpx;
+						width: 46rpx;
+						height: 46rpx;
 						background: #FFFFFF;
 						border-radius: 22rpx;
 						display: flex;
