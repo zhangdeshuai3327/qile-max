@@ -75,7 +75,7 @@
 					</view>
 				</view>
 
-				<view class="gouwupop2 f-c">
+				<view v-if="detail.is_ys != 1" class="gouwupop2 f-c">
 					<view class="gouwupop1-img">
 						<image :src="detail.imgurl" mode=""></image>
 					</view>
@@ -89,13 +89,30 @@
 				</view>
 
 				<view class="gouwupop3">
-					<view class="gouwupop3-1 f-j-c">
-						<view>{{ detail.is_ys == 1 ? '定金金额' : '订单价格' }}</view>
-						<view class="price">￥{{ detail.is_ys == 1 ? Number(detail.deposit * detail.selnum).toFixed(2) : Number(detail.price * detail.selnum).toFixed(2) }}</view>
-					</view>
-					<view v-if="detail.is_ys == 1" class="gouwupop3-1 f-j-c">
-						<view>预估到手</view>
-						<view class="price">￥{{ detail.old_price }}</view>
+					<!-- 预购：优惠明细样式 -->
+					<template v-if="detail.is_ys == 1">
+						<view class="discount-detail">
+							<view class="discount-detail-card">
+								<view class="discount-detail-price">¥{{ detail.old_price }}</view>
+								<view class="discount-detail-label">到手价约</view>
+							</view>
+							<view class="discount-detail-calc">
+								<view class="discount-detail-formula">到手价=¥{{ detail.old_price }}-¥0.00</view>
+								<view class="discount-detail-tags f-j-c">
+									<view class="discount-detail-tag">原价</view>
+									<view class="discount-detail-tag">优惠券</view>
+								</view>
+								<view class="discount-detail-values f-j-c">
+									<view class="discount-detail-val">¥{{ detail.old_price }}</view>
+									<view class="discount-detail-val">¥0.00</view>
+								</view>
+							</view>
+						</view>
+					</template>
+					<!-- 普通：订单价格 -->
+					<view v-else class="gouwupop3-1 f-j-c">
+						<view>订单价格</view>
+						<view class="price">￥{{ Number(detail.price * detail.selnum).toFixed(2) }}</view>
 					</view>
 					<view class="gouwupop3-1 f-j-c">
 						<view>兑换数量</view>
@@ -112,7 +129,7 @@
 				</view>
 
 				<view
-					@click="payImgIndex == 1 ? addshopping() : _A.go('/packageShop/shopDetailPay/shopDetailPay?id=' + detail.id + '&selnum=' + detail.selnum), $refs.gouwuPop.close()"
+					@click="payImgIndex == 1 ? addshopping() : _A.go('/packageShop/shopDetailPay/shopDetailPay?id=' + detail.id + '&selnum=' + detail.selnum + '&is_ys=' + detail.is_ys), $refs.gouwuPop.close()"
 					class="btn f-c-c">
 					确认
 				</view>
