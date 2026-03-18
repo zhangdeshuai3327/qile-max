@@ -433,6 +433,14 @@
 						line-height: 1;
 						text-align: center;
 						flex-shrink: 0;
+						&::after {
+							content: "";
+							position: absolute;
+							top: -16rpx;
+							left: -16rpx;
+							right: -16rpx;
+							bottom: -16rpx;
+						}
 					}
 					
 					.quantity-display{
@@ -450,6 +458,7 @@
 					}
 					
 					.plus-btn{
+						position: relative;
 						width: 46rpx;
 						height: 46rpx;
 						background: #FFFFFF;
@@ -464,6 +473,14 @@
 						line-height: 1;
 						text-align: center;
 						flex-shrink: 0;
+						&::after {
+							content: "";
+							position: absolute;
+							top: -16rpx;
+							left: -16rpx;
+							right: -16rpx;
+							bottom: -16rpx;
+						}
 					}
 				}
 			}
