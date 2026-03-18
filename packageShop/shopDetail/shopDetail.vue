@@ -8,18 +8,39 @@
 
 		<image style="width: 750rpx;" :src="detail.imgurl" mode="widthFix"></image>
 
-		<view class="box1 f-c">
-			<view class="box1-content" style="width: 750rpx;">
+	<view class="box1 f-c">
+		<view class="box1-content" style="width: 750rpx;">
+			<!-- 预售模式 -->
+			<template v-if="detail.is_ys == 1">
+				<view class="ys-price-row f-j-c">
+					<view class="f-c ys-left">
+						<view class="ys-deposit-label">定金</view>
+						<view class="ys-deposit-price">¥{{ detail.deposit }}</view>
+					</view>
+					<view class="ys-tag-wrap f-c">
+						<view class="ys-tag">定金预售</view>
+						<view class="ys-days">距结束{{ detail.expiration_day }}天</view>
+					</view>
+				</view>
+				<view class="ys-full-price f-c">
+					<text class="ys-full-label">预估到手：</text>
+					<text class="ys-full-price-num">¥{{ detail.old_price }}</text>
+					<text class="ys-arrow"> ›</text>
+				</view>
+			</template>
+			<!-- 普通模式 -->
+			<template v-else>
 				<view class="f-j-c">
 					<view class="price">¥ {{ detail.price }}</view>
 				</view>
-				<view class=" title">{{ detail.title }}</view>
-				<view class="f-c box1-desc">
-					<view class="mr20"><text>库存：</text>{{ detail.stock }}</view>
-					<view><text>销量：</text>{{ detail.sales }}</view>
-				</view>
+			</template>
+			<view class="title">{{ detail.title }}</view>
+			<view class="f-c box1-desc">
+				<view class="mr20"><text>库存：</text>{{ detail.stock }}</view>
+				<view><text>月销：</text>{{ detail.sales }}</view>
 			</view>
 		</view>
+	</view>
 
 		
 
@@ -32,7 +53,8 @@
 
 		<view class="fixed fixedbto f-j-c">
 			<view class="btn1 f-c-c" @click="pay(1)">加入购物车</view>
-			<view class="btn f-c-c" @click="pay(0)">立即购买</view>
+			<view v-if="detail.is_ys == 1" class="btn btn-ys f-c-c" @click="pay(0)">支付定金</view>
+			<view v-else class="btn f-c-c" @click="pay(0)">立即购买</view>
 		</view>
 
 		<uni-popup ref="gouwuPop" type="bottom">
@@ -53,7 +75,7 @@
 					</view>
 				</view>
 
-				<view class="gouwupop2 f-c">
+				<view v-if="detail.is_ys != 1" class="gouwupop2 f-c">
 					<view class="gouwupop1-img">
 						<image :src="detail.imgurl" mode=""></image>
 					</view>
@@ -67,7 +89,28 @@
 				</view>
 
 				<view class="gouwupop3">
-					<view class="gouwupop3-1 f-j-c">
+					<!-- 预购：优惠明细样式 -->
+					<template v-if="detail.is_ys == 1">
+						<view class="discount-detail">
+							<view class="discount-detail-card">
+								<view class="discount-detail-price">¥{{ detail.old_price }}</view>
+								<view class="discount-detail-label">到手价约</view>
+							</view>
+							<view class="discount-detail-calc">
+								<view class="discount-detail-formula">到手价=¥{{ detail.old_price }}-¥0.00</view>
+								<view class="discount-detail-tags f-j-c">
+									<view class="discount-detail-tag">原价</view>
+									<view class="discount-detail-tag">优惠券</view>
+								</view>
+								<view class="discount-detail-values f-j-c">
+									<view class="discount-detail-val">¥{{ detail.old_price }}</view>
+									<view class="discount-detail-val">¥0.00</view>
+								</view>
+							</view>
+						</view>
+					</template>
+					<!-- 普通：订单价格 -->
+					<view v-else class="gouwupop3-1 f-j-c">
 						<view>订单价格</view>
 						<view class="price">￥{{ Number(detail.price * detail.selnum).toFixed(2) }}</view>
 					</view>
@@ -86,7 +129,7 @@
 				</view>
 
 				<view
-					@click="payImgIndex == 1 ? addshopping() : _A.go('/packageShop/shopDetailPay/shopDetailPay?id=' + detail.id + '&selnum=' + detail.selnum), $refs.gouwuPop.close()"
+					@click="payImgIndex == 1 ? addshopping() : _A.go('/packageShop/shopDetailPay/shopDetailPay?id=' + detail.id + '&selnum=' + detail.selnum + '&is_ys=' + detail.is_ys), $refs.gouwuPop.close()"
 					class="btn f-c-c">
 					确认
 				</view>
@@ -111,6 +154,7 @@ export default {
 			},
 			success: res => {
 				this.detail = res.product
+				console.log('product_detail',this.detail)
 				this.$set(this.detail, 'selnum', 1)
 			}
 		})

@@ -7,13 +7,13 @@
 		<view class="top1 f-c">
 			<view @click="changeCurrent(1)" class="top1-1" :class="{'act':current == 1}">赏品</view>
 			<view @click="changeCurrent(5)" class="top1-1" :class="{'act':current == 5}">商城</view>
-			<view @click="changeCurrent(6)" class="top1-1" :class="{'act':current == 6}">许愿</view>
+			<view @click="changeCurrent(7)" class="top1-1" :class="{'act':current == 7}">许愿</view>
 		</view>
 		
 		<view class="top2 f-j-c">
-			<view class="tab1 f-c">
+			<view  class="tab1 f-c">
 				<view @click="changeCurrent1(1)" class="tab1-1" :class="{'act':current1 == 1}">待发货</view>
-				<view @click="changeCurrent1(2)" class="tab1-1 ml30" :class="{'act':current1 == 2}">预售款</view>
+				<view v-if="current != 7" @click="changeCurrent1(2)" class="tab1-1 ml30" :class="{'act':current1 == 2}">预售款</view>
 			</view>
 			<view class="top2-right f-c">
 				<view @click="_A.go('packagexuyuan/xuyuan/xuyuan')" class="top2-right1 mr20 f-c-c">

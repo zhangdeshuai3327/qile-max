@@ -8,7 +8,7 @@
 				<view class="tex2">今日累计消费</view>
 			</view>
 			<view class="box1-right">
-				<image class="xiaofei-img" :src="$indexImg('xiaofei.png')" mode="widthFix" ></image>
+				<image class="xiaofei-img" :src="$indexImg('xiaofei.png')" mode="widthFix"></image>
 			</view>
 		</view>
 		

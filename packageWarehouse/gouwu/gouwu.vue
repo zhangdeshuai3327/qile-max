@@ -19,17 +19,33 @@
 			</view>
 			<view v-else  class="item f-c mb20"  :class="{'item-dark': index1 === 1 && item.is_check}" v-for="(item,index) in shopList" :key="index">
 				<image @click="checkIsCheck(item,index)" style="width: 35rpx;height: 35rpx;" class="ml20" :src="$indexImg(item.is_check? 'img/k31.png' : 'img/k30.png')" mode=""></image>
-				<image class="ml20 mr20" style="width: 180rpx;height: 180rpx;" :src="item.imgurl || $indexImg('img/logo.png')" mode=""></image>
+				<image class="ml20 mr20 item-img" style="width: 180rpx;height: 180rpx;" :src="item.imgurl || $indexImg('img/logo.png')" mode=""></image>
 				<view class="item1">
-					<view class="title">{{item.title}}</view>
-					<view class="f-j-c" >
+					<view class="title-wrap">
+						<view v-if="item.is_ys == 1" class="item-ys-tag">预售</view>
+						<view class="title">{{item.title}}</view>
+					</view>
+					<!-- 预售：定金/尾款 + 截止日期 + 数量 -->
+					<template v-if="item.is_ys == 1">
+						<view class="item-ys-price-row">
+							<text class="item-ys-label">定金</text>
+							<text class="item-ys-amount">¥{{ item.deposit || '0.00' }}</text>
+							<text class="item-ys-label ml16">尾款</text>
+							<text class="item-ys-amount">¥{{ item.old_price != null ? item.old_price : (item.price || '0.00') }}</text>
+						</view>
+						<view v-if="item.deposit_deadline" class="item-ys-deadline">{{ item.deposit_deadline }}前支付定金</view>
+						<view class="f-j-c item-ys-row">
+							<view class="number">×{{ item.check_num }}</view>
+						</view>
+					</template>
+					<!-- 现价：单价 + 数量选择器 -->
+					<view v-else class="f-j-c">
 						<view class="money">￥{{item.price}}</view>
-
-						 <view class="box f-j-c">
+						<view class="box f-j-c">
 							<view @click="jian(item,index)" class="f-c">-</view>
 							<view class="f-c-c">{{item.check_num}}</view>
 							<view @click="jia(item,index)" class="f-c">+</view>
-						</view> 
+						</view>
 					</view>
 				</view>
 			</view>
@@ -70,11 +86,23 @@
 				
 				<scroll-view :style="{height:orderDetail.cart.length == 1 ? 'fit-content' : '500rpx'}" scroll-y="true" >
 					<view class="list">
-						<view class="item f-c" v-for="(item,index) in orderDetail.cart">
+						<view class="item f-c pay-item" v-for="(item,index) in orderDetail.cart" :key="index">
 							<image class="ml20 mr20" style="width: 180rpx;height: 180rpx;" :src="item.imgurl || $indexImg('img/logo.png')" mode=""></image>
 							<view class="item1">
-								<view class="title">{{item.title}}</view>
-								<view class="f-j-c" >
+								<view class="title-wrap">
+									<view v-if="item.is_ys == 1" class="item-ys-tag">预售</view>
+									<view class="title">{{item.title}}</view>
+								</view>
+								<template v-if="item.is_ys == 1">
+									<view class="item-ys-price-row">
+										<text class="item-ys-label">定金</text>
+										<text class="item-ys-amount">¥{{ item.deposit || '0.00' }}</text>
+										<text class="item-ys-label ml16">尾款</text>
+										<text class="item-ys-amount">¥{{ item.old_price != null ? item.old_price : (item.price || '0.00') }}</text>
+									</view>
+									<view class="number">x{{item.num}}</view>
+								</template>
+								<view v-else class="f-j-c">
 									<view class="money">￥{{item.price}}</view>
 									<view class="number">x{{item.num}}</view>
 								</view>
@@ -596,8 +624,45 @@
 
 	width: 500rpx;
 	width: 398rpx;
-	height: 164rpx;
+	min-height: 164rpx;
 	border-radius: 0rpx 0rpx 0rpx 0rpx;
+}
+
+/* 预售：标题与标签 */
+.title-wrap{
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 8rpx 0;
+	.title{ flex: 1; min-width: 0; }
+}
+.item-ys-tag{
+	display: inline-block;
+	padding: 2rpx 12rpx;
+	font-size: 22rpx;
+	color: #fff;
+	background: #52c41a;
+	border-radius: 8rpx;
+	line-height: 32rpx;
+	flex-shrink: 0;
+}
+/* 预售：定金/尾款 一行 */
+.item-ys-price-row{
+	margin-top: 8rpx;
+	font-size: 24rpx;
+	line-height: 36rpx;
+	.item-ys-label{ color: #52c41a; }
+	.item-ys-amount{ color: #FF6927; font-weight: 700; margin-left: 4rpx; }
+	.ml16{ margin-left: 16rpx; }
+}
+.item-ys-deadline{
+	margin-top: 4rpx;
+	font-size: 22rpx;
+	color: #A19F9D;
+	line-height: 32rpx;
+}
+.item-ys-row{
+	margin-top: 4rpx;
 }
 // 商品卡片变暗样式（仅编辑模式选中时生效）
 /*.item-dark {

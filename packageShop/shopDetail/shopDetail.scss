@@ -65,6 +65,76 @@
     margin-top: 16rpx;
   }
 
+  // 预售价格区域
+  .ys-price-row {
+    align-items: center;
+    margin-bottom: 10rpx;
+
+    .ys-left {
+      align-items: baseline;
+    }
+
+    .ys-deposit-label {
+      font-size: 22rpx;
+      color: #ff6927;
+      background: rgba(255, 105, 39, 0.12);
+      border-radius: 6rpx;
+      padding: 2rpx 10rpx;
+      margin-right: 10rpx;
+      line-height: 36rpx;
+    }
+
+    .ys-deposit-price {
+      font-family: Source Han Sans CN, Source Han Sans CN;
+      font-weight: 700;
+      font-size: 44rpx;
+      color: #ff6927;
+      line-height: 52rpx;
+    }
+
+    .ys-tag-wrap {
+      flex-direction: column;
+      align-items: flex-end;
+
+      .ys-tag {
+        font-size: 22rpx;
+        color: #52c41a;
+        background: rgba(82, 196, 26, 0.12);
+        border-radius: 6rpx;
+        padding: 2rpx 12rpx;
+        line-height: 34rpx;
+        margin-bottom: 6rpx;
+      }
+
+      .ys-days {
+        font-size: 22rpx;
+        color: #999999;
+      }
+    }
+  }
+
+  .ys-full-price {
+    align-items: center;
+    margin-bottom: 4rpx;
+
+    .ys-full-label {
+      font-size: 24rpx;
+      color: #999999;
+    }
+
+    .ys-full-price-num {
+      font-size: 26rpx;
+      color: #999999;
+      text-decoration: line-through;
+      margin-left: 4rpx;
+    }
+
+    .ys-arrow {
+      font-size: 26rpx;
+      color: #999999;
+    }
+  }
+
   .box1-desc {
     font-family: Source Han Sans, Source Han Sans;
     font-weight: 400;
@@ -232,6 +302,70 @@
       font-weight: 500;
       font-size: 28rpx;
       color: #ff6927;
+    }
+
+    /* 优惠明细样式（图2） */
+    .discount-detail {
+      width: 690rpx;
+      margin: 0 auto 30rpx;
+
+      .discount-detail-card {
+        background: linear-gradient(180deg, #E8F5E9 0%, #FFFFFF 100%);
+        border-radius: 20rpx;
+        padding: 32rpx;
+        margin-bottom: 24rpx;
+        text-align: center;
+
+        .discount-detail-price {
+          font-weight: 700;
+          font-size: 48rpx;
+          color: #333333;
+          line-height: 64rpx;
+        }
+
+        .discount-detail-label {
+          font-size: 24rpx;
+          color: #999999;
+          margin-top: 8rpx;
+        }
+      }
+
+      .discount-detail-calc {
+        background: #F5F5F5;
+        border-radius: 16rpx;
+        padding: 24rpx 28rpx;
+
+        .discount-detail-formula {
+          font-size: 26rpx;
+          color: #333333;
+          margin-bottom: 16rpx;
+        }
+
+        .discount-detail-tags,
+        .discount-detail-values {
+          display: flex;
+          justify-content: space-between;
+          font-size: 24rpx;
+        }
+
+        .discount-detail-tags {
+          margin-bottom: 8rpx;
+          color: #999999;
+
+          .discount-detail-tag {
+            flex: 1;
+            text-align: center;
+          }
+        }
+
+        .discount-detail-values .discount-detail-val {
+          flex: 1;
+          text-align: center;
+          font-size: 26rpx;
+          color: #333333;
+          font-weight: 500;
+        }
+      }
     }
   }
 
