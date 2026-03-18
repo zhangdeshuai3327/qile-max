@@ -1,6 +1,6 @@
 .container{
 	
-	background:url($img1 + 'type-shop-list-bg.png') no-repeat 0 0 / 100% 100%;
+	background:url($img1 + 'type-shop-list-bg.png') no-repeat 0 0 / 100% 100% ;
 	background-attachment: fixed;
 	min-height: 100vh;
 		background-size: contain;
@@ -68,6 +68,8 @@
 	}
 	
 	.list{
+		margin-top: -50rpx;
+		background-color: #F6F6F6;
 		.item{
 			padding: 0 30rpx;
 			padding-top: 60rpx;
@@ -176,7 +178,7 @@
 			height: 92rpx;
 			background: linear-gradient( 90deg, #FFC947 0%, #FF7029 100%);
 			border-radius: 1076rpx 1076rpx 1076rpx 1076rpx;
-			border: 2rpx solid #965538;
+			
 			font-family: Source Han Sans, Source Han Sans;
 			font-weight: 500;
 			font-size: 36rpx;
