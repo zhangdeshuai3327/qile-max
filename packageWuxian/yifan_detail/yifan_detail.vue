@@ -187,8 +187,8 @@
 		<rulePopVue img='img/k78.png' ref="rulePop" />
 		<view class="fixed bottomFixed">
 			<view @click="clickPay(item)" :class="item.css" v-for="(item,index) in bottomNav">
-			<!---<view class="title" :class="index == 0 ? 'mt10' : 'mt10'">{{item.title}}</view>
-				<view class="price">{{Number(item.type * goods.price).toFixed(2)}}</view>-->
+			<view class="title" :class="index == 0 ? 'mt10' : 'mt10'">{{item.title}}</view>
+				<view class="price">{{Number(item.type * goods.price).toFixed(2)}}</view>
 			</view>
 		</view>
 		

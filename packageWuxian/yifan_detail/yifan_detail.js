@@ -5,10 +5,14 @@ export default{
 		return{
 			title:'',
 			bottomNav:[
-				{title:'抽十张',price:'￥19.9',css:'title1',type:10},
-				{title:'抽五张',price:'￥19.9',css:'title2',type:5},
-				{title:'抽三张',price:'￥19.9',css:'title3',type:3},
-				{title:'抽一张',price:'￥19.9',css:'title4',type:1}
+				//{title:'抽十张',price:'￥19.9',css:'title1',type:10},
+				//{title:'抽五张',price:'￥19.9',css:'title2',type:5},
+				//{title:'抽三张',price:'￥19.9',css:'title3',type:3},
+				//{title:'抽一张',price:'￥19.9',css:'title4',type:1},
+				{title:'',price:'￥19.9',css:'title4',type:1},
+				{title:'',price:'￥19.9',css:'title3',type:2},
+				{title:'',price:'￥19.9',css:'title2',type:3},
+				{title:'',price:'￥19.9',css:'title1',type:10}
 			],
 			title:'无限赏',
 			nav:[{id:1,title:'赏品预览'},{id:2,title:'中赏记录'}],
