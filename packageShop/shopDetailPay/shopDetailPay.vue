@@ -14,7 +14,7 @@
 		
 		<!-- 预售提示条 -->
 		<view v-if="is_ys == 1" class="ys-notice f-c">
-			<image class="ys-notice-icon" :src="$indexImg('img/k51.png')" mode=""></image>
+			<image class="ys-notice-icon" src="/static/images/ys.png" mode=""></image>
 			<view class="ys-notice-text">
 				<view class="ys-notice-main">定金不可退！收货地址将在补尾款时填写</view>
 				<view class="ys-notice-sub">尾款提醒</view>
@@ -33,27 +33,14 @@
 						<view>数量:×{{detail.buy_num}}</view>
 						<view class="price">¥ {{result.order_money}}</view>
 					</view>
-					<view v-if="is_ys == 1" class="tex2 mt10">¥{{result.order_money}}</view>
+					<view v-if="is_ys == 1" class="price mt10">¥{{result.order_money}}</view>
 				</view>
 			</view>
 			
-			<!-- 预售：优惠明细样式（图2） -->
-			<view v-if="is_ys == 1" class="discount-detail">
-				<view class="discount-detail-card">
-					<view class="discount-detail-price">¥{{ result.order_money }}</view>
-					<view class="discount-detail-label">到手价约</view>
-				</view>
-				<view class="discount-detail-calc">
-					<view class="discount-detail-formula">到手价=¥{{ originalPrice }}-¥{{ result.coupon_money || 0 }}</view>
-					<view class="discount-detail-tags f-j-c">
-						<view class="discount-detail-tag">原价</view>
-						<view class="discount-detail-tag">优惠券</view>
-					</view>
-					<view class="discount-detail-values f-j-c">
-						<view class="discount-detail-val">¥{{ originalPrice }}</view>
-						<view class="discount-detail-val">¥{{ result.coupon_money || 0 }}</view>
-					</view>
-				</view>
+			<!-- 预售：价格明细 -->
+			<view v-if="is_ys == 1" class="box1-detail f-j-c">
+				<view class="box1-detail-label">价格明细</view>
+				<view class="box1-detail-value">定金¥{{ deposit_price }} 尾款¥{{ tailMoney }}</view>
 			</view>
 			
 			<!-- 预售兑换数量 -->
@@ -150,9 +137,9 @@
 		<view v-if="agreeVisible" class="ys-popup-mask f-c-c">
 			<view class="ys-popup">
 				<view class="ys-popup-clip f-c-c">
-					<image class="clip-icon" :src="$indexImg('img/k51.png')" mode=""></image>
+					<!---<image class="clip-icon" src="$indexImg('img/k51.png')" mode=""></image>-->
 				</view>
-				<view class="ys-popup-title">我已阅读并同意</view>
+				<!--<view class="ys-popup-title">我已阅读并同意</view>-->
 				<view class="ys-popup-content">
 					《预售支付协议&奇乐MAX平台用户服务协议》
 				</view>
@@ -183,16 +170,21 @@
 				is_ys: 0,
 				agreeVisible: false,
 				agreedProtocol: false,
-				buy_num_count: 1
+				buy_num_count: 1,
+				deposit_price: 0
 			}
 		},
 		computed: {
-			// 原价 = 到手价 + 优惠券抵扣
 			originalPrice() {
 				if (!this.result) return '0.00'
 				const order = Number(this.result.order_money) || 0
 				const coupon = Number(this.result.coupon_money) || 0
 				return (order + coupon).toFixed(2)
+			},
+			tailMoney() {
+				if (!this.result) return '0'
+				const total = Number(this.result.order_money) || 0
+				return (total - this.deposit_price).toFixed(0)
 			}
 		},
 		onLoad(option) {
@@ -217,6 +209,7 @@
 			this.buy_num = option.selnum
 			this.is_ys = option.is_ys ? parseInt(option.is_ys) : 0
 			this.buy_num_count = option.selnum ? parseInt(option.selnum) : 1
+			this.deposit_price = option.deposit ? Number(option.deposit) : 0
 			
 			this.$request({
 				url: 'product_order_info',

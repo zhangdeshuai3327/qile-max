@@ -72,34 +72,35 @@
 
     .ys-left {
       align-items: baseline;
+      font-family: D-DIN, D-DIN;
+      font-weight: 700;
+      font-size: 34rpx;
+      color: #1EB317;
+      line-height: 26rpx;
+      text-align: right;
+      font-style: normal;
+      text-transform: none;
+      margin-top: -40rpx;
     }
 
     .ys-deposit-label {
-      font-size: 22rpx;
-      color: #ff6927;
-      background: rgba(255, 105, 39, 0.12);
-      border-radius: 6rpx;
-      padding: 2rpx 10rpx;
-      margin-right: 10rpx;
-      line-height: 36rpx;
+     
     }
 
     .ys-deposit-price {
-      font-family: Source Han Sans CN, Source Han Sans CN;
-      font-weight: 700;
-      font-size: 44rpx;
-      color: #ff6927;
-      line-height: 52rpx;
+      
     }
 
     .ys-tag-wrap {
-      flex-direction: column;
-      align-items: flex-end;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 0rpx;
 
       .ys-tag {
-        font-size: 22rpx;
+        font-size: 40rpx;
         color: #52c41a;
-        background: rgba(82, 196, 26, 0.12);
+        font-family: Source Han Sans, Source Han Sans;
         border-radius: 6rpx;
         padding: 2rpx 12rpx;
         line-height: 34rpx;
@@ -107,8 +108,8 @@
       }
 
       .ys-days {
-        font-size: 22rpx;
-        color: #999999;
+        font-size: 24rpx;
+        color: #52c41a;
       }
     }
   }
@@ -116,23 +117,25 @@
   .ys-full-price {
     align-items: center;
     margin-bottom: 4rpx;
+    margin-top: -40rpx;
 
     .ys-full-label {
       font-size: 24rpx;
-      color: #999999;
-    }
+      color: #A19F9D;
+      }
 
     .ys-full-price-num {
       font-size: 26rpx;
-      color: #999999;
+      color: #A19F9D;
       text-decoration: line-through;
       margin-left: 4rpx;
     }
 
     .ys-arrow {
+      margin-left: 10rpx;
       font-size: 26rpx;
-      color: #999999;
-    }
+      color: #A19F9D;
+    } 
   }
 
   .box1-desc {
@@ -159,9 +162,13 @@
   box-shadow: 0px 2px 4px 0px rgba(221, 214, 243, 0.45);
   border-radius: 8px 8px 8px 8px;
   .title {
-    font-weight: 500;
+    font-family: Source Han Sans, Source Han Sans;
     font-size: 32rpx;
-    color: #232323;
+    color: #3D3834;
+    line-height: 46rpx;
+    text-align: left;
+    font-style: normal;
+    text-transform: none
   }
 }
 
@@ -170,34 +177,35 @@
   bottom: 0;
   width: 100%;
   height: 160rpx;
-  background: #fff;
+  background: #FFFFFF;
+  border-radius: 0rpx 0rpx 0rpx 0rpx;
+  border: 2rpx solid #F4F4F5;
 
   .btn {
-    width: 296rpx;
+    width: 344rpx;
     height: 92rpx;
-    border-radius: 1076rpx 1076rpx 1076rpx 1076rpx;
-    background: #ff6927;
-    font-family: Source Han Sans CN, Source Han Sans CN;
+    background: linear-gradient( 89deg, #E3FFBA 0%, #B9FCBA 100%);
+    border-radius: 884rpx 884rpx 884rpx 884rpx;
+    font-family: Source Han Sans, Source Han Sans;
     font-weight: 500;
     font-size: 36rpx;
-    color: #fff;
-    line-height: 54rpx;
+    color: #3D3834;
+    line-height: 52rpx;
     text-align: center;
     font-style: normal;
     text-transform: none;
   }
 
   .btn1 {
-    width: 344rpx;
+    width: 296rpx;
     height: 92rpx;
-    color: #ff6927;
-    background: #ffdbcb;
+    background: #FFDBCB;
     border-radius: 1076rpx 1076rpx 1076rpx 1076rpx;
-
-    font-family: Source Han Sans CN, Source Han Sans CN;
+    font-family: Source Han Sans, Source Han Sans;
     font-weight: 500;
     font-size: 36rpx;
-    line-height: 54rpx;
+    color: #FF6927;
+    line-height: 52rpx;
     text-align: center;
     font-style: normal;
     text-transform: none;
@@ -308,62 +316,98 @@
     .discount-detail {
       width: 690rpx;
       margin: 0 auto 30rpx;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
 
       .discount-detail-card {
-        background: linear-gradient(180deg, #E8F5E9 0%, #FFFFFF 100%);
-        border-radius: 20rpx;
-        padding: 32rpx;
-        margin-bottom: 24rpx;
-        text-align: center;
+        width: 444rpx;
+        height: 156rpx;
+        background: linear-gradient( 89deg, #E3FFBA 0%, #B9FCBA 100%);
+        border-radius: 24rpx 24rpx 24rpx 24rpx;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-bottom: 60rpx;
 
         .discount-detail-price {
-          font-weight: 700;
-          font-size: 48rpx;
-          color: #333333;
-          line-height: 64rpx;
+          width: 148rpx;
+          font-family: D-DIN, D-DIN;
+          font-weight: 400;
+          font-size: 44rpx;
+          color: #3D3834;
+          line-height: 34rpx;
+          text-align: left;
+          font-style: normal;
+          text-transform: none;
+          margin-top: 38rpx;
         }
 
         .discount-detail-label {
-          font-size: 24rpx;
-          color: #999999;
-          margin-top: 8rpx;
+          font-family: D-DIN, D-DIN;
+          font-weight: 400;
+          font-size: 32rpx;
+          color: #3D3834;
+          line-height: 34rpx;
+          text-align: left;
+          font-style: normal;
+          text-transform: none;
+          margin-top: 15rpx;
         }
       }
 
       .discount-detail-calc {
-        background: #F5F5F5;
-        border-radius: 16rpx;
-        padding: 24rpx 28rpx;
+        width: 654rpx;
+        height: 136rpx;
+        background: #F6F6F6;
+        border-radius: 24rpx;
+        display: flex;
+        align-items: center;
+        justify-content: center;
 
         .discount-detail-formula {
-          font-size: 26rpx;
-          color: #333333;
-          margin-bottom: 16rpx;
-        }
-
-        .discount-detail-tags,
-        .discount-detail-values {
           display: flex;
-          justify-content: space-between;
+          align-items: flex-start;
+        }
+
+        .discount-detail-prefix {
+          font-family: Source Han Sans, Source Han Sans;
+          font-weight: 400;
+          font-size: 32rpx;
+          color: #3D3834;
+          line-height: 46rpx;
+          text-align: left;
+          font-style: normal;
+          text-transform: none;
+        }
+
+        .discount-detail-col {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .discount-detail-val {
+          font-family: Source Han Sans, Source Han Sans;
+          font-weight: 400;
+          font-size: 32rpx;
+          color: #3D3834;
+          line-height: 46rpx;
+          text-align: left;
+          font-style: normal;
+          text-transform: none;
+        }
+
+        .discount-detail-tag {
+          font-family: Source Han Sans, Source Han Sans;
+          font-weight: 400;
           font-size: 24rpx;
-        }
-
-        .discount-detail-tags {
-          margin-bottom: 8rpx;
-          color: #999999;
-
-          .discount-detail-tag {
-            flex: 1;
-            text-align: center;
-          }
-        }
-
-        .discount-detail-values .discount-detail-val {
-          flex: 1;
-          text-align: center;
-          font-size: 26rpx;
-          color: #333333;
-          font-weight: 500;
+          color: #A19F9D;
+          line-height: 34rpx;
+          text-align: left;
+          font-style: normal;
+          text-transform: none;
+          margin-top: 4rpx;
         }
       }
     }

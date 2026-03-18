@@ -138,23 +138,30 @@
 	
 	.ys-notice{
 		width: 690rpx;
-		margin: 20rpx auto;
-		padding: 20rpx 24rpx;
-		background: #FFF7EC;
-		border-radius: 20rpx;
-		
+		height: 134rpx;
+		background: #FFFDFD;
+		box-shadow: 0rpx 2rpx 12rpx 0rpx rgba(255,230,176,0.3);
+		border-radius: 24rpx 24rpx 24rpx 24rpx;
+		margin-left: 30rpx;
+		margin-bottom: 40rpx;
+
 		.ys-notice-icon{
-			width: 48rpx;
-			height: 48rpx;
+			width: 80rpx;
+			height: 80rpx;
 			margin-right: 16rpx;
 			flex-shrink: 0;
+			margin-left: 24rpx;
 		}
 		
 		.ys-notice-main{
-			font-size: 26rpx;
-			color: #FF6927;
+			font-family: Source Han Sans, Source Han Sans;
 			font-weight: 500;
+			font-size: 28rpx;
+			color: #FF5D5D;
 			line-height: 40rpx;
+			text-align: left;
+			font-style: normal;
+			text-transform: none;
 		}
 		
 		.ys-notice-sub{
@@ -165,13 +172,19 @@
 	}
 	
 	.box1-detail{
-		padding: 20rpx 0 0;
+		padding: 30rpx 0 0;
+		margin-top: 10rpx;
 		border-top: 1rpx solid #F3F3F3;
 		
 		.box1-detail-label{
-			font-size: 28rpx;
-			color: #3D3834;
+			font-family: Source Han Sans, Source Han Sans;
 			font-weight: 500;
+			font-size: 32rpx;
+			color: #3D3834;
+			line-height: 40rpx;
+			text-align: left;
+			font-style: normal;
+			text-transform: none;
 		}
 		
 		.box1-detail-value{
@@ -181,23 +194,34 @@
 	}
 	
 	.box1-num{
-		padding: 20rpx 0 0;
+		padding: 30rpx 0 0;
 		
 		.box1-num-label{
-			font-size: 28rpx;
-			color: #3D3834;
+			font-family: Source Han Sans, Source Han Sans;
 			font-weight: 500;
+			font-size: 32rpx;
+			color: #3D3834;
+			line-height: 40rpx;
+			text-align: left;
+			font-style: normal;
+			text-transform: none;
 		}
 		
 		.box1-num-ctrl{
+			background: linear-gradient( 270deg, #FFE8C8 0%, #FFD7C2 100%);
+			border-radius: 682rpx 682rpx 682rpx 682rpx;
+			padding: 6rpx;
+			
 			.num-btn{
 				width: 48rpx;
 				height: 48rpx;
 				border-radius: 50%;
-				background: #FF6927;
+				background: #FFFFFF;
+				border-radius: 44rpx 44rpx 44rpx 44rpx;
 				color: #FFFFFF;
-				font-size: 32rpx;
+				font-size: 44rpx;
 				font-weight: 500;
+				color: #FF6927;
 			}
 			
 			.num-val{
@@ -211,10 +235,10 @@
 	}
 	
 	.box1-total{
-		padding: 20rpx 0 0;
+		padding: 30rpx 0 0;
 		
 		.box1-total-label{
-			font-size: 28rpx;
+			font-size: 32rpx;
 			color: #3D3834;
 			font-weight: 500;
 		}
@@ -234,12 +258,18 @@
 	
 	.charge-btn{
 		margin-left: 12rpx;
-		padding: 4rpx 16rpx;
-		background: linear-gradient(90deg, #FFC947 0%, #FF7029 100%);
-		border-radius: 20rpx;
-		font-size: 22rpx;
+		width: 84rpx;
+		height: 36rpx;
+		background: #FF6927;
+		border-radius: 500rpx 500rpx 500rpx 500rpx;
+		font-family: Source Han Sans, Source Han Sans;
+		font-weight: 500;
+		font-size: 24rpx;
 		color: #FFFFFF;
-		line-height: 36rpx;
+		line-height: 34rpx;
+		text-align: center;
+		font-style: normal;
+		text-transform: none;
 	}
 	
 	.ys-agree{
@@ -280,13 +310,19 @@
 	}
 	
 	.ys-popup{
-		width: 600rpx;
-		background: #FDF5E8;
+		width: 690rpx;
+		height: 548rpx;
+		background-image: url('/static/images/ys-ruler.png');
+		background-size: 100% 100%;
+		background-repeat: no-repeat;
 		border-radius: 24rpx;
 		padding: 0 40rpx 50rpx;
 		position: relative;
 		overflow: visible;
-		border: 4rpx solid #E8C88A;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
 		
 		.ys-popup-clip{
 			position: absolute;
@@ -313,17 +349,17 @@
 		}
 		
 		.ys-popup-content{
-			margin: 40rpx 0 50rpx;
+			margin-top: 160rpx;
 			text-align: center;
 			font-size: 28rpx;
 			color: #3D3834;
 			font-weight: 500;
 			line-height: 48rpx;
+			margin-bottom: 50rpx;
 		}
 		
 		.ys-popup-btns{
 			justify-content: space-between;
-			
 			.ys-popup-btn{
 				width: 240rpx;
 				height: 80rpx;
@@ -334,14 +370,30 @@
 				line-height: 80rpx;
 				
 				&.cancel{
-					border: 2rpx solid #C8A97E;
-					color: #8B6A3E;
-					background: transparent;
+					background: #FEEABE;
+					border-radius: 1076rpx 1076rpx 1076rpx 1076rpx;
+					border: 4rpx solid #C0957D;
+					font-family: Source Han Sans, Source Han Sans;
+					font-size: 28rpx;
+					color:#FEEABE;
+					text-align: center;
+					font-style: normal;
+					text-transform: none;
+					-webkit-text-stroke: 1.1px #C0957D;
+					margin-right: 46rpx;
 				}
 				
 				&.confirm{
-					background: linear-gradient(90deg, #FFC947 0%, #FF7029 100%);
-					color: #FFFFFF;
+					background: #FFE5A7;
+					border-radius: 1076rpx 1076rpx 1076rpx 1076rpx;
+					border: 4rpx solid #965538;
+					font-family: Source Han Sans, Source Han Sans;
+					font-weight: 500;
+					font-size: 28rpx;
+					color: #894B32;
+					text-align: center;
+					font-style: normal;
+					text-transform: none;
 				}
 			}
 		}

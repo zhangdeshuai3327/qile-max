@@ -25,18 +25,18 @@
 						<view v-if="item.is_ys == 1" class="item-ys-tag">预售</view>
 						<view class="title">{{item.title}}</view>
 					</view>
-					<!-- 预售：定金/尾款 + 截止日期 + 数量 -->
+					<!-- 预售：定金/尾款 + 数量 + 截止日期 -->
 					<template v-if="item.is_ys == 1">
 						<view class="item-ys-price-row">
-							<text class="item-ys-label">定金</text>
-							<text class="item-ys-amount">¥{{ item.deposit || '0.00' }}</text>
-							<text class="item-ys-label ml16">尾款</text>
-							<text class="item-ys-amount">¥{{ item.old_price != null ? item.old_price : (item.price || '0.00') }}</text>
-						</view>
-						<view v-if="item.deposit_deadline" class="item-ys-deadline">{{ item.deposit_deadline }}前支付定金</view>
-						<view class="f-j-c item-ys-row">
+							<view class="item-ys-price-left">
+								<text class="item-ys-label">定金</text>
+								<text class="item-ys-amount">¥{{ item.deposit || '0.00' }}</text>
+								<text class="item-ys-label ml16">尾款</text>
+								<text class="item-ys-amount">¥{{ item.old_price != null ? item.old_price : (item.price || '0.00') }}</text>
+							</view>
 							<view class="number">×{{ item.check_num }}</view>
 						</view>
+						<view v-if="item.deposit_deadline" class="item-ys-deadline">{{ item.deposit_deadline }}前支付定金</view>
 					</template>
 					<!-- 现价：单价 + 数量选择器 -->
 					<view v-else class="f-j-c">
@@ -95,12 +95,14 @@
 								</view>
 								<template v-if="item.is_ys == 1">
 									<view class="item-ys-price-row">
-										<text class="item-ys-label">定金</text>
-										<text class="item-ys-amount">¥{{ item.deposit || '0.00' }}</text>
-										<text class="item-ys-label ml16">尾款</text>
-										<text class="item-ys-amount">¥{{ item.old_price != null ? item.old_price : (item.price || '0.00') }}</text>
+										<view class="item-ys-price-left">
+											<text class="item-ys-label">定金</text>
+											<text class="item-ys-amount">¥{{ item.deposit || '0.00' }}</text>
+											<text class="item-ys-label ml16">尾款</text>
+											<text class="item-ys-amount">¥{{ item.old_price != null ? item.old_price : (item.price || '0.00') }}</text>
+										</view>
+										<view class="number">x{{item.num}}</view>
 									</view>
-									<view class="number">x{{item.num}}</view>
 								</template>
 								<view v-else class="f-j-c">
 									<view class="money">￥{{item.price}}</view>
@@ -487,26 +489,40 @@
 							this.shopList.push(...res.list)
 						}
 						
-						this.shopList.forEach(v=>{
-							 // 新增：缓存购物车原始数量（加入时的数量，比如2件）
-							 if(!v.origin_num){
-         						 this.$set(v, 'origin_num', v.num); // 优先取购物车已有数量，无则取库存
-        					}
+						this.shopList.forEach((v, index) => {
+							if(!v.origin_num){
+								this.$set(v, 'origin_num', v.num)
+							}
 							if(!v.check_num){
 								this.$set(v,'check_num',v.origin_num)
 							}
-							
 							if(!v.is_check){
 								this.$set(v,'is_check',false)
 							}
-							// 防止初始数量超过商品总数量
 							if(v.check_num > v.num){
-						this.$set(v, 'check_num', v.num);
-						}
+								this.$set(v, 'check_num', v.num)
+							}
+							
+							this.fetchProductDetail(v, index)
 						})
 						
-						
 						this.mescroll.endBySize(res.list.length, res.count)
+					}
+				})
+			},
+			fetchProductDetail(item, index) {
+				this.$request({
+					url: 'product_detail',
+					data: { product_id: item.product_id },
+					success: res => {
+						const p = res.product
+						if (!p) return
+						const fields = ['is_ys', 'deposit', 'old_price', 'deposit_deadline']
+						fields.forEach(key => {
+							if (p[key] !== undefined) {
+								this.$set(this.shopList[index], key, p[key])
+							}
+						})
 					}
 				})
 			}
@@ -605,7 +621,9 @@
 .item{
 	width: 690rpx;
 	margin: 0 auto;
-	height: 228rpx;
+	min-height: 228rpx;
+	padding: 20rpx 0;
+	box-sizing: border-box;
 	background: #FFFFFF;
 	box-shadow: 0rpx 2rpx 12rpx 0rpx rgba(255,230,176,0.3),
 				0rpx 0rpx 10rpx 0rpx rgba(255, 245, 230, 0.8);
@@ -631,28 +649,41 @@
 /* 预售：标题与标签 */
 .title-wrap{
 	display: flex;
-	align-items: center;
-	flex-wrap: wrap;
-	gap: 8rpx 0;
+	align-items: flex-start;
+	gap: 8rpx;
+	.item-ys-tag{ flex-shrink: 0; margin-top: 6rpx; }
 	.title{ flex: 1; min-width: 0; }
 }
 .item-ys-tag{
-	display: inline-block;
-	padding: 2rpx 12rpx;
-	font-size: 22rpx;
-	color: #fff;
-	background: #52c41a;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0 10rpx;
+	height: 32rpx;
+	background: linear-gradient( 89deg, #E3FFBA 0%, #B9FCBA 100%);
 	border-radius: 8rpx;
+	font-family: PingFang SC, PingFang SC;
+	font-weight: 400;
+	font-size: 20rpx;
+	color: #3D3834;
 	line-height: 32rpx;
-	flex-shrink: 0;
+	text-align: center;
+	white-space: nowrap;
 }
-/* 预售：定金/尾款 一行 */
+/* 预售：定金/尾款 + 数量 一行 */
 .item-ys-price-row{
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
 	margin-top: 8rpx;
 	font-size: 24rpx;
 	line-height: 36rpx;
-	.item-ys-label{ color: #52c41a; }
-	.item-ys-amount{ color: #FF6927; font-weight: 700; margin-left: 4rpx; }
+	.item-ys-price-left{
+		display: flex;
+		align-items: center;
+	}
+	.item-ys-label{ color: #1EB317; }
+	.item-ys-amount{ color: #1EB317; font-weight: 700; margin-left: 4rpx; }
 	.ml16{ margin-left: 16rpx; }
 }
 .item-ys-deadline{

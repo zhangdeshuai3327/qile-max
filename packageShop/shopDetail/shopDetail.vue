@@ -25,7 +25,7 @@
 				<view class="ys-full-price f-c">
 					<text class="ys-full-label">预估到手：</text>
 					<text class="ys-full-price-num">¥{{ detail.old_price }}</text>
-					<text class="ys-arrow"> ›</text>
+					<text class="ys-arrow">＞</text>
 				</view>
 			</template>
 			<!-- 普通模式 -->
@@ -97,14 +97,16 @@
 								<view class="discount-detail-label">到手价约</view>
 							</view>
 							<view class="discount-detail-calc">
-								<view class="discount-detail-formula">到手价=¥{{ detail.old_price }}-¥0.00</view>
-								<view class="discount-detail-tags f-j-c">
-									<view class="discount-detail-tag">原价</view>
-									<view class="discount-detail-tag">优惠券</view>
-								</view>
-								<view class="discount-detail-values f-j-c">
-									<view class="discount-detail-val">¥{{ detail.old_price }}</view>
-									<view class="discount-detail-val">¥0.00</view>
+								<view class="discount-detail-formula">
+									<text class="discount-detail-prefix">到手价 = </text>
+									<view class="discount-detail-col">
+										<text class="discount-detail-val">¥{{ detail.old_price }}</text>
+										<text class="discount-detail-tag">原价</text>
+									</view>
+									<view class="discount-detail-col">
+										<text class="discount-detail-val">-¥0.00</text>
+										<text class="discount-detail-tag">优惠券</text>
+									</view>
 								</view>
 							</view>
 						</view>
@@ -129,7 +131,7 @@
 				</view>
 
 				<view
-					@click="payImgIndex == 1 ? addshopping() : _A.go('/packageShop/shopDetailPay/shopDetailPay?id=' + detail.id + '&selnum=' + detail.selnum + '&is_ys=' + detail.is_ys), $refs.gouwuPop.close()"
+					@click="payImgIndex == 1 ? addshopping() : _A.go('/packageShop/shopDetailPay/shopDetailPay?id=' + detail.id + '&selnum=' + detail.selnum + '&is_ys=' + detail.is_ys + '&deposit=' + (detail.deposit || 0)), $refs.gouwuPop.close()"
 					class="btn f-c-c">
 					确认
 				</view>
