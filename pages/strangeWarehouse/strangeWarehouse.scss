@@ -54,17 +54,23 @@
   .top2 {
     width: 750rpx;
     padding-left: 30rpx;
+    display: flex;
+    justify-items: center;
+    height: 80rpx;
+
+    .top2-right{
+      margin-right: 30rpx;
+    }
     .tab1 {
-      margin-top: 32rpx;
       display: flex;
       align-items: center;
-
+      
       .tab1-1 {
         font-family:
           Source Han Sans,
           Source Han Sans;
         font-weight: 400;
-        font-size: 28rpx;
+        font-size: 24rpx;
         line-height: 40rpx;
         text-align: center;
         color: #3d3834;

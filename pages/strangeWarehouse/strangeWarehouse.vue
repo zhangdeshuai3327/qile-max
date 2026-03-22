@@ -27,10 +27,10 @@
 		
 		<view class="topfixed f-j-c">
 			<view v-if="current1 == 1">
-				已选 <text style="color: #FF8E5B;">{{selectNum}}</text> 个，预计邮费 {{selectNum >= info.free_shipping ? 0 : Number(info.yunfei)}} 元，满{{info.free_shipping}}个包邮。
+				已选 <text style="color: #FF8E5B;">{{selectNum}}</text> 个,预计邮费 {{selectNum >= info.free_shipping ? 0 : Number(info.yunfei)}} 元,满{{info.free_shipping}}个包邮。
 			</view>
 			<view v-else class="topfixed-ys">
-				已选 <text style="color: #FF8E5B;">{{selectNum}}</text> 个，尾款合计 <text style="color: #FF6927;">¥{{tailTotalText}}</text>，预计邮费 {{selectNum >= info.free_shipping ? 0 : Number(info.yunfei)}} 元，满{{info.free_shipping}}个包邮。
+				已选 <text style="color: #FF8E5B;">{{selectNum}}</text> 个,尾款合计 <text style="color: #FF6927;">¥{{tailTotalText}}</text>，预计邮费 {{selectNum >= info.free_shipping ? 0 : Number(info.yunfei)}} 元，满{{info.free_shipping}}个包邮。
 			</view>
 			<view @click="totalCheck" class="f-c">
 				<image :src="$indexImg(total ? 'img/k62.png' : 'img/k19.png')" style="width: 30rpx;height: 30rpx;margin-right: 10rpx;" mode=""></image>全选
