@@ -2,7 +2,7 @@
  * @Author: dreamworks.cnn@gmail.com
  * @Date: 2026-02-04 20:52:06
  * @LastEditors: dreamworks.cnn@gmail.com
- * @LastEditTime: 2026-03-17 23:07:15
+ * @LastEditTime: 2026-03-22 20:44:09
  * @FilePath: /qile/packageShop/shopDetailPay/shopDetailPay.vue
  * @Description: 
  * 
@@ -107,7 +107,8 @@
 			
 			<view @click="is_stone = !is_stone" class="pay1 f-j-c">
 				<view class="f-c">
-					<image class="image1" :src="$indexImg('img/k51.png')" mode=""></image>钻石抵扣￥{{result.use_yue}}(钻石：￥{{yue}})
+					<image class="image1" :src="$indexImg('img/k51.png')" mode=""></image>
+					<text class="charge-text">钻石抵扣￥{{result.use_yue}}(钻石：￥{{yue}})</text>
 					<view v-if="is_ys == 1" class="charge-btn">充值</view>
 				</view>
 				<view class="f-c">
