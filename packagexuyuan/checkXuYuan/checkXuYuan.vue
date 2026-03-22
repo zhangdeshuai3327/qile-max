@@ -27,7 +27,7 @@
       </view>
 
       <view class="title"
-        >已选<text>{{ selectType || 0 }}</text> 种
+        >已选 <text>{{ selectType || 0 }}</text> 种
         <text>{{ selectNum || 0 }}</text> 个</view
       >
 
@@ -61,7 +61,7 @@
           <view class="omit price mt10">
             ￥{{ Number(item.out_money).toFixed(2) }}
           </view>
-          <view class="bottom-box absolute f-j-c">
+          <view class="bottom-box f-j-c">
             <view @click="jian(item, index)" class="minus-btn">-</view>
             <view class="quantity-display">{{ item.buy_num }}</view>
             <view @click="jia(item, index)" class="plus-btn">+</view>
