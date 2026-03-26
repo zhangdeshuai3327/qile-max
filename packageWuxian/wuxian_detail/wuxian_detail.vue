@@ -191,7 +191,7 @@
 			</view>
 		</mescroll-body>
 		
-		<mFuli></mFuli>
+		<mFuli v-if="!aniStar"></mFuli>
 		<PayPop @paySuccress="paySuccress" :goods_id="draw_id" title='无限赏' order='infinite_order_info' pay='infinite_order_add' ref="payPop"></PayPop>
 		<prizeAnimate @videoEnd="videoEnd" ref="prizeRef" :isMuted="isMuted" />
 		<view class="fixed bottomFixed">
@@ -453,7 +453,7 @@
 		width: 100vw;
 		height: 100vh;
 		background-color: rgba(0, 0, 0, 0.6);
-		z-index: 100;
+		z-index: 999;
 		transform: translate3d(0, 0, 0);
 	
 		.icon-b_94 {
