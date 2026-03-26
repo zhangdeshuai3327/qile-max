@@ -320,6 +320,7 @@
 				color: #FFFFFF;
 				line-height: 88rpx;
 				text-align: center;
+				margin-bottom: 60rpx;
 			}
 		}
 		

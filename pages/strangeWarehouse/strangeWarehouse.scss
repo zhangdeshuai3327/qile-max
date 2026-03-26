@@ -54,17 +54,23 @@
   .top2 {
     width: 750rpx;
     padding-left: 30rpx;
+    display: flex;
+    justify-items: center;
+    height: 80rpx;
+
+    .top2-right{
+      margin-right: 30rpx;
+    }
     .tab1 {
-      margin-top: 32rpx;
       display: flex;
       align-items: center;
-
+      
       .tab1-1 {
         font-family:
           Source Han Sans,
           Source Han Sans;
         font-weight: 400;
-        font-size: 28rpx;
+        font-size: 24rpx;
         line-height: 40rpx;
         text-align: center;
         color: #3d3834;
@@ -126,7 +132,8 @@
 
     .cang-item {
       width: 226rpx;
-      height: 340rpx;
+      min-height: 340rpx;
+      height: auto;
       background: #ffffff;
       font-size: 30rpx;
       border-radius: 16rpx 16rpx 16rpx 16rpx;
@@ -281,6 +288,76 @@
           }
         }
       }
+
+      &--ys {
+        min-height: 400rpx;
+        padding-bottom: 8rpx;
+
+        .cang-title {
+          font-size: 24rpx;
+          line-height: 32rpx;
+          max-height: 64rpx;
+        }
+      }
+
+      .ys-badge {
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 4;
+        padding: 4rpx 12rpx;
+        background: linear-gradient(90deg, #ff6927 0%, #ffb347 100%);
+        border-radius: 16rpx 0 16rpx 0;
+        font-size: 20rpx;
+        color: #ffffff;
+        line-height: 28rpx;
+      }
+
+      .ys-money {
+        margin-top: 6rpx;
+        width: 100%;
+        padding: 0 8rpx;
+        box-sizing: border-box;
+
+        &-row {
+          font-size: 22rpx;
+          color: #3d3834;
+          line-height: 32rpx;
+        }
+      }
+    }
+  }
+
+  .topfixed-ys {
+    flex: 1;
+    padding-right: 8rpx;
+    line-height: 34rpx;
+  }
+
+  .weikuan-pop {
+    .weikuan-price {
+      padding: 0 30rpx;
+    }
+
+    .ys-agree-bar {
+      padding: 10rpx 40rpx 24rpx;
+      font-size: 24rpx;
+      color: #3d3834;
+    }
+
+    .ys-agree-text {
+      flex: 1;
+      line-height: 36rpx;
+    }
+
+    .weikuan-charge {
+      flex-shrink: 0;
+      padding: 4rpx 20rpx;
+      margin-left: 12rpx;
+      font-size: 22rpx;
+      color: #ff6927;
+      border: 2rpx solid #ff6927;
+      border-radius: 24rpx;
     }
   }
 

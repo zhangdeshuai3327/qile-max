@@ -1,17 +1,16 @@
 .container{
 	//background:url($img1 + 'img/k1_1.png') no-repeat 0 0 / 100% auto,#2F2013;
 	// background-attachment: fixed;
-	
+	background: none;
 	min-height: 100vh;
 	
 	.search{
 		padding: 0 5rpx;
 		width: 690rpx;
-		margin: 0 auto;
+		margin: 20rpx auto 0;
 		height: 76rpx;
 		background: rgba(255,252,248,0.9);
 		border-radius: 1452rpx 1452rpx 1452rpx 1452rpx;
-		border: 2rpx solid #965538;
 		
 		.btn{
 			width: 146rpx;
@@ -32,7 +31,7 @@
 		font-family: Source Han Sans CN, Source Han Sans CN;
 		font-weight: 400;
 		font-size: 28rpx;
-		color: #D9D9D9;
+		color: #A19F9D;
 		
 		text{
 			color: #FF8E5B;
@@ -40,10 +39,11 @@
 	}
 	
 	.cang-list{
-		width: 690rpx;
+		width: 100%;
 		margin: 40rpx auto;
+		padding: 0 10rpx;
 		display: flex;
-		// justify-content: space-between;
+		justify-content: space-evenly;
 		flex-wrap: wrap;
 		background: linear-gradient( 180deg, #FFF9E8 0%, #F6F6F6 100%);
 		
@@ -57,7 +57,7 @@
 				box-shadow: 0rpx 4rpx 12rpx 0rpx rgba(196, 196, 196, 0.1216);
 				z-index: 10;
 				position: relative;
-			
+				// margin-right: 14rpx;
 			.image3{
 				width: 70rpx;
 				height: 40rpx;
@@ -192,7 +192,7 @@
 		background: #F0EBE4;
 		border-radius: 32rpx 32rpx 0rpx 0rpx;
 		bottom: 0;
-		z-index: 7;
+		z-index: 111;
 		
 		.btn{
 			width: 224rpx;

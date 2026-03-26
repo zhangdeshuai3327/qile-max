@@ -48,7 +48,7 @@
 							<view class="item_chosen_price">￥{{item.price}}</view>					
 							<view class="item_stock">商品限量：<text>{{item.stock}}</text></view>
 						</view>
-						<view class="item_title omit2 t-c">{{item.title}}</view>
+						<view class="item_title t-c">{{item.title}}</view>
 					</view>
 				</swiper-item>
 			</template>

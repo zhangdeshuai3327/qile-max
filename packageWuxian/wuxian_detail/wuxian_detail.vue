@@ -453,7 +453,7 @@
 		width: 100vw;
 		height: 100vh;
 		background-color: rgba(0, 0, 0, 0.6);
-		z-index: 9;
+		z-index: 100;
 		transform: translate3d(0, 0, 0);
 	
 		.icon-b_94 {

@@ -931,8 +931,8 @@
 			padding: 5rpx 0 15rpx;
 			width: 164rpx;
 			height: 92rpx;
-			background: url('/static/images/wx10.png') no-repeat 0 0 / 100% 100%;
-			margin-bottom: 30rpx;
+			background:url($img1 + 'wx10.png') no-repeat 0 0 / 100% 100%;
+			margin-bottom: 36rpx;
 			margin-left: 18rpx;
 			
 		}
@@ -940,14 +940,14 @@
 			padding: 5rpx 0 15rpx;
 			width: 164rpx;
 			height: 84rpx;
-			background: url('/static/images/wx5.png') no-repeat 0 0 / 100% 100%;
+			background:url($img1 + 'wx5.png') no-repeat 0 0 / 100% 100%;
 			margin-bottom: 30rpx;
 		}
 		.title3{
 			padding: 5rpx 0 15rpx;
 			width: 164rpx;
 			height: 84rpx;
-			background: url('/static/images/wx3.png') no-repeat 0 0 / 100% 100%;
+			background:url($img1 + 'wx3.png') no-repeat 0 0 / 100% 100%;
 			margin-bottom: 30rpx;
 			margin-left: 8rpx;
 		}
@@ -955,7 +955,7 @@
 			padding: 5rpx 0 15rpx;
 			width: 164rpx;
 			height: 84rpx;
-			background: url('/static/images/wx1.png') no-repeat 0 0 / 100% 100%;
+			background:url($img1 + 'wx1.png') no-repeat 0 0 / 100% 100%;
 			margin-bottom: 30rpx;
 			margin-right: 15rpx;
 		}
@@ -963,11 +963,14 @@
 		.title{
 			font-size: 30rpx;
 			font-weight: 600;
+			color: rgba(0,0,0,0);
 		}
 		
 		.price{
 			font-size: 25rpx;
 			font-weight: 600;
+			color:#fff;
+			margin-top: -2rpx;
 		}
 	}
 	

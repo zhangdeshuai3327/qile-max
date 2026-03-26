@@ -60,6 +60,9 @@
 				width: 30rpx;
 				height: 30rpx;
 			}
+			.charge-text{
+				font-size: 12px;
+			}
 		}
 	}
 	
@@ -162,6 +165,7 @@
 			text-align: left;
 			font-style: normal;
 			text-transform: none;
+			margin-bottom: 10rpx;
 		}
 		
 		.ys-notice-sub{
@@ -215,6 +219,7 @@
 			.num-btn{
 				width: 48rpx;
 				height: 48rpx;
+				line-height: 10rpx;
 				border-radius: 50%;
 				background: #FFFFFF;
 				border-radius: 44rpx 44rpx 44rpx 44rpx;
@@ -222,6 +227,7 @@
 				font-size: 44rpx;
 				font-weight: 500;
 				color: #FF6927;
+				
 			}
 			
 			.num-val{
@@ -273,8 +279,14 @@
 	}
 	
 	.ys-agree{
-		width: 690rpx;
-		margin: 0 auto 160rpx;
+		width: 100%;
+		display: flex;
+		justify-content: center;
+		margin: 0 auto;
+		bottom: 160rpx;
+		left: 50%;
+		transform: translate(-50%);
+		position: fixed;
 		
 		.agree-radio{
 			width: 32rpx;

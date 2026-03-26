@@ -1,13 +1,14 @@
 .container{
 	
-	background:url($img1 + 'type-shop-list-bg.png') no-repeat 0 0 / 100% 100% ;
+	background:url($img1 + 'type-shop-list-bg2.png') no-repeat 0 0 / 100% 100% ;
 	background-attachment: fixed;
 	min-height: 100vh;
 		background-size: contain;
 	.box1{
 		width: 690rpx;
-		margin: 20rpx auto 0;
-		padding: 30rpx;
+		margin: 0rpx auto 0;
+		padding: 20rpx;
+		padding-bottom: 40rpx;
 		display: flex;
 		flex-direction: row;
 		justify-content: space-between;
@@ -68,7 +69,7 @@
 	}
 	
 	.list{
-		margin-top: -50rpx;
+		margin-top: -85rpx;
 		background-color: #F6F6F6;
 		.item{
 			padding: 0 30rpx;
@@ -157,6 +158,12 @@
 						text-align: center;
 						font-style: normal;
 						text-transform: none;
+						overflow: hidden;
+						text-overflow: ellipsis;
+						display: -webkit-box;
+						-webkit-line-clamp: 2;
+						line-clamp: 2;
+						-webkit-box-orient: vertical;
 					}
 				}
 			}

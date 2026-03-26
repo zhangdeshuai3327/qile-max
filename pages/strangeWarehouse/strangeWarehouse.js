@@ -5,6 +5,8 @@ export default {
 			current1:1,
 			list:[],
 			fahuoResult:'',
+			weikuanResult: '',
+			agreeWeikuan: false,
 			total:false,
 			payType:1,
 			is_stone:true,
@@ -37,9 +39,186 @@ export default {
 		},
 		selectedGoods(){
 			return this.list.filter(v => v.buy_num > 0)
+		},
+		tailTotal() {
+			let t = 0
+			this.list.forEach(v => {
+				t += this.ysTail(v) * Number(v.buy_num || 0)
+			})
+			return t
+		},
+		tailTotalText() {
+			return this.tailTotal.toFixed(2)
+		},
+		weikuanTailDisplay() {
+			if (!this.weikuanResult || !this.weikuanResult.result) return this.tailTotalText
+			const r = this.weikuanResult.result
+			if (r.tail_money != null && r.tail_money !== '') return Number(r.tail_money).toFixed(2)
+			if (r.balance_money != null && r.balance_money !== '') return Number(r.balance_money).toFixed(2)
+			return this.tailTotalText
+		},
+		weikuanTotalDisplay() {
+			const yf = this.selectNum >= (this.info && this.info.free_shipping ? this.info.free_shipping : 0)
+				? 0
+				: Number((this.info && this.info.yunfei) || 0)
+			if (!this.weikuanResult || !this.weikuanResult.result) {
+				return (this.tailTotal + yf).toFixed(2)
+			}
+			const r = this.weikuanResult.result
+			if (r.pay_money != null && r.pay_money !== '') return Number(r.pay_money).toFixed(2)
+			if (r.total_money != null && r.total_money !== '') return Number(r.total_money).toFixed(2)
+			if (r.total != null && r.total !== '') return Number(r.total).toFixed(2)
+			return (this.tailTotal + yf).toFixed(2)
+		},
+		weikuanUseYue() {
+			if (this.weikuanResult && this.weikuanResult.result && this.weikuanResult.result.use_yue != null) {
+				return this.weikuanResult.result.use_yue
+			}
+			return '0'
 		}
 		},
 		methods: {
+			ysTail(item) {
+				if (item == null) return 0
+				if (item.old_price != null && item.old_price !== '') return Number(item.old_price)
+				if (item.tail_money != null && item.tail_money !== '') return Number(item.tail_money)
+				if (item.weikuan_money != null && item.weikuan_money !== '') return Number(item.weikuan_money)
+				if (item.balance_money != null && item.balance_money !== '') return Number(item.balance_money)
+				return 0
+			},
+			ysDeposit(item) {
+				if (item == null) return 0
+				if (item.deposit != null && item.deposit !== '') return Number(item.deposit)
+				if (item.paid_deposit != null && item.paid_deposit !== '') return Number(item.paid_deposit)
+				return 0
+			},
+			ysDepositText(item) {
+				return this.ysDeposit(item).toFixed(2)
+			},
+			ysTailText(item) {
+				return this.ysTail(item).toFixed(2)
+			},
+			canPayTail(item) {
+				if (item.can_pay_weikuan === 0) return false
+				if (item.can_pay_weikuan === 1) return true
+				if (item.can_pay_balance === 0) return false
+				if (item.can_pay_balance === 1) return true
+				const st = item.weikuan_status != null ? Number(item.weikuan_status) : null
+				if (st === 0) return false
+				if (st === 1) return true
+				const ts = item.balance_start_time || item.weikuan_start_time || item.tail_pay_time
+				if (ts) {
+					const t = new Date(String(ts).replace(/-/g, '/')).getTime()
+					if (!isNaN(t)) return t <= Date.now()
+				}
+				return true
+			},
+			payBalance() {
+				if (this.current1 !== 2) return
+				const arr = []
+				let blocked = false
+				this.list.forEach(v => {
+					if (v.buy_num > 0) {
+						if (!this.canPayTail(v)) blocked = true
+						arr.push({ goodslist_id: v.goodslist_id, number: v.buy_num, type: v.type })
+					}
+				})
+				if (arr.length === 0) {
+					this._A.toast('请选择商品')
+					return
+				}
+				if (blocked) {
+					uni.showToast({
+						title: '选择商品暂未到达可支付尾款日期',
+						icon: 'none'
+					})
+					return
+				}
+				this.agreeWeikuan = false
+				this.$request({
+					url: 'send_info2',
+					data: {
+						address_id: this.address_id,
+						recovery_info: JSON.stringify(arr),
+						type: this.current,
+						pay_type: this.payType,
+						is_yue: this.is_stone ? 1 : 0,
+						tail_pay: 1
+					},
+					success: res => {
+						this.weikuanResult = res
+						this.$refs.weikuanPop.open()
+					}
+				})
+			},
+			swichPayWeikuan(i) {
+				this.payType = i
+				this.refreshWeikuanQuote()
+			},
+			toggleStoneWeikuan() {
+				this.is_stone = !this.is_stone
+				this.refreshWeikuanQuote()
+			},
+			refreshWeikuanQuote() {
+				const arr = []
+				this.list.forEach(v => {
+					if (v.buy_num > 0) {
+						arr.push({ goodslist_id: v.goodslist_id, number: v.buy_num, type: v.type })
+					}
+				})
+				if (arr.length === 0) return
+				this.$request({
+					url: 'send_info2',
+					data: {
+						address_id: this.address_id,
+						recovery_info: JSON.stringify(arr),
+						type: this.current,
+						pay_type: this.payType,
+						is_yue: this.is_stone ? 1 : 0,
+						tail_pay: 1
+					},
+					success: res => {
+						this.weikuanResult = res
+					}
+				})
+			},
+			confirmWeikuanPay() {
+				if (!this.agreeWeikuan) {
+					this._A.toast('请先阅读并同意预售相关协议')
+					return
+				}
+				const arr = []
+				this.list.forEach(v => {
+					if (v.buy_num > 0) {
+						arr.push({ goodslist_id: v.goodslist_id, number: v.buy_num, type: v.type })
+					}
+				})
+				const aid = this.weikuanResult && this.weikuanResult.address && this.weikuanResult.address.id
+					? this.weikuanResult.address.id
+					: ''
+				this.$request({
+					url: 'send_add2',
+					data: {
+						recovery_info: JSON.stringify(arr),
+						type: this.current,
+						address_id: aid,
+						pay_type: this.payType,
+						is_yue: this.is_stone ? 1 : 0,
+						tail_pay: 1
+					},
+					success: () => {
+						uni.showToast({
+							icon: 'none',
+							title: '支付成功'
+						})
+						this.$refs.weikuanPop.close()
+						this.weikuanResult = ''
+						this.agreeWeikuan = false
+						this.list = []
+						this.mescroll.resetUpScroll(true)
+					}
+				})
+			},
 			checkAddress(){
 				let that = this
 				uni.navigateTo({
@@ -76,6 +255,7 @@ export default {
 			},
 			changeCurrent1(i){
 				this.list = []
+				this.weikuanResult = ''
 				this.current1 = i
 				this.mescroll.resetUpScroll(true)
 			},

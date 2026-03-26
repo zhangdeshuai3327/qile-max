@@ -122,6 +122,8 @@
 			display: flex;
 			align-items: center;
 			justify-content: center;
+			position: relative;
+			z-index: 11;
 
 			.tab1-1{
 				display: flex;
@@ -130,12 +132,15 @@
 				line-height: 1;
 				min-height: 42rpx;
 				transform: translateY(-20rpx);
+				padding: 0 10rpx;
+				width: auto;
+				min-width: 90rpx;
+				line-height: 42rpx;
 			}
 
 			.act{
-				color: #FFFFFF;
 				position: relative;
-				width: 96rpx;
+				width: auto;
 				height: 42rpx;
 				background: linear-gradient( 270deg, #FFD54B 0%, #FF6927 100%);
 				border-radius: 1182rpx 1182rpx 1182rpx 1182rpx;
@@ -492,6 +497,7 @@
 		.item_title {
 			position: relative;
 			width: 100%;
+			min-width: 0;
 			padding: 12rpx 30rpx;
 			margin: 0 auto;
 			background: linear-gradient(270deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.5) 49.38%, rgba(255,255,255,0) 100%);
@@ -504,9 +510,9 @@
 			text-align: center;
 			font-style: normal;
 			text-transform: none;
-			display: flex;
-			align-items: center;
-			justify-content: center;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			white-space: nowrap;
 			box-sizing: border-box;
 
 			&::before {
