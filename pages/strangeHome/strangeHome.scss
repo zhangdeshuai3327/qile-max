@@ -305,6 +305,9 @@
         .sub-type-img {
           width: 128rpx;
           height: 128rpx;
+          border-radius: 20rpx;
+          overflow: hidden;
+          transform: translateZ(0);
         }
         
         .type-item-title {

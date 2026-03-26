@@ -321,7 +321,7 @@
 					
 					<view @click="is_stone = !is_stone" class="pay1 f-j-c">
 						<view class="f-c">
-							<image class="image1" :src="$indexImg('img/k51.png')" mode=""></image>钻石抵扣￥{{fahuoResult.result.use_yue}}(钻石：￥{{yue}})
+							<image class="image1" :src="$indexImg('img/k51.png')" mode=""></image>钻石抵扣￥{{fahuoResult.result.use_yue}}(钻石：{{yue}})
 						</view>
 						<view class="f-c">
 							<image class="image2" :src="$indexImg(is_stone ? 'img/k62.png' : 'img/k19.png')" mode=""></image>
