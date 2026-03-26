@@ -197,7 +197,7 @@
 		<view class="fixed bottomFixed">
 			<view @click="clickPay(item)" :class="item.css" v-for="(item,index) in bottomNav">
 				<view class="title">{{item.title}}</view>
-				<view class="price">￥{{Number(item.type * goods.price).toFixed(2)}}</view>
+				<view class="price" style="color: #FFFFFF;margin-top:3rpx;">￥{{Number(item.type * goods.price).toFixed(2)}}</view>
 			</view>
 		</view>
 		
