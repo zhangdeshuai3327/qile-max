@@ -292,7 +292,9 @@ export default {
 					}
 				})
 			},
-			jian(item,i){
+			jian(i){
+				const item = this.list[i]
+				if (!item) return
 				
 				if(item.is_lock == 1){
 					uni.showToast({
@@ -310,7 +312,9 @@ export default {
 					this.$set(this.list[i],'buy_num',item.buy_num)
 				}
 			},
-			jia(item,i){
+			jia(i){
+				const item = this.list[i]
+				if (!item) return
 				
 				if(item.is_lock == 1){
 					this._A.toast('不能选择保险柜商品')

@@ -66,9 +66,9 @@
 						</view>
 					</template>
 					<view class="bottom-box f-j-c">
-						<view @click="jian(item,index)" class="minus-btn">-</view>
+						<view @click="jian(index)" class="minus-btn">-</view>
 						<view class="quantity-display">{{item.buy_num}}</view>
-						<view @click="jia(item,index)" class="plus-btn">+</view>
+						<view @click="jia(index)" class="plus-btn">+</view>
 					</view>
 				</view>
 			</view>
