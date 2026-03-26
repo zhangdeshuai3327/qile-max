@@ -131,7 +131,7 @@
 				</view>
 
 				<view
-					@click="payImgIndex == 1 ? addshopping() : _A.go('/packageShop/shopDetailPay/shopDetailPay?id=' + detail.id + '&selnum=' + detail.selnum + '&is_ys=' + detail.is_ys + '&deposit=' + (detail.deposit || 0)), $refs.gouwuPop.close()"
+					@click="payImgIndex == 1 ? addshopping() : _A.go('/packageShop/shopDetailPay/shopDetailPay?id=' + detail.id + '&selnum=' + detail.selnum + '&is_ys=' + detail.is_ys), $refs.gouwuPop.close()"
 					class="btn f-c-c">
 					确认
 				</view>

@@ -534,18 +534,11 @@
     border-radius: 40rpx 40rpx 0rpx 0rpx;
     border: 4rpx solid #ffe8c8;
 
-    /*.top2{
-			width: 148rpx;
-			height: 40rpx;
-			font-family: Alimama ShuHeiTi, Alimama ShuHeiTi;
-			font-weight: 700;
-			font-size: 32rpx;
-			color: #3D3834;
-			line-height: 44rpx;
-			text-align: left;
-			font-style: normal;
-			text-transform: none;
-		}*/
+    .top2 {
+      height: 0;
+      padding: 0;
+      overflow: hidden;
+    }
 
     .fahuopop1 {
       .title {

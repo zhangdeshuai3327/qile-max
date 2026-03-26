@@ -292,11 +292,11 @@ export default {
 					}
 				})
 			},
-			jian(i){
-				const item = this.list[i]
-				if (!item) return
-				
-				if(item.is_lock == 1){
+		jian(item,i){
+			let target = this.list[i]
+			if(!target) return;
+			
+			if(target.is_lock == 1){
 					uni.showToast({
 					  title: '不能选择保险柜商品',
 					  icon: 'none',
@@ -305,27 +305,25 @@ export default {
 					return;
 				}
 				
-				if(item.buy_num == 0){
+				if(target.buy_num == 0){
 					return
 				}else{
-					item.buy_num = item.buy_num - 1
-					this.$set(this.list[i],'buy_num',item.buy_num)
+					this.$set(this.list[i],'buy_num',target.buy_num - 1)
 				}
 			},
-			jia(i){
-				const item = this.list[i]
-				if (!item) return
-				
-				if(item.is_lock == 1){
+		jia(item,i){
+			let target = this.list[i]
+			if(!target) return;
+			
+			if(target.is_lock == 1){
 					this._A.toast('不能选择保险柜商品')
 					return;
 				}
 				
-				if(item.buy_num == item.count){
+				if(target.buy_num == target.count){
 					return
 				}else{
-					item.buy_num = item.buy_num + 1
-					this.$set(this.list[i],'buy_num',item.buy_num)
+					this.$set(this.list[i],'buy_num',target.buy_num + 1)
 				}
 			},
 			fahuo(){

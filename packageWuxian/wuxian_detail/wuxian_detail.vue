@@ -191,13 +191,13 @@
 			</view>
 		</mescroll-body>
 		
-		<mFuli></mFuli>
+		<mFuli v-if="!aniStar"></mFuli>
 		<PayPop @paySuccress="paySuccress" :goods_id="draw_id" title='无限赏' order='infinite_order_info' pay='infinite_order_add' ref="payPop"></PayPop>
 		<prizeAnimate @videoEnd="videoEnd" ref="prizeRef" :isMuted="isMuted" />
 		<view class="fixed bottomFixed">
 			<view @click="clickPay(item)" :class="item.css" v-for="(item,index) in bottomNav">
 				<view class="title">{{item.title}}</view>
-				<view class="price">￥{{Number(item.type * goods.price).toFixed(2)}}</view>
+				<view class="price" style="color: #FFFFFF;margin-top:3rpx;">￥{{Number(item.type * goods.price).toFixed(2)}}</view>
 			</view>
 		</view>
 		
@@ -453,7 +453,7 @@
 		width: 100vw;
 		height: 100vh;
 		background-color: rgba(0, 0, 0, 0.6);
-		z-index: 100;
+		z-index: 999;
 		transform: translate3d(0, 0, 0);
 	
 		.icon-b_94 {

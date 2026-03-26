@@ -497,11 +497,13 @@
 		
 		.title1{
 			padding: 5rpx 0 15rpx;
+			padding-right: 0rpx;
 			width: 167.67rpx;
 			height: 108.17rpx;
 			background: url('/static/images/yfall.png') no-repeat 0 0 / 100% 100%;
 			//color: #A20808;
-			
+			position: absolute;
+			right: 0;
 		}
 		.title2{
 			padding: 5rpx 0 15rpx;
@@ -509,6 +511,7 @@
 			height: 68.9rpx;
 			background: url('/static/images/yf3.png') no-repeat 0 0 / 100% 100%;
 			//color: #985000;
+			margin-right: 145rpx;
 		}
 		.title3{
 			padding: 5rpx 0 15rpx;
@@ -516,6 +519,7 @@
 			height: 68.9rpx;
 			background: url('/static/images/yf2.png') no-repeat 0 0 / 100% 100%;
 			//color: #AF1B97;
+			
 		}
 		.title4{
 			padding: 5rpx 0 15rpx;
@@ -523,6 +527,7 @@
 			height: 68.9rpx;
 			background: url('/static/images/yf1.png') no-repeat 0 0 / 100% 100%;
 			//color: #005C96;
+			
 		}
 		.title1, .title2, .title3, .title4 {
 			display: flex;
