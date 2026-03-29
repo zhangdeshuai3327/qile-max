@@ -107,7 +107,7 @@
 								<view>
 									<image class="image1" :src="item.imgurl" mode=""></image>
 								</view>
-								<view style="color: #000000;">{{item.title}}</view>
+								<view class="omit goods-card-title" style="color: #000000;">{{item.title}}</view>
 								<view class="price">¥{{Number(item.price).toFixed(2)}}</view>
 							</view>
 						</view>
@@ -139,13 +139,13 @@
 					</view>
 					<scroll-view scroll-x="true" style="width: 650rpx;">
 						<view class="list">
-							<view v-for="(item, widx) in selectedGoods" :key="'wk-' + item.goodslist_id + '-' + widx" class="content relative">
-								<view class="absolute w100" style="background: rgba(0,0,0,0.3);top: 140rpx;border-radius: 0 0 20rpx 20rpx;color: #fff;z-index: 2;font-size: 20rpx;">x{{item.buy_num}}</view>
-								<view>
+							<view v-for="(item, widx) in weikuanGoodsList" :key="'wk-' + item.goodslist_id + '-' + widx" class="content relative">
+								<view class="relative">
 									<image class="image1" :src="item.imgurl" mode=""></image>
+									<view class="absolute number" >x{{item.number}}</view>
 								</view>
-								<view style="color: #000000;">{{item.title}}</view>
-								<view class="price">¥{{ysTailText(item)}}</view>
+								<view class="omit goods-card-title" style="color: #000000;">{{item.title}}</view>
+								<view class="price">¥{{item.price}}</view>
 							</view>
 						</view>
 					</scroll-view>
@@ -154,7 +154,7 @@
 				<view class="fahuopop3 weikuan-price">
 					<view class="fahuopop3-1 f-j-c">
 						<view class="price">价格明细</view>
-						<view class="price">尾款 ¥{{weikuanTailDisplay}}</view>
+						<view class="price">尾款 ¥{{weikuanResult.result.discount_money}}</view>
 					</view>
 					<view class="fahuopop3-1 f-j-c">
 						<view class="price">数量</view>
@@ -162,7 +162,7 @@
 					</view>
 					<view class="fahuopop3-1 f-j-c">
 						<view class="price">合计</view>
-						<view class="price" style="color: #FF6927;font-weight: 600;">¥{{weikuanTotalDisplay}}</view>
+						<view class="price" style="color: #FF6927;font-weight: 600;">¥{{weikuanResult.result.discount_money}}</view>
 					</view>
 				</view>
 				
@@ -245,11 +245,12 @@
 					<scroll-view scroll-x="true" style="width: 650rpx;">
 						<view class="list">
 							<view v-for="(item, fidx) in fahuoResult.goods" :key="'fh-' + fidx + '-' + (item.goodslist_id || item.title)" class="content relative">
-								<view class="absolute w100" style="background: rgba(0,0, 0, 0.3);top: 140rpx;border-radius: 0 0 20rpx 20rpx;color: #fff;z-index: 2;font-size: 20rpx;">x{{item.number}}</view>
-								<view>
+								
+								<view class="relative">
 									<image class="image1" :src="item.imgurl" mode=""></image>
+									<view class="absolute number" style="">x{{item.number}}</view>
 								</view>
-								<view style="color: #000000;">{{item.title}}</view>
+								<view class="omit goods-card-title" style="color: #000000;">{{item.title}}</view>
 								<view class="price">¥{{item.price}}</view>
 							</view>
 						</view>

@@ -75,6 +75,11 @@ export default {
 				return this.weikuanResult.result.use_yue
 			}
 			return '0'
+		},
+		weikuanGoodsList() {
+			const w = this.weikuanResult
+			const g = w && w.goods
+			return Array.isArray(g) ? g : []
 		}
 		},
 		methods: {

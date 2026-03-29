@@ -5,14 +5,14 @@
   flex-direction: column;
   min-height: 100vh;
   padding-bottom: 0rpx;
-	.box-head{
-		// position: fixed;
-		top: 0;
-		left: 0;
-		width: 100%;
-		z-index: 100;
-		// background: #fff;
-	}
+  .box-head {
+    // position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    // background: #fff;
+  }
   .top1 {
     gap: 40rpx;
     padding-left: 30rpx;
@@ -58,13 +58,13 @@
     justify-items: center;
     height: 80rpx;
 
-    .top2-right{
+    .top2-right {
       margin-right: 30rpx;
     }
     .tab1 {
       display: flex;
       align-items: center;
-      
+
       .tab1-1 {
         font-family:
           Source Han Sans,
@@ -128,7 +128,6 @@
     gap: 14rpx;
     flex-wrap: wrap;
     border-radius: 20rpx;
-    
 
     .cang-item {
       width: 226rpx;
@@ -141,7 +140,7 @@
       box-shadow: 0rpx 4rpx 12rpx 0rpx rgba(196, 196, 196, 0.1216);
       z-index: 10;
       position: relative;
-			margin-bottom: 40rpx;
+      margin-bottom: 40rpx;
       .image3 {
         width: 70rpx;
         height: 40rpx;
@@ -175,7 +174,7 @@
         min-width: 56rpx;
         text-align: center;
         padding: 2rpx 10rpx;
-        background: linear-gradient( 286deg, #744BF1 0%, #C082FF 98.57%);
+        background: linear-gradient(286deg, #744bf1 0%, #c082ff 98.57%);
         border-radius: 14rpx 0rpx 0rpx 0rpx;
         bottom: 10rpx;
         right: 0;
@@ -193,7 +192,7 @@
         top: 5rpx;
         right: 5rpx;
       }
-      .is_available{
+      .is_available {
         width: 132rpx;
         height: 40rpx;
         left: 0;
@@ -306,7 +305,7 @@
           font-size: 24rpx;
           line-height: 32rpx;
           max-height: 64rpx;
-          padding:0 8rpx;
+          padding: 0 8rpx;
         }
       }
 
@@ -328,19 +327,18 @@
         width: 100%;
         padding: 0 8rpx;
         box-sizing: border-box;
-        
-        text{
+
+        text {
           font-weight: 600;
           margin-left: 2rpx;
         }
-        .ys-deposit-text{
-          color: #1EB317;
+        .ys-deposit-text {
+          color: #1eb317;
         }
-        
-        .ys-tail-text{
-          color: #FF6927;
+
+        .ys-tail-text {
+          color: #ff6927;
           font-weight: 700;
-          
         }
 
         &-row {
@@ -383,6 +381,13 @@
       border: 2rpx solid #ff6927;
       border-radius: 24rpx;
     }
+  }
+
+  /* 弹窗横向商品卡标题单行省略（配合全局 .omit） */
+  .safepop .list .content .goods-card-title,
+  .fahuopop .list .content .goods-card-title {
+    width: 100%;
+    box-sizing: border-box;
   }
 
   .indexBottom {
@@ -520,7 +525,7 @@
             height: 34rpx;
             font-family: D-DIN, D-DIN;
             font-weight: 700;
-            font-size: 22rpx;
+            font-size: 32rpx;
             color: #ff6927;
             line-height: 30rpx;
             text-align: left;
@@ -688,7 +693,18 @@
       font-weight: 500;
       font-size: 30rpx;
       color: #35302d;
-
+      .number {
+        background: linear-gradient( 286deg, #744BF1 0%, #C082FF 98.57%);
+        bottom: 0rpx;
+        right: 0;
+        border-radius:20rpx 0 20rpx 0rpx;
+        color: #fff;
+        z-index: 2;
+        font-size: 24rpx;
+        text-align: center;
+        min-width: 60rpx;
+        
+      }
       .tex1 {
         font-family:
           Source Han Sans,
@@ -728,7 +744,7 @@
             height: 34rpx;
             font-family: D-DIN, D-DIN;
             font-weight: 700;
-            font-size: 22rpx;
+            font-size: 32rpx;
             color: #ff6927;
             line-height: 30rpx;
             text-align: left;
