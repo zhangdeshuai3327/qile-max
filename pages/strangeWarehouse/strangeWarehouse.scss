@@ -321,6 +321,19 @@
         width: 100%;
         padding: 0 8rpx;
         box-sizing: border-box;
+        
+        text{
+          font-size: 600;
+        }
+        .ys-deposit-text{
+          color: #1EB317;
+        }
+        
+        .ys-tail-text{
+          color: #FF6927;
+          font-size: 700;
+          margin-left: ;
+        }
 
         &-row {
           font-size: 22rpx;
