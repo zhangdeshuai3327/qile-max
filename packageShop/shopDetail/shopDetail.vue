@@ -24,7 +24,7 @@
 				</view>
 				<view class="ys-full-price f-c">
 					<text class="ys-full-label">预估到手：</text>
-					<text class="ys-full-price-num">¥{{ detail.old_price }}</text>
+					<text class="ys-full-price-num">¥{{ detail.price }}</text>
 					<text class="ys-arrow">＞</text>
 				</view>
 			</template>
@@ -93,18 +93,18 @@
 					<template v-if="detail.is_ys == 1">
 						<view class="discount-detail">
 							<view class="discount-detail-card">
-								<view class="discount-detail-price">¥{{ detail.old_price }}</view>
+								<view class="discount-detail-price">¥{{ detail.price }}</view>
 								<view class="discount-detail-label">到手价约</view>
 							</view>
 							<view class="discount-detail-calc">
 								<view class="discount-detail-formula">
 									<text class="discount-detail-prefix">到手价 = </text>
 									<view class="discount-detail-col">
-										<text class="discount-detail-val">¥{{ detail.old_price }}</text>
-										<text class="discount-detail-tag">原价</text>
+										<text class="discount-detail-val">&nbsp; ¥{{ detail.old_price }} &nbsp;</text>
+										<text class="discount-detail-tag">原价 </text>
 									</view>
 									<view class="discount-detail-col">
-										<text class="discount-detail-val">-¥0.00</text>
+										<text class="discount-detail-val">&nbsp; - ¥{{ detail.discount_price }}</text>
 										<text class="discount-detail-tag">优惠券</text>
 									</view>
 								</view>
@@ -116,7 +116,7 @@
 						<view>订单价格</view>
 						<view class="price">￥{{ Number(detail.price * detail.selnum).toFixed(2) }}</view>
 					</view>
-					<view class="gouwupop3-1 f-j-c">
+					<view v-if="detail.is_ys != 1" class="gouwupop3-1 f-j-c">
 						<view>兑换数量</view>
 						<view class="number f-j-c">
 							<view @click="jian()" class="f-c">

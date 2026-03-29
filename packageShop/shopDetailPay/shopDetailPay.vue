@@ -2,7 +2,7 @@
  * @Author: dreamworks.cnn@gmail.com
  * @Date: 2026-02-04 20:52:06
  * @LastEditors: dreamworks.cnn@gmail.com
- * @LastEditTime: 2026-03-22 20:44:09
+ * @LastEditTime: 2026-03-29 13:54:23
  * @FilePath: /qile/packageShop/shopDetailPay/shopDetailPay.vue
  * @Description: 
  * 
@@ -33,14 +33,14 @@
 						<view>数量:×{{detail.buy_num}}</view>
 						<view class="price">¥ {{result.order_money}}</view>
 					</view>
-					<view v-if="is_ys == 1" class="price mt10">¥{{result.order_money}}</view>
+					<view v-if="is_ys == 1" class="price mt10">¥{{detail.price}}</view>
 				</view>
 			</view>
 			
 			<!-- 预售：价格明细 -->
 			<view v-if="is_ys == 1" class="box1-detail f-j-c">
 				<view class="box1-detail-label">价格明细</view>
-				<view class="box1-detail-value">定金¥{{ deposit_price }} 尾款¥{{ tailMoney }}</view>
+				<view class="box1-detail-value">定金¥{{ detail.deposit }} 尾款¥{{ detail.tail_price }}</view>
 			</view>
 			
 			<!-- 预售兑换数量 -->
@@ -188,6 +188,14 @@
 				return (total - this.deposit_price).toFixed(0)
 			}
 		},
+		watch: {
+			buy_num_count() {
+				if (this.is_ys !== 1) return
+				if (this._skipBuyNumWatch) return
+				if (!this.id) return
+				this.fetchProductOrderInfo()
+			}
+		},
 		onLoad(option) {
 			let _this = this
 			uni.getSystemInfo({
@@ -209,24 +217,14 @@
 			this.id = option.id
 			this.buy_num = option.selnum
 			this.is_ys = option.is_ys ? parseInt(option.is_ys) : 0
+			this._skipBuyNumWatch = true
 			this.buy_num_count = option.selnum ? parseInt(option.selnum) : 1
 			this.deposit_price = option.deposit ? Number(option.deposit) : 0
-			
-			this.$request({
-				url: 'product_order_info',
-				data: {
-					product_id:option.id,
-					buy_num:option.selnum,
-					pay_type:this.payType,
-					is_yue:this.is_stone?1:0,
-					coupon_id:this.coupon_id
-				},
-				success: res => {
-					this.detail = res.product
-					this.result = res.result
-					this.$set(this.detail,'selnum',1)
-				}
+			this.$nextTick(() => {
+				this._skipBuyNumWatch = false
 			})
+			
+			this.fetchProductOrderInfo()
 			
 			this.$request({
 				url: `danye`,
@@ -253,6 +251,24 @@
 			})
 		},
 		methods: {
+			fetchProductOrderInfo() {
+				const buyNum = this.is_ys == 1 ? this.buy_num_count : this.buy_num
+				this.$request({
+					url: 'product_order_info',
+					data: {
+						product_id: this.id,
+						buy_num: buyNum,
+						pay_type: this.payType,
+						is_yue: this.is_stone ? 1 : 0,
+						coupon_id: this.coupon_id
+					},
+					success: res => {
+						this.detail = res.product
+						this.result = res.result
+						this.$set(this.detail, 'selnum', 1)
+					}
+				})
+			},
 			openCoupon(){
 				let that = this
 				uni.navigateTo({
@@ -260,21 +276,7 @@
 					events: {
 						someEvent: data => {
 							that.coupon_id = data.id
-							that.$request({
-								url: 'product_order_info',
-								data: {
-									product_id:that.id,
-									buy_num:that.buy_num,
-									pay_type:that.payType,
-									is_yue:that.is_stone?1:0,
-									coupon_id:that.coupon_id
-								},
-								success: res => {
-									that.detail = res.product
-									that.result = res.result
-									that.$set(that.detail,'selnum',1)
-								}
-							})
+							that.fetchProductOrderInfo()
 						}
 					}
 				})
