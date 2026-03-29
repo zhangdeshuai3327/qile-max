@@ -193,7 +193,13 @@
         top: 5rpx;
         right: 5rpx;
       }
-
+      .is_available{
+        width: 132rpx;
+        height: 40rpx;
+        left: 0;
+        top: 0;
+        border-radius: 0;
+      }
       image {
         width: 214rpx;
         height: 214rpx;

@@ -45,7 +45,8 @@
 				<view v-for="(item,index) in list" :key="item.goodslist_id + '-' + index" :class="['cang-item', 'mb40', current1 == 2 ? 'cang-item--ys' : '']">
 					<view class="relative">
 						<image :src="item.imgurl" mode=""></image>
-						<view v-if="current1 == 2 && ysTail(item) > 0" class="ys-badge">待支付尾款</view>
+						<image  class="absolute is_available" v-if="item.is_available" src="/static/images/is_available.png" mode=""></image>
+						<view v-if="current1 == 2 && ysTail(item.is_available) > 0" class="ys-badge">待支付尾款</view>
 						<image :src="$indexImg(item.is_lock== 1 ? 'img/k24.png' : 'img/k23.png')" class="absolute suo" mode=""></image>
 						<image v-if="current1 == 1 && item.order_type == 2" :class="item.shang_id >= 14 ? 'image5' : 'image4'" class="absolute" :src="$indexImg('img/w' + item.shang_id + '.png')" mode=""></image>
 						<image v-if="current1 == 1 && item.order_type == 3" class="image3 absolute" :src="$indexImg('img/p' + item.shang_id + '.png')" mode=""></image>
@@ -62,7 +63,7 @@
 					<template v-else>
 						<view class="ys-money">
 							<view class="ys-money-row ys-deposit-text omit">已支付定金 <text>¥{{ysDepositText(item)}}</text></view>
-							<view class="ys-money-row ys-deposit-text  omit"> 需支付尾款  <text class="ys-tail-text">¥{{ysTailText(item)}}</text></view>
+							<view class="ys-money-row ys-deposit-text  omit"> 需支付尾款  <text class="ys-tail-text">¥{{item.tail_price}}</text></view>
 						</view>
 					</template>
 					<view class="bottom-box f-j-c">
@@ -200,8 +201,8 @@
 					<view @click="toggleStoneWeikuan" class="pay1 f-j-c">
 						<view class="f-c f-j-c" style="flex:1;">
 							<image class="image1" :src="$indexImg('img/k51.png')" mode=""></image>
-							<text style="flex:1;">钻石抵扣￥{{weikuanUseYue}}(钻石：￥{{yue}})</text>
-							<view class="weikuan-charge" @click.stop="_A.go('pages/strangeMe/chongzhi/chongzhi')">充值</view>
+							<text style="flex:1;">钻石抵扣￥{{weikuanUseYue}}(钻石：{{yue}})</text>
+							<!-- <view class="weikuan-charge" @click.stop="_A.go('pages/strangeMe/chongzhi/chongzhi')">充值</view> -->
 						</view>
 						<view class="f-c">
 							<image class="image2" :src="$indexImg(is_stone ? 'img/k62.png' : 'img/k19.png')" mode=""></image>
