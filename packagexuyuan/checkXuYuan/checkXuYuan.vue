@@ -78,7 +78,10 @@
           :src="$indexImg(total_1 ? 'img/k31.png' : 'img/k30.png')"
           mode=""
         ></image>
-        全选</view
+        <text style="font-family: Source Han Sans, Source Han Sans;
+font-weight: 400;
+font-size: 28rpx;
+color: #A19F9D;">全选</text></view
       >
       <view class="btn f-c-c" @click="submitSend">确定</view>
     </view>
