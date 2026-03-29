@@ -300,6 +300,7 @@
           font-size: 24rpx;
           line-height: 32rpx;
           max-height: 64rpx;
+          padding:0 8rpx;
         }
       }
 
@@ -323,7 +324,8 @@
         box-sizing: border-box;
         
         text{
-          font-size: 600;
+          font-weight: 600;
+          margin-left: 2rpx;
         }
         .ys-deposit-text{
           color: #1EB317;
@@ -331,8 +333,8 @@
         
         .ys-tail-text{
           color: #FF6927;
-          font-size: 700;
-          margin-left: ;
+          font-weight: 700;
+          
         }
 
         &-row {

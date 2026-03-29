@@ -62,7 +62,7 @@
 					<template v-else>
 						<view class="ys-money">
 							<view class="ys-money-row ys-deposit-text omit">已支付定金 <text>¥{{ysDepositText(item)}}</text></view>
-							<view class="ys-money-row ys-tail-text omit"> <text class="ys-deposit-text">需支付尾款</text>  ¥{{ysTailText(item)}}</view>
+							<view class="ys-money-row ys-deposit-text  omit"> 需支付尾款  <text class="ys-tail-text">¥{{ysTailText(item)}}</text></view>
 						</view>
 					</template>
 					<view class="bottom-box f-j-c">
