@@ -172,8 +172,10 @@
       }
 
       .back {
-        padding: 2rpx 30rpx;
-        background: rgba(0, 0, 0, 0.6);
+        min-width: 56rpx;
+        text-align: center;
+        padding: 2rpx 10rpx;
+        background: linear-gradient( 286deg, #744BF1 0%, #C082FF 98.57%);
         border-radius: 14rpx 0rpx 0rpx 0rpx;
         bottom: 10rpx;
         right: 0;
@@ -222,6 +224,7 @@
         border-radius: 682rpx 682rpx 682rpx 682rpx;
         justify-content: space-between;
         padding: 0 6rpx;
+        margin-bottom: -30rpx;
         .minus-btn {
           width: 44rpx;
           height: 44rpx;
@@ -297,6 +300,7 @@
           font-size: 24rpx;
           line-height: 32rpx;
           max-height: 64rpx;
+          padding:0 8rpx;
         }
       }
 
@@ -318,6 +322,20 @@
         width: 100%;
         padding: 0 8rpx;
         box-sizing: border-box;
+        
+        text{
+          font-weight: 600;
+          margin-left: 2rpx;
+        }
+        .ys-deposit-text{
+          color: #1EB317;
+        }
+        
+        .ys-tail-text{
+          color: #FF6927;
+          font-weight: 700;
+          
+        }
 
         &-row {
           font-size: 22rpx;

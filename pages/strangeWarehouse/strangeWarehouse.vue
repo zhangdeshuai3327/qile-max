@@ -61,14 +61,14 @@
 					</template>
 					<template v-else>
 						<view class="ys-money">
-							<view class="ys-money-row omit">已支付定金 ¥{{ysDepositText(item)}}</view>
-							<view class="ys-money-row omit">需支付尾款 ¥{{ysTailText(item)}}</view>
+							<view class="ys-money-row ys-deposit-text omit">已支付定金 <text>¥{{ysDepositText(item)}}</text></view>
+							<view class="ys-money-row ys-deposit-text  omit"> 需支付尾款  <text class="ys-tail-text">¥{{ysTailText(item)}}</text></view>
 						</view>
 					</template>
 					<view class="bottom-box f-j-c">
-						<view @click="jian(item,index)" class="minus-btn">-</view>
+						<view @click="jian(item, index)" class="minus-btn">-</view>
 						<view class="quantity-display">{{item.buy_num}}</view>
-						<view @click="jia(item,index)" class="plus-btn">+</view>
+						<view @click="jia(item, index)" class="plus-btn">+</view>
 					</view>
 				</view>
 			</view>
