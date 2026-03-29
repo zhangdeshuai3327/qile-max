@@ -96,7 +96,7 @@
 				<!--	<view class="absolute back1">x{{item.buy_num}}</view>-->
 				</view>
 				<view class="omit mt5">{{item.title}}</view>
-				<view class="omit mt5" style="font-size: 20rpx;">参考价: <text style="color: #FF6927;">￥{{item.price}}</text></view>
+				<view class="omit mt5" style="font-size: 20rpx;"><text style="color: #999999;">参考价:</text> <text style="color: #FF6060;">￥{{item.price}}</text></view>
 			</view>
 			<view class="list-add" @tap="AddShop">十</view>
 		</view>
@@ -105,7 +105,7 @@
 			<text>{{ selectList && selectList.length > 0 ? '立即许愿' : '去抽赏' }}</text>
 		</view>
 	
-		<view class="fixed" style="top: 13vh;display: flex;flex-flow: column;right: 0;z-index: 6; position: absolute;">
+		<view class="fixed" style="top: 13vh;display: flex;flex-flow: column;right: 30rpx;z-index: 6; position: absolute;">
 			<view @click="$refs.rulePop.open()" class="fixed-item">
 				<image style="width: 90rpx;height: 44rpx;" src="/static/images/rule.png" mode=""></image>
 			</view>
