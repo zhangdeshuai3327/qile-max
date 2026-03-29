@@ -9,17 +9,19 @@
 					</view>
 					<view class="u-icon-wrap u-back-text u-line-1" v-if="backText" :style="[backTextStyle]">{{ backText }}</view>
 				</view>
-				<view class="u-navbar-content-title" v-if="title" :style="[titleStyle]">
-					<view
-					    class="u-title u-line-1"
-					    :style="{
-							color: titleColor,
-							fontSize: titleSize + 'rpx',
-							fontWeight: titleBold ? 'bold' : 'normal'
-						}">
-						{{ title }}
-					</view>
+			<view class="u-navbar-content-title" v-if="title || titleImage" :style="[titleStyle]">
+				<image v-if="titleImage" :src="titleImage" mode="aspectFit" style="width: 240rpx; height: 100rpx;" />
+				<view
+				    v-else
+				    class="u-title u-line-1"
+				    :style="{
+						color: titleColor,
+						fontSize: titleSize + 'rpx',
+						fontWeight: titleBold ? 'bold' : 'normal'
+					}">
+					{{ title }}
 				</view>
+			</view>
 				<view class="u-slot-content">
 					<slot></slot>
 				</view>
@@ -101,15 +103,19 @@
 					}
 				}
 			},
-			// 导航栏标题
-			title: {
-				type: String,
-				default: ''
-			},
-			// 标题的宽度，如果需要自定义右侧内容，且右侧内容很多时，可能需要减少这个宽度，单位rpx
-			titleWidth: {
-				type: [String, Number],
-				default: '400'
+		// 导航栏标题
+		title: {
+			type: String,
+			default: ''
+		},
+		titleImage: {
+			type: String,
+			default: ''
+		},
+		// 标题的宽度，如果需要自定义右侧内容，且右侧内容很多时，可能需要减少这个宽度，单位rpx
+		titleWidth: {
+			type: [String, Number],
+			default: '400'
 			},
 			// 标题的颜色
 			titleColor: {

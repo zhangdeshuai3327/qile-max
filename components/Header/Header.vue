@@ -10,9 +10,9 @@
 -->
 <template>
 	<view>
-		<u-navbar :isFixed="isFixed" :is-back="isBack" :back-icon-color="backColor" :title="title" :title-color="titleColor"
-			:immersive="immersive" :background="{backgroundColor:backgroundColor}" :border-bottom="false"
-			@back="customBack" :title-bold="titleBold">
+	<u-navbar :isFixed="isFixed" :is-back="isBack" :back-icon-color="backColor" :title="title" :title-image="titleImage" :title-color="titleColor"
+		:immersive="immersive" :background="{backgroundColor:backgroundColor}" :border-bottom="false"
+		@back="customBack" :title-bold="titleBold">
 			<slot></slot>
 		</u-navbar>
 	</view>
@@ -23,10 +23,13 @@
 		name: "Header",
 
 		props: {
-			title: {
-				default: ''
-			},
-			immersive: {
+		title: {
+			default: ''
+		},
+		titleImage: {
+			default: ''
+		},
+		immersive: {
 				default: false
 			},
 			isBack: {

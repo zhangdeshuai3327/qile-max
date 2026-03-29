@@ -5,7 +5,7 @@
       :src="$indexImg('xuyuanbcg.png')" 
       mode="aspectFill"
 	  />
-		<Header title="许愿" class="header" titleColor="#FFFAE5" backColor="#FFFAE5" :isBack="false">
+	<Header titleImage="/static/images/title.png" class="header" backColor="#FFFAE5" :isBack="false">
 		<view class="custom-back" :style="{ paddingTop: ($globalData.statusBarHeight || 0) + 'px' }" @click="goBack">
 			<image src="/static/images/xuyuanback.png" mode="aspectFit"></image>
 		</view>

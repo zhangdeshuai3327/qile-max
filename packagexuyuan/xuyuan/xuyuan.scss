@@ -20,30 +20,22 @@
 	
 	.custom-back {
 		position: absolute;
-		top: 0rpx;
+		top: 12rpx;
 		left: 0rpx;
 		z-index: 999;
 		display: flex;
 		align-items: center;
 		padding-left: 24rpx;
 		image {
-			width: 100rpx;
-			height: 100rpx;
+			width: 60rpx;
+			height: 60rpx;
 		}
 	}
 
-	.header{
-		color: #fffae5 ;
-		width: 96rpx;
-		height: 58rpx;
-		font-family: Alimama ShuHeiTi, Alimama ShuHeiTi;
-		font-weight: 700;
-		font-size: 48rpx;
-		line-height: 58rpx;
-		text-align: center;
-		font-style: normal;
-		text-transform: none;
-		
+	.header {
+		::v-deep .u-slot-content {
+			justify-content: center;
+		}
 	}
 
 	.fixed{
