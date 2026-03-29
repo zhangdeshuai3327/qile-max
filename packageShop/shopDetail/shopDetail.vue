@@ -78,7 +78,7 @@
 					</view>
 				</view>
 
-				<view v-if="detail.is_ys != 1" class="gouwupop2 f-c">
+				<view  class="gouwupop2 f-c">
 					<view class="gouwupop1-img">
 						<image :src="detail.imgurl" mode=""></image>
 					</view>
@@ -119,7 +119,7 @@
 						<view>订单价格</view>
 						<view class="price">￥{{ Number(detail.price * detail.selnum).toFixed(2) }}</view>
 					</view>
-					<view v-if="detail.is_ys != 1" class="gouwupop3-1 f-j-c">
+					<view class="gouwupop3-1 f-j-c">
 						<view>兑换数量</view>
 						<view class="number f-j-c">
 							<view @click="jian()" class="f-c">
@@ -133,7 +133,7 @@
 					</view>
 				</view>
 
-				<view v-if="detail.is_ys != 1"
+				<view 
 					@click="payImgIndex == 1 ? addshopping() :
 						_A.go('/packageShop/shopDetailPay/shopDetailPay?id=' + detail.id + '&selnum=' + detail.selnum + '&is_ys=' + detail.is_ys), $refs.gouwuPop.close()"
 					class="btn f-c-c">
