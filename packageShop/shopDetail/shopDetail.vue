@@ -55,8 +55,8 @@
 			<view class="btn1 f-c-c" @click="pay(1)">加入购物车</view>
 
 			<view v-if="detail.is_ys == 1" class="btn btn-ys f-c-c"
-				@click="payImgIndex == 1 ? addshopping() :
-					_A.go('/packageShop/shopDetailPay/shopDetailPay?id=' + detail.id + '&selnum=' + detail.selnum + '&is_ys=' + detail.is_ys), $refs.gouwuPop.close()">支付定金</view>
+				@click="_A.go('/packageShop/shopDetailPay/shopDetailPay?id=' + detail.id + '&selnum=' + detail.selnum + '&is_ys=' + detail.is_ys), $refs.gouwuPop.close()">
+				支付定金</view>
 			<view v-else class="btn f-c-c" @click="pay(0)">立即购买</view>
 		</view>
 
@@ -78,7 +78,7 @@
 					</view>
 				</view>
 
-				<view  class="gouwupop2 f-c">
+				<view v-if="payImgIndex == 1" class="gouwupop2 f-c">
 					<view class="gouwupop1-img">
 						<image :src="detail.imgurl" mode=""></image>
 					</view>
@@ -93,7 +93,7 @@
 
 				<view class="gouwupop3">
 					<!-- 预购：优惠明细样式 -->
-					<template v-if="detail.is_ys == 1">
+					<template v-if="detail.is_ys == 1 && payImgIndex != 1">
 						<view class="discount-detail">
 							<view class="discount-detail-card">
 								<view class="discount-detail-price">¥{{ detail.price }}</view>
@@ -119,7 +119,7 @@
 						<view>订单价格</view>
 						<view class="price">￥{{ Number(detail.price * detail.selnum).toFixed(2) }}</view>
 					</view>
-					<view class="gouwupop3-1 f-j-c">
+					<view v-if="payImgIndex == 1" class="gouwupop3-1 f-j-c">
 						<view>兑换数量</view>
 						<view class="number f-j-c">
 							<view @click="jian()" class="f-c">
@@ -133,7 +133,7 @@
 					</view>
 				</view>
 
-				<view 
+				<view v-if="payImgIndex == 1"
 					@click="payImgIndex == 1 ? addshopping() :
 						_A.go('/packageShop/shopDetailPay/shopDetailPay?id=' + detail.id + '&selnum=' + detail.selnum + '&is_ys=' + detail.is_ys), $refs.gouwuPop.close()"
 					class="btn f-c-c">

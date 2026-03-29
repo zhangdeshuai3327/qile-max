@@ -681,6 +681,13 @@ export default {
 	.title {
 		flex: 1;
 		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		display: -webkit-box;
+		-webkit-box-orient: vertical;
+		line-clamp: 2;
+		-webkit-line-clamp: 2;
+		word-break: break-word;
 	}
 }
 
@@ -1036,6 +1043,7 @@ export default {
 		font-style: normal;
 		text-transform: none;
 		margin-left: 40rpx;
+		padding-top: 40rpx;
 
 		.tubiao {
 
