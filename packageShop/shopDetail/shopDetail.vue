@@ -2,47 +2,47 @@
 	<view class="container shop-detail-container">
 		<Header :immersive="true" class="shop-detail-header" title=" ">
 			<image :src="$indexImg('order-buy-car.png')" @click="_A.go('packageWarehouse/gouwu/gouwu')" class="card-btn"
-			style="" mode="">
-		</image>
+				style="" mode="">
+			</image>
 		</Header>
 
 		<image style="width: 750rpx;" :src="detail.imgurl" mode="widthFix"></image>
 
-	<view class="box1 f-c">
-		<view class="box1-content" style="width: 750rpx;">
-			<!-- 预售模式 -->
-			<template v-if="detail.is_ys == 1">
-				<view class="ys-price-row f-j-c">
-					<view class="f-c ys-left">
-						<view class="ys-deposit-label">定金</view>
-						<view class="ys-deposit-price">¥{{ detail.deposit }}</view>
+		<view class="box1 f-c">
+			<view class="box1-content" style="width: 750rpx;">
+				<!-- 预售模式 -->
+				<template v-if="detail.is_ys == 1">
+					<view class="ys-price-row f-j-c">
+						<view class="f-c ys-left">
+							<view class="ys-deposit-label">定金</view>
+							<view class="ys-deposit-price">¥{{ detail.deposit }}</view>
+						</view>
+						<view class="ys-tag-wrap f-c">
+							<view class="ys-tag">定金预售</view>
+							<view class="ys-days">距结束{{ detail.expiration_day }}天</view>
+						</view>
 					</view>
-					<view class="ys-tag-wrap f-c">
-						<view class="ys-tag">定金预售</view>
-						<view class="ys-days">距结束{{ detail.expiration_day }}天</view>
+					<view class="ys-full-price f-c" @click="pay(0)">
+						<text class="ys-full-label">预估到手：</text>
+						<text class="ys-full-price-num">¥{{ detail.price }}</text>
+						<text class="ys-arrow">＞</text>
 					</view>
+				</template>
+				<!-- 普通模式 -->
+				<template v-else>
+					<view class="f-j-c">
+						<view class="price">¥ {{ detail.price }}</view>
+					</view>
+				</template>
+				<view class="title">{{ detail.title }}</view>
+				<view class="f-c box1-desc">
+					<view class="mr20"><text>库存：</text>{{ detail.stock }}</view>
+					<view><text>月销：</text>{{ detail.sales }}</view>
 				</view>
-				<view class="ys-full-price f-c">
-					<text class="ys-full-label">预估到手：</text>
-					<text class="ys-full-price-num">¥{{ detail.price }}</text>
-					<text class="ys-arrow">＞</text>
-				</view>
-			</template>
-			<!-- 普通模式 -->
-			<template v-else>
-				<view class="f-j-c">
-					<view class="price">¥ {{ detail.price }}</view>
-				</view>
-			</template>
-			<view class="title">{{ detail.title }}</view>
-			<view class="f-c box1-desc">
-				<view class="mr20"><text>库存：</text>{{ detail.stock }}</view>
-				<view><text>月销：</text>{{ detail.sales }}</view>
 			</view>
 		</view>
-	</view>
 
-		
+
 
 		<view class="box2 mt40 ">
 			<view class="t-l title mb20 pl20">商品详情</view>
@@ -53,7 +53,10 @@
 
 		<view class="fixed fixedbto f-j-c">
 			<view class="btn1 f-c-c" @click="pay(1)">加入购物车</view>
-			<view v-if="detail.is_ys == 1" class="btn btn-ys f-c-c" @click="pay(0)">支付定金</view>
+
+			<view v-if="detail.is_ys == 1" class="btn btn-ys f-c-c"
+				@click="payImgIndex == 1 ? addshopping() :
+					_A.go('/packageShop/shopDetailPay/shopDetailPay?id=' + detail.id + '&selnum=' + detail.selnum + '&is_ys=' + detail.is_ys), $refs.gouwuPop.close()">支付定金</view>
 			<view v-else class="btn f-c-c" @click="pay(0)">立即购买</view>
 		</view>
 
@@ -68,7 +71,7 @@
 						<image class="wh100" :src="$indexImg('img/k85.png')" mode=""></image>
 					</view>
 					<view v-else class="title1">
-						<image class="wh100" :src="$indexImg('img/k86.png')" mode=""></image>
+						<text>优惠明细</text>
 					</view>
 					<view @click="$refs.gouwuPop.close()" class="close f-c-c">
 						<image :src="$indexImg('img/k49.png')" mode=""></image>
@@ -130,8 +133,9 @@
 					</view>
 				</view>
 
-				<view
-					@click="payImgIndex == 1 ? addshopping() : _A.go('/packageShop/shopDetailPay/shopDetailPay?id=' + detail.id + '&selnum=' + detail.selnum + '&is_ys=' + detail.is_ys), $refs.gouwuPop.close()"
+				<view v-if="detail.is_ys != 1"
+					@click="payImgIndex == 1 ? addshopping() :
+						_A.go('/packageShop/shopDetailPay/shopDetailPay?id=' + detail.id + '&selnum=' + detail.selnum + '&is_ys=' + detail.is_ys), $refs.gouwuPop.close()"
 					class="btn f-c-c">
 					确认
 				</view>
@@ -156,7 +160,7 @@ export default {
 			},
 			success: res => {
 				this.detail = res.product
-				console.log('product_detail',this.detail)
+				console.log('product_detail', this.detail)
 				this.$set(this.detail, 'selnum', 1)
 			}
 		})
