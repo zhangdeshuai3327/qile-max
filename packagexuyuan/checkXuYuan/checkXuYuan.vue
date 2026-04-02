@@ -1,95 +1,48 @@
 <template>
   <view class="container">
-    <mescroll-body
-      ref="mescrollRef"
-      @init="mescrollInit"
-      @down="downCallback"
-      @up="init"
-      :down="downOption"
-      :up="upOption"
-    >
-      <Header
-        backColor="#3D3834"
-        titleColor="#3D3834"
-        title="许愿材料"
-      ></Header>
+    <mescroll-body ref="mescrollRef" @init="mescrollInit" @down="downCallback" @up="init" :down="downOption"
+      :up="upOption">
+      <Header backColor="#3D3834" titleColor="#3D3834" title="许愿材料"></Header>
 
       <view class="search f-j-c">
         <view class="f-c ml20">
-          <image
-            style="width: 40rpx; height: 40rpx; margin-right: 20rpx"
-            :src="$indexImg('img/icon-search.png')"
-            mode=""
-          ></image>
+          <image style="width: 40rpx; height: 40rpx; margin-right: 20rpx" :src="$indexImg('img/icon-search.png')"
+            mode=""></image>
           <input type="text" placeholder="搜索热门商品" />
         </view>
         <view class="btn f-c-c">搜索</view>
       </view>
 
-      <view class="title"
-        >已选 <text>{{ selectType || 0 }}</text> 种
-        <text>{{ selectNum || 0 }}</text> 个</view
-      >
+      <view class="title">已选 <text>{{ selectType || 0 }}</text> 种
+        <text>{{ selectNum || 0 }}</text> 个
+      </view>
 
-      <view class="cang-list" v-if="list">
-        <view v-for="(item, index) in list" class="cang-item mb40">
-          <view class="relative">
-            <image :src="item.imgurl" mode=""></image>
-            <image
-              :src="$indexImg('img/k23.png')"
-              class="absolute suo"
-              mode=""
-            ></image>
-            <image
-              v-if="item.order_type == 2"
-              :class="item.shang_id >= 14 ? 'image5' : 'image4'"
-              class="absolute"
-              :src="$indexImg('img/w' + item.shang_id + '.png')"
-              mode=""
-            ></image>
-            <image
-              v-if="item.order_type == 3"
-              class="image3 absolute"
-              :src="$indexImg('img/p' + item.shang_id + '.png')"
-              mode=""
-            ></image>
-            <view class="absolute back">x{{ item.count }}</view>
-          </view>
-          <view class="omit">
-            {{ item.title }}
-          </view>
-          <view class="omit price mt10">
-            ￥{{ Number(item.out_money).toFixed(2) }}
-          </view>
-          <view class="bottom-box f-j-c">
-            <view @click="jian(item, index)" class="minus-btn">-</view>
-            <view class="quantity-display">{{ item.buy_num }}</view>
-            <view @click="jia(item, index)" class="plus-btn">+</view>
-          </view>
-        </view>
+      <view class="check-xuyuan-cang-wrap" v-if="list">
+        <WarehouseCangList :list="list" mode="xuyuan" @minus="jian" @plus="jia" />
       </view>
     </mescroll-body>
 
     <view class="indexBottom fixed f-j-c z-8">
       <view @click="quanxuan" class="f-c-c">
-        <image
-          style="width: 35rpx; height: 35rpx"
-          class="mr10"
-          :src="$indexImg(total_1 ? 'img/k31.png' : 'img/k30.png')"
-          mode=""
-        ></image>
+        <image style="width: 35rpx; height: 35rpx" class="mr10"
+          :src="$indexImg(total_1 ? 'img/k31.png' : 'img/k30.png')" mode=""></image>
         <text style="font-family: Source Han Sans, Source Han Sans;
 font-weight: 400;
 font-size: 28rpx;
-color: #A19F9D;">全选</text></view
-      >
+color: #A19F9D;">全选</text>
+      </view>
       <view class="btn f-c-c" @click="submitSend">确定</view>
     </view>
   </view>
 </template>
 
 <script>
+import WarehouseCangList from "@/components/warehouse-cang-list/WarehouseCangList.vue";
+
 export default {
+  components: {
+    WarehouseCangList,
+  },
   data() {
     return {
       list: [],
@@ -165,7 +118,16 @@ export default {
         }
       }
     },
-    jian(item, i) {
+    listIndex(item) {
+      const i = this.list.indexOf(item);
+      if (i !== -1) return i;
+      const id = item && item.id;
+      if (id == null) return -1;
+      return this.list.findIndex((row) => row.id === id);
+    },
+    jian(item) {
+      const i = this.listIndex(item);
+      if (i === -1) return;
       if (item.buy_num == 0) {
         return;
       } else {
@@ -174,7 +136,24 @@ export default {
         this.changeTypeMap(item);
       }
     },
-    jia(item, i) {
+    /** warehouse2 返回 item.is_wish 为真时不可作为许愿材料（加号 / 全选均拦截） */
+    isWishBlocked(item) {
+      const w = item && item.is_wish;
+      return w === true || w === 1 || w === "1";
+    },
+    jia(item) {
+      console.log('jia item ', item )
+      const i = this.listIndex(item);
+      if (i === -1) return;
+      if (this.isWishBlocked(item)) {
+        this._A.toast(
+          "不能添加\n此商品不可作为许愿材料",
+          "none",
+          null,
+          3000
+        );
+        return;
+      }
       if (item.buy_num == item.count) {
         return;
       } else {
@@ -199,7 +178,9 @@ export default {
 
       if (this.total_1) {
         this.list.forEach((v) => {
-          v.buy_num = v.count;
+          if (!this.isWishBlocked(v)) {
+            v.buy_num = v.count;
+          }
         });
       } else {
         this.list.forEach((v) => {

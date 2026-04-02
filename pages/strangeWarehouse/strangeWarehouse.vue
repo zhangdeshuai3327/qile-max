@@ -41,38 +41,13 @@
 		<mescroll-uni height="1100rpx" ref="mescrollRef" @init="mescrollInit" @down="downCallback" @up="init" :down="downOption"
 			:up="upOption" style=" background: linear-gradient( 180deg, #FFF9E8 0%, #F6F6F6 100%);">
 			
-			<view class="cang-list"  >
-				<view v-for="(item,index) in list" :key="item.goodslist_id + '-' + index" :class="['cang-item', 'mb40', current1 == 2 ? 'cang-item--ys' : '']">
-					<view class="relative">
-						<image :src="item.imgurl" mode=""></image>
-						<image  class="absolute is_available" v-if="item.is_available" src="/static/images/is_available.png" mode=""></image>
-						<view v-if="current1 == 2 && ysTail(item.is_available) > 0" class="ys-badge">待支付尾款</view>
-						<image :src="$indexImg(item.is_lock== 1 ? 'img/k24.png' : 'img/k23.png')" class="absolute suo" mode=""></image>
-						<image v-if="current1 == 1 && item.order_type == 2" :class="item.shang_id >= 14 ? 'image5' : 'image4'" class="absolute" :src="$indexImg('img/w' + item.shang_id + '.png')" mode=""></image>
-						<image v-if="current1 == 1 && item.order_type == 3" class="image3 absolute" :src="$indexImg('img/p' + item.shang_id + '.png')" mode=""></image>
-						<view class="absolute back">x{{item.count}}</view>
-					</view>
-					<view class="omit cang-title">
-						{{item.title}}
-					</view>
-					<template v-if="current1 == 1">
-						<view class="omit price mt10">
-							￥{{Number(item.price).toFixed(2)}}
-						</view>
-					</template>
-					<template v-else>
-						<view class="ys-money">
-							<view class="ys-money-row ys-deposit-text omit">已支付定金 <text>¥{{ysDepositText(item)}}</text></view>
-							<view class="ys-money-row ys-deposit-text  omit"> 需支付尾款  <text class="ys-tail-text">¥{{item.tail_price}}</text></view>
-						</view>
-					</template>
-					<view class="bottom-box f-j-c">
-						<view @click="jian(item, index)" class="minus-btn">-</view>
-						<view class="quantity-display">{{item.buy_num}}</view>
-						<view @click="jia(item, index)" class="plus-btn">+</view>
-					</view>
-				</view>
-			</view>
+			<WarehouseCangList
+				:list="list"
+				mode="warehouse"
+				:warehouse-kind="current1"
+				@minus="jian"
+				@plus="jia"
+			/>
 		</mescroll-uni>
 		
 		

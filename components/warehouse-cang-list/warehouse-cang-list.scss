@@ -1,0 +1,233 @@
+.warehouse-cang-list {
+  width: 100%;
+  flex: 1;
+  margin: 0rpx auto;
+  padding: 14rpx 20rpx;
+  padding-bottom: 60rpx;
+  display: flex;
+  justify-content: flex-start;
+  align-content: flex-start;
+  gap: 14rpx;
+  flex-wrap: wrap;
+  border-radius: 20rpx;
+
+  .cang-item {
+    width: 226rpx;
+    min-height: 340rpx;
+    height: auto;
+    background: #ffffff;
+    font-size: 30rpx;
+    border-radius: 16rpx 16rpx 16rpx 16rpx;
+    border: 2rpx solid #ffffff;
+    box-shadow: 0rpx 4rpx 12rpx 0rpx rgba(196, 196, 196, 0.1216);
+    z-index: 10;
+    position: relative;
+    margin-bottom: 40rpx;
+    .image3 {
+      width: 70rpx;
+      height: 40rpx;
+      position: absolute;
+      top: 0rpx;
+      left: 0rpx;
+      z-index: 3;
+      border-radius: 0;
+    }
+
+    .image4 {
+      width: 100rpx;
+      height: 40rpx;
+      position: absolute;
+      top: 0rpx;
+      left: 0rpx;
+      z-index: 3;
+      border-radius: 0;
+    }
+    .image5 {
+      width: 90rpx;
+      height: 40rpx;
+      position: absolute;
+      top: 0rpx;
+      left: 0rpx;
+      z-index: 3;
+      border-radius: 0;
+    }
+
+    .back {
+      min-width: 56rpx;
+      text-align: center;
+      padding: 2rpx 10rpx;
+      background: linear-gradient(286deg, #744bf1 0%, #c082ff 98.57%);
+      border-radius: 14rpx 0rpx 0rpx 0rpx;
+      bottom: 10rpx;
+      right: 0;
+      font-family:
+        Source Han Sans,
+        Source Han Sans;
+      font-weight: 400;
+      font-size: 20rpx;
+      color: #ffffff;
+    }
+
+    .suo {
+      width: 45rpx;
+      height: 45rpx;
+      top: 5rpx;
+      right: 5rpx;
+    }
+    .is_available {
+      width: 132rpx;
+      height: 40rpx;
+      left: 0;
+      top: 0;
+      border-radius: 0;
+    }
+    image {
+      width: 214rpx;
+      height: 214rpx;
+      border-radius: 16rpx 16rpx 0 0;
+    }
+
+    .price {
+      font-family:
+        Source Han Sans CN,
+        Source Han Sans CN;
+      font-weight: 500;
+      font-size: 30rpx;
+      color: #ff6927;
+      line-height: 34rpx;
+      text-align: left;
+      font-style: normal;
+      text-transform: none;
+    }
+
+    .bottom-box {
+      margin: 12rpx auto 16rpx;
+      display: flex;
+      align-items: center;
+      gap: 8rpx;
+      width: 170rpx;
+      height: 56rpx;
+      background: linear-gradient(270deg, #ffe8c8 0%, #ffd7c2 100%);
+      border-radius: 682rpx 682rpx 682rpx 682rpx;
+      justify-content: space-between;
+      padding: 0 6rpx;
+      margin-bottom: -30rpx;
+      .minus-btn {
+        width: 44rpx;
+        height: 44rpx;
+        background: #ffffff;
+        border-radius: 22rpx;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: D-DIN, D-DIN;
+        font-weight: 700;
+        font-size: 32rpx;
+        color: #ff6927;
+        line-height: 1;
+        text-align: center;
+        flex-shrink: 0;
+        position: relative;
+        &::after {
+          content: "";
+          position: absolute;
+          top: -16rpx;
+          left: -16rpx;
+          right: -16rpx;
+          bottom: -16rpx;
+        }
+      }
+
+      .quantity-display {
+        flex: 1;
+        height: 44rpx;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: D-DIN, D-DIN;
+        font-weight: 700;
+        font-size: 28rpx;
+        color: #3d3834;
+        line-height: 1;
+        text-align: center;
+      }
+
+      .plus-btn {
+        width: 44rpx;
+        height: 44rpx;
+        background: #ffffff;
+        border-radius: 22rpx;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: D-DIN, D-DIN;
+        font-weight: 700;
+        font-size: 32rpx;
+        color: #ff6927;
+        line-height: 1;
+        text-align: center;
+        flex-shrink: 0;
+        position: relative;
+        &::after {
+          content: "";
+          position: absolute;
+          top: -16rpx;
+          left: -16rpx;
+          right: -16rpx;
+          bottom: -16rpx;
+        }
+      }
+    }
+
+    &--ys {
+      min-height: 400rpx;
+      padding-bottom: 8rpx;
+
+      .cang-title {
+        font-size: 24rpx;
+        line-height: 32rpx;
+        max-height: 64rpx;
+        padding: 0 8rpx;
+      }
+    }
+
+    .ys-badge {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 4;
+      padding: 4rpx 12rpx;
+      background: linear-gradient(90deg, #ff6927 0%, #ffb347 100%);
+      border-radius: 16rpx 0 16rpx 0;
+      font-size: 20rpx;
+      color: #ffffff;
+      line-height: 28rpx;
+    }
+
+    .ys-money {
+      margin-top: 6rpx;
+      width: 100%;
+      padding: 0 8rpx;
+      box-sizing: border-box;
+
+      text {
+        font-weight: 600;
+        margin-left: 2rpx;
+      }
+      .ys-deposit-text {
+        color: #1eb317;
+      }
+
+      .ys-tail-text {
+        color: #ff6927;
+        font-weight: 700;
+      }
+
+      &-row {
+        font-size: 22rpx;
+        color: #3d3834;
+        line-height: 32rpx;
+      }
+    }
+  }
+}

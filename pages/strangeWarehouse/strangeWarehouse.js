@@ -1,4 +1,9 @@
+import WarehouseCangList from '@/components/warehouse-cang-list/WarehouseCangList.vue'
+
 export default {
+	components: {
+		WarehouseCangList
+	},
 	data() {
 		return {
 			current:1,
@@ -297,7 +302,10 @@ export default {
 					}
 				})
 			},
-		jian(item,i){
+		jian(item){
+			let i = this.list.indexOf(item)
+			if (i === -1) i = this.list.findIndex(row => row.goodslist_id === item.goodslist_id)
+			if (i === -1) return
 			let target = this.list[i]
 			if(!target) return;
 			
@@ -316,7 +324,10 @@ export default {
 					this.$set(this.list[i],'buy_num',target.buy_num - 1)
 				}
 			},
-		jia(item,i){
+		jia(item){
+			let i = this.list.indexOf(item)
+			if (i === -1) i = this.list.findIndex(row => row.goodslist_id === item.goodslist_id)
+			if (i === -1) return
 			let target = this.list[i]
 			if(!target) return;
 			
