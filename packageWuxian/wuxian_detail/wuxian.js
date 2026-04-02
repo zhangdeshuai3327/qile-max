@@ -47,7 +47,10 @@ export default{
 			distance: 0, //动画-滚动距离
 			maxNumber: 65, //动画-列表长度
 			num: 1, //动画-滚动排数
-			timmer: null, //动画-定时器 
+			timmer: null, //动画-定时器（9s 后触发结果序列）
+			prizeStepTimers: [], // 结果逐项弹出的全部 setTimeout，需一并清除
+			rollArmTimer: null, // rollOpen 内 50ms 延迟
+			rollCardTimer: null, // rollOpen 内 300ms 替换卡池
 			phoneWidth: 0, //动画-父元素的宽度
 			currentItem:40, //动画-滑动到第几块
 			result_list_res:[],
@@ -59,7 +62,6 @@ export default{
 			hasFlippedOneCard: false,
 			order_id:'',
 			time2:30,
-			timemer1:null,
 			timemer:null,
 			donghuastatu:false,
 			lingzhuListDetail:'',
@@ -381,15 +383,23 @@ export default{
 			this.yulanDetail = obj
 			this.$refs.previewPop.open()
 		},
-		tiaoguo(){
-			this.donghuastatu = false
-			
-			clearTimeout(this.timemer1)
-			this.timemer1 = null
-			
-			clearTimeout(this.timmer);
+		/** 抽奖序列相关定时器（滚动层 + 逐项结果 + 9s 触发），与反悔倒计时 timemer 分离 */
+		clearDrawSequenceTimers() {
+			this.prizeStepTimers.forEach(id => clearTimeout(id))
+			this.prizeStepTimers = []
+			clearTimeout(this.rollArmTimer)
+			this.rollArmTimer = null
+			clearTimeout(this.rollCardTimer)
+			this.rollCardTimer = null
+			clearTimeout(this.timmer)
 			this.timmer = null
+		},
+		tiaoguo(){
+			this.clearDrawSequenceTimers()
+			this.donghuastatu = false
 			this.aniStar = false
+			clearInterval(this.timemer)
+			this.timemer = null
 			this.$refs.obtainPop.open()
 			
 			this.timemer = setInterval(()=>{
@@ -402,6 +412,7 @@ export default{
 			},1000)
 		},
 		addNewPrize(itemData) {
+			if (!this.donghuastatu) return
 		    // 1. 新 item 从第0列开始，但 show: false（关键！）
 		    const newItem = {
 		        ...itemData,
@@ -433,20 +444,15 @@ export default{
 			this.tiaoguo()
 		},
 		triggerAnimations(type) {
-			console.log(type)
+			if (!this.donghuastatu) return
 			
 			if(type == 1){
 				this.result_list_res = []; // 清空
 						
-				// ✅ 从最后一个开始，倒序添加
 				const reversedList = [...this.result_list.slice(0,5)].reverse();
 				reversedList.forEach((item, index) => {
-				    this.timemer1 = setTimeout(() => {
-						console.log(12)
-						// if(!this.donghuastatu){
-						// 	return;
-						// }
-						
+				    const tid = setTimeout(() => {
+						if (!this.donghuastatu) return
 				        this.addNewPrize(item);
 						
 						if(index == 4 && this.result_list.length > 5){
@@ -456,11 +462,13 @@ export default{
 							for(let i=0;i<this.result_list.length;i++){
 								if(this.result_list[i].shang_id == 13){
 									this.isMuted = true
+									this.aniStar = false
 									this.$refs.prizeRef.startVideo(this.$indexImg(`img/prize13.mp4`))
 		
 									return
 								}else if(this.result_list[i].shang_id == 12){
 									this.isMuted = true
+									this.aniStar = false
 									this.$refs.prizeRef.startVideo(this.$indexImg(`img/prize12.mp4`))
 									
 									return
@@ -476,32 +484,31 @@ export default{
 						}
 						
 				    }, 300 + index * 800);
+					this.prizeStepTimers.push(tid)
 				});
 			}else{
-				console.log("11111111111")
-				// ✅ 从最后一个开始，倒序添加
 				const reversedList = [...this.result_list.slice(5,10)].reverse();
 				
 				reversedList.forEach((item, index) => {
 					
-				    this.timemer1 = setTimeout(() => {
+				    const tid = setTimeout(() => {
+						if (!this.donghuastatu) return
 				        this.addNewPrize(item);
 						if(index == 4){
 							for(let i=0;i<this.result_list.length;i++){
 								if(this.result_list[i].shang_id == 13){
 									this.isMuted = true
+									this.aniStar = false
 									this.$refs.prizeRef.startVideo(this.$indexImg(`img/prize13.mp4`))
 									
 									return
 								}else if(this.result_list[i].shang_id == 12){
 									this.isMuted = true
+									this.aniStar = false
 									this.$refs.prizeRef.startVideo(this.$indexImg(`img/prize12.mp4`))
 									
 									return
 								}else{
-									
-									console.log(i)
-									console.log(this.result_list.length - 1)
 									
 									if(i == this.result_list.length - 1){
 										this.tiaoguo()
@@ -512,6 +519,7 @@ export default{
 						}
 						
 				    }, 300 + index * 800);
+					this.prizeStepTimers.push(tid)
 				});
 				
 			}
@@ -538,6 +546,7 @@ export default{
 		},
 		paySuccress(obj){
 			this.hasFlippedOneCard = false
+			this.clearDrawSequenceTimers()
 			this.donghuastatu = true
 			this.time2 = 30
 			clearInterval(this.timemer)
@@ -569,11 +578,7 @@ export default{
 		rollOpen(type) {
 			// 🔥 关键：更新 key，强制重建
 			this.rollKey = Date.now();
-			
-		    if (this.timmer) {
-		        clearTimeout(this.timmer);
-		        this.timmer = null;
-		    }
+			this.clearDrawSequenceTimers()
 			
 		    // ✅ 1. 合并商品列表
 		    this.list = this.pond_list.reduce((acc, war) => {
@@ -598,7 +603,7 @@ export default{
 		        list: this.randomArray([...pond])
 		    }));
 		
-		    setTimeout(()=>{
+		    this.rollCardTimer = setTimeout(()=>{
 				// ✅ 5. 替换中奖商品
 				const start = type == 1 ? 0 : 5;
 				this.result_list.slice(start, start + this.num).forEach((item, index) => {
@@ -615,9 +620,9 @@ export default{
 		        this.rollKey = Date.now(); // 🔥 更新 key
 		        this.aniStar = true;      // ✅ 再开启
 		    
-		        // 延迟触发动画计时器
-		        setTimeout(() => {
+		        this.rollArmTimer = setTimeout(() => {
 		            this.timmer = setTimeout(() => {
+						if (!this.donghuastatu) return
 		                this.triggerAnimations(type);
 		                if (this.timmer) {
 		                    clearTimeout(this.timmer);
