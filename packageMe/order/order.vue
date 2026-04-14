@@ -53,7 +53,7 @@
 						<!-- {{$indexImg('img/w' + item.order_list[0].shang_id + '.png')}} -->
 						<image :src="item.order_list[0].imgurl" mode=""></image>
 						<image v-if="item.order_list[0].order_type == 2"  :class="item.order_list[0].shang_id >= 14 ? 'image3_2' : 'image3_1' " class="absolute" :src="$indexImg('img/w' + item.order_list[0].shang_id + '.png')" mode=""></image>
-						<image v-if="item.order_list[0].order_type == 3" class="image3 absolute" :src="$indexImg('img/p' + item.order_list[0].shang_id + '.png')" mode=""></image>
+						<image v-if="item.order_list[0].order_type == 7" class="image3 absolute" :src="$indexImg('img/p' + item.order_list[0].shang_id + '.png')" mode=""></image>
 					</view>
 					<view class="con-list-right">
 						<view>
@@ -83,7 +83,7 @@
 			return {
 				tabNav:[{title:'待发货',id:2},{title:'待收货',id:3},{title:'已完成',id:4}],
 				navIndex:0,
-				categoryList:[{title:'盒库',id:1},{title:'商城',id:2},{title:'许愿',id:3}],
+				categoryList:[{title:'盒库',id:2},{title:'商城',id:1},{title:'许愿',id:7}],
 				categoryIndex:1,
 				shopList:[]
 			}

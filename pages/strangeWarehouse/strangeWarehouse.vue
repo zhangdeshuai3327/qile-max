@@ -39,7 +39,7 @@
 	</view>
 		<view  :style="{ height: 10 + 'px' }"></view>
 		<mescroll-uni height="1100rpx" ref="mescrollRef" @init="mescrollInit" @down="downCallback" @up="init" :down="downOption"
-			:up="upOption" style=" background: linear-gradient( 180deg, #FFF9E8 0%, #F6F6F6 100%);">
+			:up="upOption" style=" background: #fff;">
 			
 			<WarehouseCangList
 				:list="list"

@@ -1,0 +1,131 @@
+{
+  "source": "/Users/zhuizhui/网盘同步/work/D3Work/奇乐/qile/bugfix/caseSource/0413.xlsx",
+  "cases": [
+    {
+      "id": "0413-mp-weixin-3",
+      "platform": "mp-weixin",
+      "row_index": 3,
+      "module": "我的订单",
+      "summary": "代发货列表，每个订单不能点进去看订单详情，也改不了地址"
+    },
+    {
+      "id": "0413-mp-weixin-4",
+      "platform": "mp-weixin",
+      "row_index": 4,
+      "module": "商城",
+      "summary": "点击购买，弹出优惠明细，没有办法购买。"
+    },
+    {
+      "id": "0413-mp-weixin-5",
+      "platform": "mp-weixin",
+      "row_index": 5,
+      "module": "盒柜",
+      "summary": "赏品的预售不需要有支付定金和尾款的概念，还保留之前的就行，这次做的预售功能主要是针对商城的商品的。"
+    },
+    {
+      "id": "0413-mp-weixin-6",
+      "platform": "mp-weixin",
+      "row_index": 6,
+      "module": "盒柜",
+      "summary": "这个多了一块白色的遮罩"
+    },
+    {
+      "id": "0413-mp-weixin-7",
+      "platform": "mp-weixin",
+      "row_index": 7,
+      "module": "盒柜",
+      "summary": "标题换行了"
+    },
+    {
+      "id": "0413-mp-weixin-8",
+      "platform": "mp-weixin",
+      "row_index": 8,
+      "module": "奇乐塔",
+      "summary": "塔最底下的位置往上滑动的时候不要超出屏幕底部"
+    },
+    {
+      "id": "0413-mp-weixin-9",
+      "platform": "mp-weixin",
+      "row_index": 9,
+      "module": "奇乐塔封神榜",
+      "summary": "背景是浅色的时候，导航栏字体颜色和返回按钮是深色，下面的列表框有两个，重复了"
+    },
+    {
+      "id": "0413-mp-weixin-10",
+      "platform": "mp-weixin",
+      "row_index": 10,
+      "module": "许愿材料",
+      "summary": "所有的商品都不能添加商品到许愿材料，因为都是不可作为许愿的材料，APP上一样的商品是可以添加的"
+    },
+    {
+      "id": "0413-mp-weixin-11",
+      "platform": "mp-weixin",
+      "row_index": 11,
+      "module": "盒柜",
+      "summary": "发货之后，账户里面的钻石清零了"
+    },
+    {
+      "id": "0413-mp-weixin-12",
+      "platform": "mp-weixin",
+      "row_index": 12,
+      "module": "许愿记录",
+      "summary": "下拉刷新会不停的添加同一个记录"
+    },
+    {
+      "id": "0413-mp-weixin-13",
+      "platform": "mp-weixin",
+      "row_index": 13,
+      "module": "许愿",
+      "summary": "没有许愿材料的时候，下面按钮是去抽赏，点击按钮应该跳转到首页抽赏页面抽赏，而不是直接提示暂无法许愿"
+    },
+    {
+      "id": "0413-mp-weixin-14",
+      "platform": "mp-weixin",
+      "row_index": 14,
+      "module": "钻石明细",
+      "summary": "标题提前换行，右边的数据局右对齐"
+    },
+    {
+      "id": "0413-mp-weixin-15",
+      "platform": "mp-weixin",
+      "row_index": 15,
+      "module": "会员中心",
+      "summary": "标题换行了，按钮那里也被切掉了一部分"
+    },
+    {
+      "id": "0413-mp-weixin-16",
+      "platform": "mp-weixin",
+      "row_index": 16,
+      "module": "抽赏里面，盒柜里面",
+      "summary": "赏品等级标签变形以及样式不统一"
+    },
+    {
+      "id": "0413-ios-3",
+      "platform": "ios",
+      "row_index": 3,
+      "module": "首页二级分类点进去的列表页",
+      "summary": "头图直接取分类图的效果不是很好\n解决方案：按照目前每日上新的头图样式来，不要背景图了"
+    },
+    {
+      "id": "0413-ios-4",
+      "platform": "ios",
+      "row_index": 4,
+      "module": "盒库",
+      "summary": "无限赏赏品的等级标签变形"
+    },
+    {
+      "id": "0413-ios-5",
+      "platform": "ios",
+      "row_index": 5,
+      "module": "盒柜",
+      "summary": "发货之后，账户里面的钻石清零了"
+    },
+    {
+      "id": "0413-ios-6",
+      "platform": "ios",
+      "row_index": 6,
+      "module": "许愿规则",
+      "summary": "许愿规则现在是空的，小程序，客户端都没有"
+    }
+  ]
+}
