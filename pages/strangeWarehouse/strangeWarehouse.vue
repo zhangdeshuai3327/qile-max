@@ -38,7 +38,7 @@
 		</view>
 	</view>
 		<view  :style="{ height: 10 + 'px' }"></view>
-		<mescroll-uni height="1100rpx" ref="mescrollRef" @init="mescrollInit" @down="downCallback" @up="init" :down="downOption"
+		<mescroll-uni :height="mescrollHeightStr" ref="mescrollRef" @init="mescrollInit" @down="downCallback" @up="init" :down="downOption"
 			:up="upOption" style="background: transparent;">
 			
 			<WarehouseCangList

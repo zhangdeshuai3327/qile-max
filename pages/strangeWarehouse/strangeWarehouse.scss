@@ -525,7 +525,14 @@
         }
       }
     }
-
+    .tishiPop{
+      .title{
+        text{
+          width: 100%;
+          display: block;
+        }
+      }
+    }
     .btn {
       width: 650rpx;
       margin: 0 auto;
