@@ -6,7 +6,22 @@
 			</image>
 		</Header>
 
-		<image style="width: 750rpx;" :src="detail.imgurl" mode="widthFix"></image>
+		<view v-if="bannerImages.length" class="shop-detail-banner">
+			<swiper
+				class="shop-detail-swiper"
+				:indicator-dots="bannerImages.length > 1"
+				indicator-color="rgba(0,0,0,0.25)"
+				indicator-active-color="#965538"
+				:autoplay="bannerImages.length > 1"
+				:interval="4000"
+				:circular="bannerImages.length > 1"
+				:duration="400"
+			>
+				<swiper-item v-for="(src, idx) in bannerImages" :key="idx">
+					<image class="shop-detail-banner-img" :src="src" mode="aspectFill" />
+				</swiper-item>
+			</swiper>
+		</view>
 
 		<view class="box1 f-c">
 			<view class="box1-content" style="width: 750rpx;">
@@ -172,6 +187,27 @@ export default {
 	},
 	onReady() {
 
+	},
+	computed: {
+		bannerImages() {
+			const d = this.detail
+			if (!d || typeof d !== 'object') return []
+			let urls = d.imgurls
+			if (typeof urls === 'string') {
+				try {
+					urls = JSON.parse(urls)
+				} catch (e) {
+					urls = null
+				}
+			}
+			if (Array.isArray(urls) && urls.length) {
+				return urls
+					.map((u) => (typeof u === 'string' ? u : (u && (u.url || u.imgurl || u.image)) || ''))
+					.filter(Boolean)
+			}
+			if (d.imgurl) return [d.imgurl]
+			return []
+		}
 	},
 	methods: {
 		goShopPay() {

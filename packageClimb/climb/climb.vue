@@ -359,10 +359,10 @@
 		overflow-y: auto;
 		-webkit-overflow-scrolling: touch;
 		box-sizing: border-box;
-
+		padding-bottom: 0 ;
 		.box_climb {
 			padding-top: 280rpx;
-			padding-bottom: calc(80rpx + env(safe-area-inset-bottom));
+			// padding-bottom: calc(80rpx + env(safe-area-inset-bottom));
 			box-sizing: border-box;
 
 			.climb_item {
