@@ -91,6 +91,13 @@ export default {
 				uni.redirectTo({ url: '/pages/strangeHome/strangeHome' });
 			}
 		},
+		onWishMainAction() {
+			if (!this.selectList || this.selectList.length === 0) {
+				this._A.go('/pages/strangeHome/strangeHome', 4)
+				return
+			}
+			this.payment()
+		},
 		payment() {
 
 			let arr = []

@@ -5,13 +5,13 @@
 		<mescroll-body ref="mescrollRef" @init="mescrollInit" @down="downCallback" @up="init" :down="downOption"
 			:up="upOption">
 			<view class="tab">
-				<view @click="changeNavIndex(index)" class="tab-1 f-c-c" :class="{'act':navIndex == index}" v-for="(item,index) in tabNav">
+				<view @click="changeNavIndex(index)" class="tab-1 f-c-c" :class="{'act':navIndex == index}" v-for="(item,index) in tabNav" :key="'tab-' + index">
 					{{item.title}}
 				</view>
 			</view>
 			
-		<view :key="index" v-for="(item,index) in list" class="item f-j-c">
-			<view>
+		<view :key="index" v-for="(item,index) in list" class="item">
+			<view class="item-left">
 				<view class="text1">{{item.type}}</view>
 				<view class="text2">{{item.addtime}}</view>
 			</view>
@@ -92,7 +92,8 @@
 			margin: 0 auto;
 			display: flex;
 			justify-content: flex-start;
-			gap: 60rpx;
+			flex-wrap: nowrap;
+			gap: 48rpx;
 			margin-top: 48rpx;
 			padding-bottom: 50rpx;
 		
@@ -100,6 +101,8 @@
 			position: relative;
 			width: fit-content;
 			height: 40rpx;
+			flex-shrink: 0;
+			white-space: nowrap;
 			font-family: Alimama ShuHeiTi, Alimama ShuHeiTi;
 			font-weight: 700;
 			font-size: 32rpx;
@@ -159,17 +162,28 @@
 		}
 		
 		.item{
-			padding: 0 20rpx;
+			display: flex;
+			justify-content: space-between;
+			align-items: flex-start;
+			padding: 16rpx 20rpx;
 			width: 690rpx;
 			margin: 20rpx auto;
-			height: 114rpx;
+			min-height: 114rpx;
+			box-sizing: border-box;
 			background: #FFF7E2;
 			border-radius: 22rpx 22rpx 22rpx 22rpx;
 			border: 4rpx solid #D9AA88;
 			
+			.item-left {
+				flex: 1;
+				min-width: 0;
+				padding-right: 16rpx;
+			}
+
 			.text1{
-				width: 96rpx;
-				height: 34rpx;
+				width: 100%;
+				height: auto;
+				min-height: 34rpx;
 				font-family: Source Han Sans, Source Han Sans;
 				font-weight: 400;
 				font-size: 24rpx;
@@ -181,8 +195,9 @@
 			}
 			
 		.text2{
-			width: 268rpx;
-			height: 34rpx;
+			width: 100%;
+			height: auto;
+			min-height: 34rpx;
 			font-family: Source Han Sans, Source Han Sans;
 			font-weight: 400;
 			font-size: 24rpx;
@@ -197,20 +212,21 @@
 			font-family: Source Han Sans, Source Han Sans;
 			font-weight: 500;
 			font-size: 24rpx;
-			height: 34rpx;
+			min-height: 34rpx;
 			line-height: 34rpx;
 			text-align: right;
 			font-style: normal;
 			text-transform: none;
+			margin-left: auto;
+			flex-shrink: 0;
+			min-width: 120rpx;
 		}
 		
 		.text3-add{
-			width: 90rpx;
 			color: #FF555B;
 		}
 		
 		.text3-reduce{
-			width: 84rpx;
 			color: #1BCBFF;
 		}
 	}

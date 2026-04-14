@@ -82,10 +82,16 @@ export default {
     init(page) {
       this.$request({
         url: "warehouse2",
-        data: { is_ys: 3, page: page.num },
+        /* 与盒库「赏品-待发货」一致，避免 is_ys:3 导致 is_wish 全量拦截；预售仅针对商城商品 */
+        data: { type: 1, is_ys: 1, page: page.num },
         success: (res) => {
+          const raw = (res.list && res.list.data) ? res.list.data : [];
+          const total =
+            res.list && res.list.total_number != null
+              ? res.list.total_number
+              : raw.length;
           if (page.num == 1) {
-            this.list = (res.list.data || []).map((v) => {
+            this.list = raw.map((v) => {
               this.$set(v, "buy_num", 0);
               this.selectList.forEach((i) => {
                 if (v.id == i.id) {
@@ -95,8 +101,7 @@ export default {
               return v;
             });
           } else {
-            const newList = res.list.data || [];
-            newList.forEach((v) => {
+            raw.forEach((v) => {
               this.$set(v, "buy_num", 0);
               this.selectList.forEach((i) => {
                 if (v.id == i.id) {
@@ -104,8 +109,13 @@ export default {
                 }
               });
             });
-            this.list.push(...newList);
+            this.list.push(...raw);
           }
+          this.mescroll.endBySize(raw.length, total);
+        },
+        fail: () => {
+          if (page.num === 1) this.list = [];
+          this.mescroll.endBySize(0, 0);
         },
       });
     },

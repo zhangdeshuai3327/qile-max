@@ -14,7 +14,7 @@ export default {
 			agreeWeikuan: false,
 			total:false,
 			payType:1,
-			is_stone:true,
+			is_stone:false,
 			yue:'',
 			info:'',
 			address_id:'',
@@ -226,6 +226,15 @@ export default {
 						this.agreeWeikuan = false
 						this.list = []
 						this.mescroll.resetUpScroll(true)
+						this.$request({
+							url: 'user',
+							data: {},
+							success: r => {
+								if (r.userinfo && r.userinfo.yue != null) {
+									this.yue = r.userinfo.yue
+								}
+							}
+						})
 					}
 				})
 			},
@@ -394,6 +403,15 @@ export default {
 						this.$refs.fahuoPop.close()
 						this.list = []
 						this.mescroll.resetUpScroll(true)
+						this.$request({
+							url: 'user',
+							data: {},
+							success: r => {
+								if (r.userinfo && r.userinfo.yue != null) {
+									this.yue = r.userinfo.yue
+								}
+							}
+						})
 					}
 				})
 			},

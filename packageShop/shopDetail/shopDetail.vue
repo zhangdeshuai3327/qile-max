@@ -66,19 +66,20 @@
 
 				</view>
 				<view class="gouwupop1 f-j-c">
-					<view class="close"></view>
+					<view class="close"></view>				
 					<view v-if="payImgIndex == 1" class="title">
 						<image class="wh100" :src="$indexImg('img/k85.png')" mode=""></image>
 					</view>
 					<view v-else class="title1">
-						<text>优惠明细</text>
+						<text v-if="detail.is_ys == 1">优惠明细</text>						
+						<text v-else>立即购买</text>
 					</view>
 					<view @click="$refs.gouwuPop.close()" class="close f-c-c">
 						<image :src="$indexImg('img/k49.png')" mode=""></image>
 					</view>
 				</view>
 
-				<view v-if="payImgIndex == 1" class="gouwupop2 f-c">
+				<view v-if="detail.is_ys != 1" class="gouwupop2 f-c">
 					<view class="gouwupop1-img">
 						<image :src="detail.imgurl" mode=""></image>
 					</view>
@@ -119,7 +120,7 @@
 						<view>订单价格</view>
 						<view class="price">￥{{ Number(detail.price * detail.selnum).toFixed(2) }}</view>
 					</view>
-					<view v-if="payImgIndex == 1" class="gouwupop3-1 f-j-c">
+					<view v-if="detail.is_ys != 1" class="gouwupop3-1 f-j-c">
 						<view>兑换数量</view>
 						<view class="number f-j-c">
 							<view @click="jian()" class="f-c">
@@ -134,10 +135,14 @@
 				</view>
 
 				<view v-if="payImgIndex == 1"
-					@click="payImgIndex == 1 ? addshopping() :
-						_A.go('/packageShop/shopDetailPay/shopDetailPay?id=' + detail.id + '&selnum=' + detail.selnum + '&is_ys=' + detail.is_ys), $refs.gouwuPop.close()"
+					@click="addshopping()"
 					class="btn f-c-c">
 					确认
+				</view>
+				<view v-else
+					@click="goShopPay()"
+					class="btn f-c-c">
+					{{ detail.is_ys == 1 ? '支付定金' : '立即购买' }}
 				</view>
 			</view>
 		</uni-popup>
@@ -169,6 +174,11 @@ export default {
 
 	},
 	methods: {
+		goShopPay() {
+			const ys = this.detail.is_ys ? parseInt(this.detail.is_ys) : 0
+			this._A.go('/packageShop/shopDetailPay/shopDetailPay?id=' + this.detail.id + '&selnum=' + this.detail.selnum + '&is_ys=' + ys)
+			this.$refs.gouwuPop.close()
+		},
 		addshopping() {
 			this.$request({
 				url: 'product_cart_add',

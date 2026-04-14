@@ -39,12 +39,12 @@
 	</view>
 		<view  :style="{ height: 10 + 'px' }"></view>
 		<mescroll-uni height="1100rpx" ref="mescrollRef" @init="mescrollInit" @down="downCallback" @up="init" :down="downOption"
-			:up="upOption" style=" background: #fff;">
+			:up="upOption" style="background: transparent;">
 			
 			<WarehouseCangList
 				:list="list"
 				mode="warehouse"
-				:warehouse-kind="current1"
+				:warehouse-kind="current === 1 && current1 === 2 ? 1 : current1"
 				@minus="jian"
 				@plus="jia"
 			/>
