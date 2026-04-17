@@ -93,10 +93,13 @@ export default {
 			uni.setStorageSync('pid', option.pid)
 		}
 
-		if (option.war_id) {
-			this.war_id = option.war_id
-		}
-		if (option.type_id) {
+	if (option.num) {
+		this.num = option.num
+	}
+	if (option.war_id) {
+		this.war_id = option.war_id
+	}
+	if (option.type_id) {
 			this.type_id = option.type_id
 		}
 		if (option.cate_id) {
@@ -168,26 +171,30 @@ export default {
 
 
 
-			this.$request({
-				url: url,
-				data: {
-					time_sort: this.time_sort,
-					price_sort: this.price_sort,
-					sort: this.ti,
-					page: page.num,
-					...data
-				},
-				success: res => {
-					console.log('index res', res)
-					if (page.num == 1) {
-						this.shopList = res.data.list
-					} else {
-						this.shopList.push(...res.data.list)
-					}
-
-					this.mescroll.endBySize(res.data.list.length, res.data.count)
+		this.$request({
+			url: url,
+			data: {
+				time_sort: this.time_sort,
+				price_sort: this.price_sort,
+				sort: this.ti,
+				page: page.num,
+				...data
+			},
+			success: res => {
+				console.log('index res', res)
+				let list = (res && res.data && res.data.list) || []
+				let count = (res && res.data && res.data.count) || 0
+				if (page.num == 1) {
+					this.shopList = list
+				} else {
+					this.shopList.push(...list)
 				}
-			})
+				this.mescroll.endBySize(list.length, count)
+			},
+			error: () => {
+				this.mescroll.endErr()
+			}
+		})
 		},
 
 		goPath(item) {

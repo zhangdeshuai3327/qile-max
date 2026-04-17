@@ -36,6 +36,11 @@ export default{
 	onLoad(){
 		this.init()
 	},
+	onShow(){
+		if (this.id) {
+			this.changeCurrent(this.current)
+		}
+	},
 	watch: {
 	  super_prize_pool(newVal) {
 		  console.log(newVal)

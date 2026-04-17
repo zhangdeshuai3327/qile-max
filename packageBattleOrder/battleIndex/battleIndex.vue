@@ -177,7 +177,7 @@
 							<view class="text2 mt10">{{item.fu_title}}</view>
 						</view>
 					</view>
-					<view @click="item.is_receive==1? waskRevise(item) : _A.go('pages/strangeHome/moreList/moreList?title=无限赏&num=' + 20 + '&war_task_id=' + item.id + '&war_id=' + id)" class="btn f-c-c mr20">
+					<view @click="item.is_receive == 2 ? '' : (item.is_receive==1? waskRevise(item) : _A.go('packageHome/moreList/moreList?title=无限赏&num=' + 20 + '&war_task_id=' + item.id + '&war_id=' + id))" class="btn f-c-c mr20" :class="{'btn-disabled': item.is_receive == 2}">
 						{{ item.is_receive == 1 ? '领取' : item.is_receive == 2 ? '已领取' : item.type == 1 ? '去浏览' : '去抽赏'}}
 					</view>
 				</view>

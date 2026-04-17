@@ -322,6 +322,11 @@
 					font-weight: 350;
 					font-size: 24rpx;
 					color: #FFFFFF;
+
+					&.btn-disabled{
+						background: #CCCCCC;
+						border-color: #B3B3B3;
+					}
 				}
 			}
 		}

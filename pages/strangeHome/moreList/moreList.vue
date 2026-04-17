@@ -83,17 +83,21 @@ export default {
 		this.imgIndex = option.img
 		let url = 'rewardCate'
 		let data = {}
-		if (option.war_task_id) {
-			this.war_task_id = option.war_task_id
-		}
+	if (option.war_task_id) {
+		this.war_task_id = option.war_task_id
+	}
 
-		if (option.pid) {
-			uni.setStorageSync('pid', option.pid)
-		}
+	if (option.pid) {
+		uni.setStorageSync('pid', option.pid)
+	}
 
-		if (option.war_id) {
-			this.war_id = option.war_id
-		}		
+	if (option.num) {
+		this.num = option.num
+	}
+
+	if (option.war_id) {
+		this.war_id = option.war_id
+	}
 	},
 	onShow() {
 		this.$request({
