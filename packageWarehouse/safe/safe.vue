@@ -5,7 +5,7 @@
 		<view class="top2 f-j-c">
 			<view class="tab1 f-c">
 				<view @click="changeCurrent1(1)" class="tab1-1" :class="{'act':current1 == 1}">待发货</view>
-				<view @click="changeCurrent1(2)" class="tab1-1" :class="{'act':current1 == 2}">预售款</view>
+				<view v-if="type != 3" @click="changeCurrent1(2)" class="tab1-1" :class="{'act':current1 == 2}">预售款</view>
 			</view>
 			<!--<view class="total">
 				<view @click="totalCheck" class="f-c">
@@ -143,12 +143,16 @@
 				this.init()
 			},
 			init(){
-				
+				const typeMap = {
+					'1':2,
+					'5':6,
+					'7':3
+				}
 				
 				
 				this.$request({
 					url: 'warehouse2',
-					data: {type:this.type == 1 ? 2 : 6,is_ys:this.current1==1?2:1},
+					data: {type:typeMap[this.type],is_ys:this.current1==1?2:1},
 					success: res => {
 						this.list = res.list.data
 						
