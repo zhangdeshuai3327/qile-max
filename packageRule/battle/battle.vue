@@ -14,7 +14,7 @@
 				</view>
 
 				<!-- 关闭按钮 -->
-				<view @click="$refs.battlePop.close()" class="pop_close_btn">
+				<view @click="closePop" class="pop_close_btn">
 					<image style="width: 70rpx; height: 70rpx;" :src="$indexImg('img/k49.png')" mode=""></image>
 				</view>
 			</view>
@@ -28,29 +28,42 @@
 			styleIsolation: 'shared'
 		},
 		data() {
-			return {
-				content: '',
-				title: ''
+		return {
+			content: '',
+			title: '',
+			isPage: false
+		}
+		},
+	onLoad(option) {
+		if (option && option.id) {
+			this.isPage = true
+			this.open(option)
+		}
+	},
+	methods: {
+		closePop() {
+			this.$refs.battlePop.close()
+			if (this.isPage) {
+				setTimeout(() => { uni.navigateBack() }, 200)
 			}
 		},
-		methods: {
-			open(option = {}) {
-				this.title = option.title || ''
-				this.$request({
-					url: `danye`,
-					data: {
-						type: option.id
-					},
-					success: res => {
-						this.content = res.content
-						this.$refs.battlePop.open()
-					},
-					error: err => {
+		open(option = {}) {
+			this.title = option.title || ''
+			this.$request({
+				url: `danye`,
+				data: {
+					type: option.id
+				},
+				success: res => {
+					this.content = res.content
+					this.$refs.battlePop.open()
+				},
+				error: err => {
 
-					}
-				})
-			}
+				}
+			})
 		}
+	}
 	}
 </script>
 
