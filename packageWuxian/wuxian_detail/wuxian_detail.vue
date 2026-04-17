@@ -92,7 +92,7 @@
 								</view>
 							</view>
 							<view class="f-c-c">
-								<image class="image3" :src="$indexImg('img/w' + item.shang_id + '.png')" mode=""></image>
+								<image class="image3" :src="getWuxianImg(item)" mode=""></image>
 							</view>
 						</swiper-item>
 					</swiper>
@@ -157,7 +157,7 @@
 				<view v-if="navIndex == 0" class="list" style="justify-content: space-evenly;">
 					<view @click="yulan(item)" :key="index" v-for="(item,index) in shopList" :style="{background:`url(${$indexImg('img/wb' + item.shang_id + '.png')}) no-repeat 0 0 / 100% 100%`}" class="item relative mt40">
 						<image class="wh100" :src="item.imgurl" mode=""></image>
-						<image class="image1 absolute" :src="$indexImg('img/w' + item.shang_id + '.png')" mode=""></image>
+						<image class="image1 absolute" :src="getWuxianImg(item)" mode=""></image>
 					</view>
 				</view>
 				
@@ -173,8 +173,8 @@
 					
 					<view v-for="(item,index) in log_list" class="log-item f-j-c">
 						<view class="f-c">
-							<image class="image1 absolute" :src="$indexImg('img/w' + item.shang_id + '.png')" mode=""></image>
-							<view :style="{background:`url(${item.level_headimg || ''}) no-repeat 0 0 / 100% 100%`}" class="avatar f-c-c">
+						<image class="image1 absolute" :src="getWuxianImg(item)" mode=""></image>
+						<view :style="{background:`url(${item.level_headimg || ''}) no-repeat 0 0 / 100% 100%`}" class="avatar f-c-c">
 								<image :src="item.headimg" mode=""></image>
 							</view>
 							<view class="ml20">
@@ -260,11 +260,11 @@
 						<view class="obtain-1">
 							<view :style="{background:`url(${$indexImg('img/wb' + item.shang_id + '.png')}) no-repeat 0 0 / 100% 100%`}" v-for="item in result_list" class="item mt30">
 								<view class="relative f-c-c">
-									<image class="image1 absolute" :src="$indexImg('img/w' + item.shang_id + '.png')" mode="heightFix"></image>
-									<image class="image2" :src="item.imgurl" mode=""></image>
-									<view class="back-back absolute" v-if="item.is_kuanghuan == 1">狂欢X2</view>
-								</view>
-								<view class="omit t-c">{{item.title}}</view>
+								<image class="image1 absolute" :src="getWuxianImg(item)" mode="heightFix"></image>
+								<image class="image2" :src="item.imgurl" mode=""></image>
+								<view class="back-back absolute" v-if="item.is_kuanghuan == 1">狂欢X2</view>
+							</view>
+							<view class="omit t-c">{{item.title}}</view>
 							</view>
 						</view>
 					</scroll-view>
@@ -279,11 +279,11 @@
 						<view class="obtain-1">
 							<view :style="{background:`url(${$indexImg('img/wb' + item.shang_id + '.png')}) no-repeat 0 0 / 100% 100%`}" v-for="item in result_list" class="item mt30">
 								<view class="relative f-c-c">
-									<image class="image1 absolute" :src="$indexImg('img/w' + item.shang_id + '.png')" mode="heightFix"></image>
-									<image class="image2" :src="item.imgurl" mode=""></image>
-									<view class="back-back absolute" v-if="item.is_kuanghuan == 1">狂欢X2</view>
-								</view>
-								<view class="omit">{{item.title}}</view>
+								<image class="image1 absolute" :src="getWuxianImg(item)" mode="heightFix"></image>
+								<image class="image2" :src="item.imgurl" mode=""></image>
+								<view class="back-back absolute" v-if="item.is_kuanghuan == 1">狂欢X2</view>
+							</view>
+							<view class="omit">{{item.title}}</view>
 							</view>
 						</view>
 					</scroll-view>
@@ -357,7 +357,7 @@
 			            :style="{ transform: `translateX(${item.col * 20}px)` }"
 			        >
 			            <image :src="item.imgurl" class="result-img" />
-			            <image :src="$indexImg('img/w' + item.shang_id + '.png')" class="badge" mode="aspectFit" />
+			            <image :src="getWuxianImg(item)" class="badge" mode="aspectFit" />
 			        </view>
 			    </scroll-view>
 			</view>

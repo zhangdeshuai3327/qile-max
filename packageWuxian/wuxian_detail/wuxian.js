@@ -233,6 +233,22 @@ export default{
 	
 	},
 	methods:{
+		getWuxianImg(item) {
+			const map = {
+				'超神赏': '/static/images/wuxian4.png',
+				'欧皇赏': '/static/images/wuxian3.png',
+				'热门赏': '/static/images/wuxian2.png',
+				'普通赏': '/static/images/wuxian1.png'
+			}
+			if (item.shang_title && map[item.shang_title]) {
+				return map[item.shang_title]
+			}
+			const giv = this.giv.find(g => g.shang_id == item.shang_id)
+			if (giv && map[giv.shang_title]) {
+				return map[giv.shang_title]
+			}
+			return this.$indexImg('img/w' + item.shang_id + '.png')
+		},
 		mescrollInit2(mescroll) {
 		    if (!mescroll) {
 		      console.error("Mescroll instance is undefined in mescrollInit2");
