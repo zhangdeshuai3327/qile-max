@@ -1,8 +1,20 @@
 .container{
-	background:url($img1 + 'type-shop-list-bg2.png') no-repeat 0 0 / 100% 100%;
-	background-attachment: fixed;
+	position: relative;
+	background-color: #FFFFFF;
 	min-height: 100vh;
-		background-size: contain;
+
+	&::before {
+		content: '';
+		position: fixed;
+		left: 0;
+		top: 0;
+		width: 100%;
+		height: 100vh;
+		background: url($img1 + 'type-shop-list-bg2.png') no-repeat top center / 100% auto;
+		-webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent 60%);
+		mask-image: linear-gradient(to bottom, #000 30%, transparent 60%);
+		pointer-events: none;
+	}
 	//导航栏
 	.tab1{
 		width: 690rpx;
