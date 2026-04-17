@@ -41,11 +41,13 @@
 				navIndex:0,
 				tabNav:[{title:'可使用'},{title:'已使用'},{title:'已过期'}],
 				list:[],
-				type:'1'
+				type:'1',
+				fromPage: ''
 			}
 		},
 		onLoad(option) {
 			this.type = option.type
+			this.fromPage = option.from || ''
 			this.init()
 		},
 		methods: {
@@ -53,17 +55,37 @@
 				this.navIndex = i
 				this.init()
 			},
-			shiyong(item){
-				if(this.type == 2){
+			shiyong(item) {
+				// 1/2：从订单、支付等页选券，需回传上一页（URL 上 type 多为字符串，用 ==）
+				if (this.type == 1 || this.type == 2) {
 					const eventChannel = this.getOpenerEventChannel()
-					eventChannel.emit('someEvent', item)
-					uni.navigateBack()
-				}else{
-					uni.navigateBack()
-					uni.navigateTo({
-						url:'/pages/strangeHome/homeSearch/homeSearch'
-					})
+					const cid =
+						item &&
+						(item.id != null && item.id !== ''
+							? item.id
+							: item.coupon_id)
+					if (this.fromPage === 'product_order_pay' && cid != null && cid !== '') {
+						try {
+							uni.setStorageSync('QILE_COUPON_SHOP_ORDER', {
+								id: cid,
+								t: Date.now()
+							})
+						} catch (e) {}
+					}
+					if (eventChannel) {
+						try {
+							eventChannel.emit('someEvent', item)
+						} catch (e) {}
+					}
+					setTimeout(() => {
+						uni.navigateBack()
+					}, 50)
+					return
 				}
+				uni.navigateBack()
+				uni.navigateTo({
+					url: '/pages/strangeHome/homeSearch/homeSearch'
+				})
 			},
 			init(){
 				this.$request({
