@@ -313,19 +313,19 @@ export default{
 			clearInterval(this.timer)
 			this.timer = null
 		},
-		changeCurrent(i){
-			this.current = i
-			
-			this.$request({
-				url:'warTask',
-				data: {
-					id:this.id
-				},
-				success: res => {
-					this.warTask = res.warTask
-					this.user_info = res.user_info
-				}
-			})
-		}
+	changeCurrent(i){
+		this.current = i
+		
+		this.$request({
+			url:'warTask',
+			data: {
+				id:this.id
+			},
+			success: res => {
+				this.warTask = res.warTask
+				this.user_info = Object.assign({}, this.user_info, res.user_info)
+			}
+		})
+	}
 	}
 }
