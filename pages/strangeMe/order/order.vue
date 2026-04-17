@@ -83,7 +83,7 @@
 			return {
 				tabNav:[{title:'待发货',id:2},{title:'待收货',id:3},{title:'已完成',id:4}],
 				navIndex:0,
-				categoryList:[{title:'盒库',id:1},{title:'商城',id:2},{title:'许愿',id:3}],
+				categoryList:[{title:'盒库',id:2},{title:'商城',id:1},{title:'许愿',id:3}],
 				categoryIndex:1,
 				shopList:[]
 			}

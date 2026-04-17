@@ -25,9 +25,9 @@
 						<view :style="{width: `${userinfo.xiaofei_jindu}%`}"></view>
 					</view>
 				</view>
-				<view class="f-j-c botTitle mt10">
-					<view>还需<text class="highlight">{{formatNumber(userinfo.shenyu)}}</text>经验值到达<text class="highlight">lv.{{userinfo.level + 1}}</text></view>
-					<view>经验值值需达到<text class="highlight">{{formatNumber(userinfo.xia_jinyan)}}</text></view>
+				<view class="botTitle mt10">
+					<view class="botTitle-line">还需<text class="highlight">{{formatNumber(userinfo.shenyu)}}</text>经验值到达<text class="highlight">lv.{{userinfo.level + 1}}</text></view>
+					<view class="botTitle-line">经验值需达到<text class="highlight">{{formatNumber(userinfo.xia_jinyan)}}</text></view>
 				</view>
 			</view>
 		</view>
@@ -310,6 +310,15 @@
 			text-align: left;
 			font-style: normal;
 			text-transform: none;
+			display: flex;
+			flex-direction: column;
+			gap: 8rpx;
+			
+			.botTitle-line{
+				width: 100%;
+				white-space: normal;
+				word-break: break-all;
+			}
 			
 			.highlight{
 				color: #FF6927;
@@ -324,16 +333,18 @@
 		gap: 20rpx;
 		
 		.title-text{
-			width: 188rpx;
-			height: 40rpx;
+			max-width: 420rpx;
+			width: auto;
+			min-height: 40rpx;
 			font-family: Alimama ShuHeiTi, Alimama ShuHeiTi;
 			font-weight: 700;
 			font-size: 32rpx;
 			color: #3D3D3D;
 			line-height: 40rpx;
-			text-align: left;
+			text-align: center;
 			font-style: normal;
 			text-transform: none;
+			white-space: nowrap;
 		}
 		
 		.title-decoration{
@@ -405,7 +416,11 @@
 	
 	.box3{
 		width: 670rpx;
-		height: 102rpx;
+		min-height: 120rpx;
+		height: auto;
+		align-items: center;
+		box-sizing: border-box;
+		padding: 12rpx 0;
 		border-bottom: 1rpx solid #FFD8B2;
 		font-family: Source Han Sans CN, Source Han Sans CN;
 		font-weight: 400;
@@ -453,7 +468,10 @@
 		
 		.btn{
 			width: 102rpx;
-			height: 46rpx;
+			min-height: 46rpx;
+			height: auto;
+			padding: 8rpx 6rpx;
+			box-sizing: border-box;
 			border-radius: 500rpx 500rpx 500rpx 500rpx;
 			font-family: Source Han Sans, Source Han Sans;
 			font-weight: 400;
@@ -462,6 +480,8 @@
 			text-align: center;
 			font-style: normal;
 			text-transform: none;
+			flex-shrink: 0;
+			align-self: center;
 			
 			// 去升级 - 白色背景，橙色边框和文字
 			&.btn-default{

@@ -18,7 +18,7 @@
 			</view>
 			
 		<view v-for="(item,index) in shopList" :key="index">
-			<view v-if="item.order_list.length>1" class="item relative" :style="{minHeight: categoryIndex == 0 ? '310rpx' : '400rpx'}" @click="(categoryIndex == 0 && navIndex == 0) || navIndex == 2 ? _A.go('pages/strangeMe/order/orderDetail/orderDetail?order_id=' + item.id + '&status=' + tabNav[navIndex].id) : ''">
+			<view v-if="item.order_list.length>1" class="item relative" :style="{minHeight: categoryIndex == 0 ? '310rpx' : '400rpx'}" @click="navIndex == 2 || navIndex == 0 ? _A.go('packageMe/order/orderDetail/orderDetail?order_id=' + item.id + '&status=' + tabNav[navIndex].id) : ''">
 					<view class="f-j-c">
 						<view>申请时间：{{item.addtime}}</view>
 						<view class="order-status" :style="{color: navIndex == 2 ? '#A19F9D' : '#FF7029'}">{{tabNav[navIndex].title}}</view>
@@ -36,14 +36,14 @@
 							</view>
 						</view>
 					</scroll-view>
-					<!-- 底部按钮：仅待发货-盒库不显示按钮，其他都显示 -->
-					<view v-if="navIndex != 2 && !(categoryIndex == 0 && navIndex == 0)" class="bot f-c">
-						<view @tap.stop="_A.go(`pages/strangeMe/order/logInfo/logInfo?id=${item.id}&type=${categoryIndex}`)" v-if="navIndex == 1" class="btn f-c-c ml20">查看物流</view>
+					<!-- 底部按钮：已完成仅点卡片进详情 -->
+					<view v-if="navIndex != 2" class="bot f-c">
+						<view @tap.stop="_A.go(`packageMe/order/logInfo/logInfo?id=${item.id}&type=${categoryIndex}`)" v-if="navIndex == 1" class="btn f-c-c ml20">查看物流</view>
 						<view @click.stop="_A.go('packageMe/order/orderDetail/orderDetail?order_id=' + item.id + '&status=' + tabNav[navIndex].id)" class="btn1 f-c-c ml20">查看详情</view>
 					</view>
 				</view>
 		
-		<view v-else class="item relative" :style="{minHeight: categoryIndex == 0 ? '310rpx' : '400rpx'}" @click="(categoryIndex == 0 && navIndex == 0) || navIndex == 2 ? _A.go('pages/strangeMe/order/orderDetail/orderDetail?order_id=' + item.id + '&status=' + tabNav[navIndex].id) : ''">
+		<view v-else class="item relative" :style="{minHeight: categoryIndex == 0 ? '310rpx' : '400rpx'}" @click="navIndex == 2 || navIndex == 0 ? _A.go('packageMe/order/orderDetail/orderDetail?order_id=' + item.id + '&status=' + tabNav[navIndex].id) : ''">
 				<view class="f-j-c">
 					<view>申请时间：{{item.addtime}}</view>
 					<view class="order-status" :style="{color: navIndex == 2 ? '#A19F9D' : '#FF7029'}">{{tabNav[navIndex].title}}</view>
@@ -53,7 +53,7 @@
 						<!-- {{$indexImg('img/w' + item.order_list[0].shang_id + '.png')}} -->
 						<image :src="item.order_list[0].imgurl" mode=""></image>
 						<image v-if="item.order_list[0].order_type == 2"  :class="item.order_list[0].shang_id >= 14 ? 'image3_2' : 'image3_1' " class="absolute" :src="$indexImg('img/w' + item.order_list[0].shang_id + '.png')" mode=""></image>
-						<image v-if="item.order_list[0].order_type == 3" class="image3 absolute" :src="$indexImg('img/p' + item.order_list[0].shang_id + '.png')" mode=""></image>
+						<image v-if="item.order_list[0].order_type == 7" class="image3 absolute" :src="$indexImg('img/p' + item.order_list[0].shang_id + '.png')" mode=""></image>
 					</view>
 					<view class="con-list-right">
 						<view>
@@ -66,9 +66,9 @@
 						</view>
 					</view>
 				</view>
-				<!-- 底部按钮：仅待发货-盒库不显示按钮，其他都显示 -->
-				<view v-if="navIndex != 2 && !(categoryIndex == 0 && navIndex == 0)" class="bot f-c">
-					<view @tap.stop="_A.go(`pages/strangeMe/order/logInfo/logInfo?id=${item.id}&type=${categoryIndex}`)" v-if="navIndex == 1" class="btn f-c-c ml20">查看物流</view>
+				<!-- 底部按钮：已完成仅点卡片进详情 -->
+				<view v-if="navIndex != 2" class="bot f-c">
+					<view @tap.stop="_A.go(`packageMe/order/logInfo/logInfo?id=${item.id}&type=${categoryIndex}`)" v-if="navIndex == 1" class="btn f-c-c ml20">查看物流</view>
 					<view @click.stop="_A.go('packageMe/order/orderDetail/orderDetail?order_id=' + item.id + '&status=' + tabNav[navIndex].id)" class="btn1 f-c-c ml20">查看详情</view>
 				</view>
 			</view>
@@ -83,7 +83,7 @@
 			return {
 				tabNav:[{title:'待发货',id:2},{title:'待收货',id:3},{title:'已完成',id:4}],
 				navIndex:0,
-				categoryList:[{title:'盒库',id:1},{title:'商城',id:2},{title:'许愿',id:3}],
+				categoryList:[{title:'盒库',id:2},{title:'商城',id:1},{title:'许愿',id:7}],
 				categoryIndex:1,
 				shopList:[]
 			}

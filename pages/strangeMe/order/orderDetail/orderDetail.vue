@@ -7,7 +7,11 @@
 			<view><image style="width: 30rpx;height: 30rpx;" :src="$indexImg('img/k84.png')" mode=""></image></view>
 		</view> -->
 		
-		<view class="box3 f-j-c">
+		<view
+			class="box3 f-j-c"
+			:class="{ 'box3-address-clickable': canEditOrderAddress }"
+			@click="onAddressBarClick"
+		>
 			<view>
 				<view class="f-c">
 					<view class="receiver-name">{{detail.name}}</view>
@@ -139,6 +143,9 @@
 			this.init()
 		},
 		computed: {
+			canEditOrderAddress() {
+				return Number(this.detail.status) === 2;
+			},
 			getCategoryName() {
 				const categoryList = [{title:'盒库',id:1},{title:'商城',id:2},{title:'许愿',id:3}];
 				return (order_type) => {
@@ -162,6 +169,36 @@
 			 		};
 			 	}
 			 });
+			},
+
+			onAddressBarClick() {
+				if (!this.canEditOrderAddress) return;
+				const that = this;
+				uni.navigateTo({
+					url: '/packageMe/address/address?type=2',
+					events: {
+						someEvent(data) {
+							if (!data || data.id == null || data.id === '') return;
+							that.applyOrderAddress(data.id);
+						}
+					}
+				});
+			},
+			applyOrderAddress(addressId) {
+				this.$request({
+					url: 'myorder_address_edit',
+					data: {
+						order_id: this.order_id,
+						address_id: addressId
+					},
+					success: () => {
+						uni.showToast({
+							title: '地址已更新',
+							icon: 'success'
+						});
+						this.init();
+					}
+				});
 			},
 		
 			/**
@@ -275,6 +312,10 @@
 			box-shadow: 0rpx 4rpx 12rpx 0rpx rgba(196, 196, 196, 0.1216);
 			border-radius: 24rpx;
 			box-sizing: border-box;
+
+			&.box3-address-clickable:active {
+				opacity: 0.92;
+			}
 			
 			.receiver-name{
 				// 去掉固定宽度，让姓名自适应

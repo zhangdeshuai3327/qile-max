@@ -355,10 +355,15 @@
 	.container {
 		width: 100vw;
 		height: 100vh;
-		
-
+		overflow-x: hidden;
+		overflow-y: auto;
+		-webkit-overflow-scrolling: touch;
+		box-sizing: border-box;
+		padding-bottom: 0 ;
 		.box_climb {
 			padding-top: 280rpx;
+			// padding-bottom: calc(80rpx + env(safe-area-inset-bottom));
+			box-sizing: border-box;
 
 			.climb_item {
 				width: 100%;
@@ -373,7 +378,8 @@
 					width: 650rpx;
 					height: 240rpx;
 					margin-right: 110rpx;
-					margin-top: -100rpx;
+					margin-top: -80rpx;
+					margin-bottom: 0;
 					z-index: 2;
 					
 				}

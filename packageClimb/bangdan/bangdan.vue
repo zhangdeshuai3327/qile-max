@@ -1,7 +1,7 @@
 <template>
 	<view class="content f-d-c">
 		
-		<Header backColor="#fff" titleColor="#fff" title="榜单"></Header>
+		<Header backColor="#3D3834" titleColor="#3D3834" backgroundColor="rgba(245,240,232,0.95)" title="榜单"></Header>
 		
 		<view class="hd-rank">
 			<view class="rank-item" v-for="(item, i) in listData1" :key="i" :class="[`th${i+1}`]">
@@ -212,7 +212,6 @@
 				margin: 20rpx 0 0;
 				background: url($indexImg + 'img/k177.png') no-repeat 0 0 / 100% 100%;
 				border-radius: 24rpx 24rpx 24rpx 24rpx;
-				border: 4rpx solid #965538;
 
 				.num {
 					width: 110rpx;

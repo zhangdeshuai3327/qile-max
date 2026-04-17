@@ -357,7 +357,7 @@
 			            :style="{ transform: `translateX(${item.col * 20}px)` }"
 			        >
 			            <image :src="item.imgurl" class="result-img" />
-			            <image :src="$indexImg('img/w' + item.shang_id + '.png')" class="badge" />
+			            <image :src="$indexImg('img/w' + item.shang_id + '.png')" class="badge" mode="aspectFit" />
 			        </view>
 			    </scroll-view>
 			</view>
@@ -521,11 +521,11 @@
 		/* 徽章/角标 */
 		.result-item .badge {
 		    position: absolute;
-		    width: 115rpx;
-		    height: 44rpx;
-		    left: 50%;
-		    transform: translateX(-50%);
-		    top: -20rpx;
+		    width: 110rpx;
+		    height: 40rpx;
+		    left: 12rpx;
+		    top: 4rpx;
+		    transform: none;
 		    z-index: 999;
 		}
 		

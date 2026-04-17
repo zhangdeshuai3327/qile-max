@@ -1,5 +1,16 @@
+import WarehouseCangList from '@/components/warehouse-cang-list/WarehouseCangList.vue'
+
 export default {
+	components: {
+		WarehouseCangList
+	},
 	data() {
+		let mescrollHeightFallbackPx = 400
+		try {
+			const s = uni.getSystemInfoSync()
+			const wh = s.windowHeight || 667
+			mescrollHeightFallbackPx = Math.max(240, Math.floor(wh * 0.52))
+		} catch (e) {}
 		return {
 			current:1,
 			current1:1,
@@ -9,24 +20,40 @@ export default {
 			agreeWeikuan: false,
 			total:false,
 			payType:1,
-			is_stone:true,
+			is_stone:false,
 			yue:'',
 			info:'',
 			address_id:'',
-			boxHeadHeight: 0
+			mescrollHeightPx: 0,
+			mescrollHeightFallbackPx
 		}
 	},
-	onLoad(){
-		
+	onLoad() {
+		if (typeof uni.onWindowResize === 'function') {
+			this._warehouseOnResize = () => {
+				this.updateMescrollLayout()
+			}
+			uni.onWindowResize(this._warehouseOnResize)
+		}
+	},
+	onUnload() {
+		if (typeof uni.offWindowResize === 'function' && this._warehouseOnResize) {
+			uni.offWindowResize(this._warehouseOnResize)
+		}
 	},
 	onReady() {
-		this.$nextTick(() => {
-			uni.createSelectorQuery().in(this).select('.box-head').boundingClientRect(rect => {
-				if (rect) {
-					this.boxHeadHeight = rect.height
-				}
-			}).exec()
-		})
+		this.$nextTick(() => this.updateMescrollLayout())
+	},
+	onShow() {
+		this.$nextTick(() => this.updateMescrollLayout())
+	},
+	watch: {
+		current() {
+			this.$nextTick(() => this.updateMescrollLayout())
+		},
+		current1() {
+			this.$nextTick(() => this.updateMescrollLayout())
+		}
 	},
 		computed:{
 		selectNum(){
@@ -80,9 +107,47 @@ export default {
 			const w = this.weikuanResult
 			const g = w && w.goods
 			return Array.isArray(g) ? g : []
+		},
+		/** mescroll-uni 需要 px 字符串；与 Tabbar._tab-bar-content 高度一致（128rpx + 安全区） */
+		mescrollHeightStr() {
+			const px = this.mescrollHeightPx > 0 ? this.mescrollHeightPx : this.mescrollHeightFallbackPx
+			return px * 2 + 220 + 'rpx'
 		}
 		},
 		methods: {
+			updateMescrollLayout() {
+				const sys = typeof uni.getWindowInfo === 'function' ? uni.getWindowInfo() : uni.getSystemInfoSync()
+				const windowHeight = sys.windowHeight || sys.screenHeight || 667
+				const safeBottom = (sys.safeAreaInsets && sys.safeAreaInsets.bottom) || 0
+				const tabReservePx = uni.upx2px(128) + safeBottom
+				const spacerPx = 10
+				uni.createSelectorQuery()
+					.in(this)
+					.select('.box-head')
+					.boundingClientRect()
+					.select('.indexBottom')
+					.boundingClientRect()
+					.exec((res) => {
+						const head = res && res[0]
+						const bottomBar = res && res[1]
+						if (!head || head.height == null) return
+						const headBottom = head.top + head.height
+						let contentBottomY = windowHeight
+						if (bottomBar && typeof bottomBar.top === 'number' && bottomBar.top > headBottom + spacerPx) {
+							contentBottomY = bottomBar.top
+						} else {
+							/* 与 strangeWarehouse.scss 中 .indexBottom 的 height+padding-bottom+bottom 大致一致 */
+							const indexReservePx = uni.upx2px(284 + 194 + 20)
+							contentBottomY = windowHeight - tabReservePx - indexReservePx
+						}
+						let h = Math.floor(contentBottomY - headBottom - spacerPx)
+						if (h < 240) h = 240
+						if (h > windowHeight) h = Math.floor(windowHeight - spacerPx)
+						if (this.mescrollHeightPx !== h) {
+							this.mescrollHeightPx = h
+						}
+					})
+			},
 			ysTail(item) {
 				if (item == null) return 0
 				if (item.old_price != null && item.old_price !== '') return Number(item.old_price)
@@ -221,6 +286,15 @@ export default {
 						this.agreeWeikuan = false
 						this.list = []
 						this.mescroll.resetUpScroll(true)
+						this.$request({
+							url: 'user',
+							data: {},
+							success: r => {
+								if (r.userinfo && r.userinfo.yue != null) {
+									this.yue = r.userinfo.yue
+								}
+							}
+						})
 					}
 				})
 			},
@@ -297,7 +371,10 @@ export default {
 					}
 				})
 			},
-		jian(item,i){
+		jian(item){
+			let i = this.list.indexOf(item)
+			if (i === -1) i = this.list.findIndex(row => row.goodslist_id === item.goodslist_id)
+			if (i === -1) return
 			let target = this.list[i]
 			if(!target) return;
 			
@@ -316,7 +393,10 @@ export default {
 					this.$set(this.list[i],'buy_num',target.buy_num - 1)
 				}
 			},
-		jia(item,i){
+		jia(item){
+			let i = this.list.indexOf(item)
+			if (i === -1) i = this.list.findIndex(row => row.goodslist_id === item.goodslist_id)
+			if (i === -1) return
 			let target = this.list[i]
 			if(!target) return;
 			
@@ -383,6 +463,15 @@ export default {
 						this.$refs.fahuoPop.close()
 						this.list = []
 						this.mescroll.resetUpScroll(true)
+						this.$request({
+							url: 'user',
+							data: {},
+							success: r => {
+								if (r.userinfo && r.userinfo.yue != null) {
+									this.yue = r.userinfo.yue
+								}
+							}
+						})
 					}
 				})
 			},

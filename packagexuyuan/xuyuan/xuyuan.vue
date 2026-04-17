@@ -101,7 +101,7 @@
 			<view class="list-add" @tap="AddShop">十</view>
 		</view>
 		
-		<view class="btn fixed f-c-c z-8" @tap="$u.throttle(payment, 1000)">
+		<view class="btn fixed f-c-c z-8" @tap="$u.throttle(onWishMainAction, 1000)">
 			<text>{{ selectList && selectList.length > 0 ? '立即许愿' : '去抽赏' }}</text>
 		</view>
 	
