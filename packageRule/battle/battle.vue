@@ -20,9 +20,9 @@
 		<!-- 整页模式（自定义导航 + 全屏内容） -->
 		<view v-else class="battle_rule_page">
 			<Header
-				backColor="#FFFFFF"
-				titleColor="#FFFFFF"
-				backgroundColor="#2F2013"
+				backColor="#000"
+				titleColor="#000"
+				backgroundColor="#F6F6F6"
 				:title="displayTitle"
 			></Header>
 			<scroll-view
@@ -126,13 +126,19 @@
 	.battle_rule_root {
 		width: 100%;
 	}
-
+	.interlayer{
+			color:#000;
+		}
 	.battle_rule_page {
 		width: 100%;
 		min-height: 100vh;
-		background: #2F2013;
+		color:#000;
+		background: #F6F6F6;
 		display: flex;
 		flex-direction: column;
+		.page_scroll{
+			color:#000;
+		}
 	}
 
 	.page_scroll {
