@@ -116,10 +116,14 @@ export default {
 			const g = w && w.goods
 			return Array.isArray(g) ? g : []
 		},
-		/** mescroll-uni 需要 px 字符串；与 Tabbar._tab-bar-content 高度一致（128rpx + 安全区） */
+		/**
+		 * mescroll-uni 的 height 会经 toPx 转成 scroll-view 的 px；
+		 * mescrollHeightPx 已由 boundingClientRect 得到逻辑 px，须直接传 `Npx`，
+		 * 勿用 `*2` 当 rpx：750/windowWidth 在安卓上与 2 常不一致，会导致列表区偏矮。
+		 */
 		mescrollHeightStr() {
-			const px = this.mescrollHeightPx > 0 ? this.mescrollHeightPx : this.mescrollHeightFallbackPx
-			return px * 2 + 220 + 'rpx'
+			const h = this.mescrollHeightPx > 0 ? this.mescrollHeightPx : this.mescrollHeightFallbackPx
+			return Math.round(h + 60) + 'px'
 		}
 		},
 		methods: {
@@ -137,7 +141,6 @@ export default {
 				const sys = typeof uni.getWindowInfo === 'function' ? uni.getWindowInfo() : uni.getSystemInfoSync()
 				const windowHeight = sys.windowHeight || sys.screenHeight || 667
 				const safeBottom = (sys.safeAreaInsets && sys.safeAreaInsets.bottom) || 0
-				const tabReservePx = uni.upx2px(128) + safeBottom
 				const spacerPx = 10
 				uni.createSelectorQuery()
 					.in(this)
@@ -154,9 +157,9 @@ export default {
 						if (bottomBar && typeof bottomBar.top === 'number' && bottomBar.top > headBottom + spacerPx) {
 							contentBottomY = bottomBar.top
 						} else {
-							/* 与 strangeWarehouse.scss 中 .indexBottom 的 height+padding-bottom+bottom 大致一致 */
-							const indexReservePx = uni.upx2px(284 + 194 + 20)
-							contentBottomY = windowHeight - tabReservePx - indexReservePx
+							/* 与 strangeWarehouse.scss .indexBottom：上内边距 + 按钮行 + 下内边距(同 Tabbar 128rpx+安全区) */
+							const indexReservePx = uni.upx2px(20 + 92 + 128) + safeBottom
+							contentBottomY = windowHeight - indexReservePx
 						}
 						let h = Math.floor(contentBottomY - headBottom - spacerPx)
 						if (h < 240) h = 240

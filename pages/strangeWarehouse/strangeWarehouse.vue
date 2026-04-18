@@ -40,7 +40,6 @@
 		<view  :style="{ height: 10 + 'px' }"></view>
 		<mescroll-uni :height="mescrollHeightStr" ref="mescrollRef" @init="mescrollInit" @down="downCallback" @up="init" :down="downOption"
 			:up="upOption" style="background: transparent;">
-			
 			<WarehouseCangList
 				:list="list"
 				mode="warehouse"
