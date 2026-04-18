@@ -53,7 +53,7 @@
 		
 		
 		<view class="indexBottom fixed f-j-c z-5">
-			<view v-if="current1 == 1" class="fahuo" @click="fahuo">立即发货</view>
+			<view v-if="current1 == 1 || warehouseSourceType == 1" class="fahuo" @click="fahuo">立即发货</view>
 			<view v-else class="fahuo" @click="payBalance">支付尾款</view>
 			<view class="moveIn" @click="$refs.tishiPop.open()">存入保险柜</view>
 		</view>
