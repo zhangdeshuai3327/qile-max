@@ -1,5 +1,17 @@
 import WarehouseCangList from '@/components/warehouse-cang-list/WarehouseCangList.vue'
 
+/**
+ * 顶部「赏品 / 商城 / 许愿」与 warehouse2、send_info2、send_add2 的 type 一致；
+ * 跳转保险柜 `?type=` 使用同一数值（见 packageWarehouse/safe/safe.vue 内 typeMap）。
+ */
+const WAREHOUSE_SOURCE_TYPE = Object.freeze({
+	SHANGPIN: 1,
+	MALL: 5,
+	WISH: 7
+})
+
+const WAREHOUSE_SOURCE_TYPE_VALUES = Object.freeze(Object.values(WAREHOUSE_SOURCE_TYPE))
+
 export default {
 	components: {
 		WarehouseCangList
@@ -12,7 +24,7 @@ export default {
 			mescrollHeightFallbackPx = Math.max(240, Math.floor(wh * 0.52))
 		} catch (e) {}
 		return {
-			current:1,
+			warehouseSourceType: WAREHOUSE_SOURCE_TYPE.SHANGPIN,
 			current1:1,
 			list:[],
 			fahuoResult:'',
@@ -48,12 +60,8 @@ export default {
 		this.$nextTick(() => this.updateMescrollLayout())
 	},
 	watch: {
-		current() {
-			this.$nextTick(() => this.updateMescrollLayout())
-		},
-		current1() {
-			this.$nextTick(() => this.updateMescrollLayout())
-		}
+		warehouseSourceType: 'onWarehouseViewContextChange',
+		current1: 'onWarehouseViewContextChange'
 	},
 		computed:{
 		selectNum(){
@@ -108,18 +116,31 @@ export default {
 			const g = w && w.goods
 			return Array.isArray(g) ? g : []
 		},
-		/** mescroll-uni 需要 px 字符串；与 Tabbar._tab-bar-content 高度一致（128rpx + 安全区） */
+		/**
+		 * mescroll-uni 的 height 会经 toPx 转成 scroll-view 的 px；
+		 * mescrollHeightPx 已由 boundingClientRect 得到逻辑 px，须直接传 `Npx`，
+		 * 勿用 `*2` 当 rpx：750/windowWidth 在安卓上与 2 常不一致，会导致列表区偏矮。
+		 */
 		mescrollHeightStr() {
-			const px = this.mescrollHeightPx > 0 ? this.mescrollHeightPx : this.mescrollHeightFallbackPx
-			return px * 2 + 220 + 'rpx'
+			const h = this.mescrollHeightPx > 0 ? this.mescrollHeightPx : this.mescrollHeightFallbackPx
+			return Math.round(h + 60) + 'px'
 		}
 		},
 		methods: {
+			onWarehouseViewContextChange() {
+				this.$nextTick(() => this.updateMescrollLayout())
+			},
+			/** @param {number} type WAREHOUSE_SOURCE_TYPE 之一 */
+			setWarehouseSourceType(type) {
+				if (WAREHOUSE_SOURCE_TYPE_VALUES.indexOf(type) === -1) return
+				if (this.warehouseSourceType === type) return
+				this.warehouseSourceType = type
+				this.mescroll.resetUpScroll(true)
+			},
 			updateMescrollLayout() {
 				const sys = typeof uni.getWindowInfo === 'function' ? uni.getWindowInfo() : uni.getSystemInfoSync()
 				const windowHeight = sys.windowHeight || sys.screenHeight || 667
 				const safeBottom = (sys.safeAreaInsets && sys.safeAreaInsets.bottom) || 0
-				const tabReservePx = uni.upx2px(128) + safeBottom
 				const spacerPx = 10
 				uni.createSelectorQuery()
 					.in(this)
@@ -136,9 +157,9 @@ export default {
 						if (bottomBar && typeof bottomBar.top === 'number' && bottomBar.top > headBottom + spacerPx) {
 							contentBottomY = bottomBar.top
 						} else {
-							/* 与 strangeWarehouse.scss 中 .indexBottom 的 height+padding-bottom+bottom 大致一致 */
-							const indexReservePx = uni.upx2px(284 + 194 + 20)
-							contentBottomY = windowHeight - tabReservePx - indexReservePx
+							/* 与 strangeWarehouse.scss .indexBottom：上内边距 + 按钮行 + 下内边距(同 Tabbar 128rpx+安全区) */
+							const indexReservePx = uni.upx2px(20 + 92 + 128) + safeBottom
+							contentBottomY = windowHeight - indexReservePx
 						}
 						let h = Math.floor(contentBottomY - headBottom - spacerPx)
 						if (h < 240) h = 240
@@ -210,7 +231,7 @@ export default {
 					data: {
 						address_id: this.address_id,
 						recovery_info: JSON.stringify(arr),
-						type: this.current,
+						type: this.warehouseSourceType,
 						pay_type: this.payType,
 						is_yue: this.is_stone ? 1 : 0,
 						tail_pay: 1
@@ -242,7 +263,7 @@ export default {
 					data: {
 						address_id: this.address_id,
 						recovery_info: JSON.stringify(arr),
-						type: this.current,
+						type: this.warehouseSourceType,
 						pay_type: this.payType,
 						is_yue: this.is_stone ? 1 : 0,
 						tail_pay: 1
@@ -270,7 +291,7 @@ export default {
 					url: 'send_add2',
 					data: {
 						recovery_info: JSON.stringify(arr),
-						type: this.current,
+						type: this.warehouseSourceType,
 						address_id: aid,
 						pay_type: this.payType,
 						is_yue: this.is_stone ? 1 : 0,
@@ -310,10 +331,6 @@ export default {
 					}
 				})
 			},
-			changeCurrent(i){
-				this.current = i
-				this.mescroll.resetUpScroll(true)
-			},
 			swichPay(i){
 				this.payType = i
 				this.fahuo()
@@ -341,7 +358,7 @@ export default {
 			init(page){
 				this.$request({
 					url: 'warehouse2',
-					data: {page:page.num,type:this.current,is_ys:this.current1==1?2:1},
+					data: {page:page.num,type:this.warehouseSourceType,is_ys:this.current1==1?2:1},
 					success: res => {
 						
 						this.info = res.info
@@ -418,14 +435,14 @@ export default {
 						arr.push({goodslist_id:v.goodslist_id,number:v.buy_num,type:v.type})
 					}
 				})
-				console.log('===== 发货 send_info2 参数 =====', 'current:', this.current, 'type传值:', this.current, 'arr:', JSON.stringify(arr))
+				console.log('===== 发货 send_info2 参数 =====', 'warehouseSourceType:', this.warehouseSourceType, 'arr:', JSON.stringify(arr))
 				
 				this.$request({
 					url: 'send_info2',
 					data: {
 						address_id:this.address_id,
 						recovery_info:JSON.stringify(arr),
-						type:this.current,
+						type:this.warehouseSourceType,
 						pay_type:this.payType,
 						is_yue:this.is_stone?1:0
 					},
@@ -444,12 +461,12 @@ export default {
 					}
 				})
 				
-				console.log('===== 确认发货 send_add2 参数 =====', 'current:', this.current, 'type传值:', this.current)
+				console.log('===== 确认发货 send_add2 参数 =====', 'warehouseSourceType:', this.warehouseSourceType)
 				this.$request({
 					url: 'send_add2',
 					data: {
 						recovery_info:JSON.stringify(arr),
-						type:this.current,
+						type:this.warehouseSourceType,
 						address_id:this.fahuoResult.address.id,
 						pay_type:this.payType,
 						is_yue:this.is_stone?1:0

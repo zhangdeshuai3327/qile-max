@@ -161,18 +161,22 @@
     box-sizing: border-box;
   }
 
+  /* 底部操作条：勿写死过大 height + 垂直居中，否则按钮与 Tab 之间会出现大块空白 */
   .indexBottom {
     width: 750rpx;
-    height: 284rpx;
-    padding-bottom: 194rpx;
+    box-sizing: border-box;
+    padding-top: 20rpx;
+    padding-bottom: calc(128rpx + constant(safe-area-inset-bottom));
+    padding-bottom: calc(128rpx + env(safe-area-inset-bottom));
     border-radius: 32rpx 32rpx 0rpx 0rpx;
-    bottom: 0;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 34rpx;
     position: fixed;
-    bottom: 20rpx;
+    left: 0;
+    right: 0;
+    bottom: 0;
     z-index: 10;
 
     .fahuo {

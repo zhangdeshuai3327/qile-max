@@ -53,16 +53,35 @@
 				</view>
 			</view>
 			
-			<!-- 预售合计 -->
-			<view v-if="is_ys == 1" class="box1-total f-j-c">
-				<view class="box1-total-label">合计</view>
-				<view @click="result.is_coupon == 1 ? openCoupon() : _A.toast('没有可用优惠卷')" class="box1-total-coupon f-c">
-					选择优惠券 <image :src="$indexImg('img/k84.png')" mode=""></image>
+			<!-- 预售合计：应付定金、优惠券、实付（钻石抵扣后） -->
+			<view v-if="is_ys == 1" class="box1-total ys-order-total">
+				<view class="ys-order-total-row f-j-c">
+					<view class="box1-total-label">合计</view>
+					<view class="ys-order-total-right">
+						<view class="ys-order-deposit-line">
+							<text class="ys-order-deposit-label">应付定金</text>
+							<text class="ys-order-deposit-num">¥{{ ysOrderMoney }}</text>
+						</view>
+						<view @click="handleSelectCoupon" class="ys-order-coupon-line f-c">
+							<template v-if="ysHasCoupon">
+								<text class="ys-order-coupon-title omit">{{ result.coupon_title }}</text>
+								<text class="ys-order-coupon-discount">-¥{{ result.coupon_money }}</text>
+							</template>
+							<template v-else>
+								<text class="box1-total-coupon">选择优惠券</text>
+							</template>
+							<image class="ys-order-coupon-arrow" :src="$indexImg('img/k84.png')" mode="" />
+						</view>
+						<view v-if="ysShowRealPay" class="ys-order-real-line">
+							<text class="ys-order-real-label">实付</text>
+							<text class="ys-order-real-num">¥{{ ysDeductPrice }}</text>
+						</view>
+					</view>
 				</view>
 			</view>
 			
 			<!-- 普通模式优惠券 -->
-			<view v-if="is_ys != 1" @click="result.is_coupon == 1 ? openCoupon() : _A.toast('没有可用优惠卷')" class="box1-2 f-j-c">
+			<view v-if="is_ys != 1" @click="handleSelectCoupon" class="box1-2 f-j-c">
 				<view>优惠劵</view>
 				<view v-if="result.coupon_id == 0">
 					暂无选择 <image :src="$indexImg('img/k84.png')" mode=""></image>
@@ -154,6 +173,9 @@
 </template>
 
 <script>
+	/** 卡券页返回时兜底（eventChannel 偶发不触发时 onShow 读取） */
+	const COUPON_PENDING_SHOP_ORDER_KEY = 'QILE_COUPON_SHOP_ORDER'
+
 	export default {
 		data() {
 			return {
@@ -186,6 +208,28 @@
 				if (!this.result) return '0'
 				const total = Number(this.result.order_money) || 0
 				return (total - this.deposit_price).toFixed(0)
+			},
+			/** 预售合计区：接口 result 字段 */
+			ysOrderMoney() {
+				if (!this.result || typeof this.result !== 'object') return '0.00'
+				const v = this.result.order_money
+				return v != null && v !== '' ? v : '0.00'
+			},
+			ysDeductPrice() {
+				if (!this.result || typeof this.result !== 'object') return ''
+				const v = this.result.deduct_price
+				return v != null && v !== '' ? String(v) : ''
+			},
+			ysHasCoupon() {
+				if (!this.result || typeof this.result !== 'object') return false
+				const id = this.result.coupon_id
+				return id != null && id !== '' && Number(id) !== 0
+			},
+			ysShowRealPay() {
+				const d = this.ysDeductPrice
+				const o = this.ysOrderMoney
+				if (!d) return false
+				return String(d) !== String(o)
 			}
 		},
 		watch: {
@@ -250,6 +294,20 @@
 				}
 			})
 		},
+		onShow() {
+			try {
+				const p = uni.getStorageSync(COUPON_PENDING_SHOP_ORDER_KEY)
+				if (!p || p.id == null || p.id === '') return
+				if (Date.now() - (p.t || 0) > 30000) {
+					uni.removeStorageSync(COUPON_PENDING_SHOP_ORDER_KEY)
+					return
+				}
+				uni.removeStorageSync(COUPON_PENDING_SHOP_ORDER_KEY)
+				if (String(this.coupon_id) === String(p.id)) return
+				this.coupon_id = p.id
+				this.fetchProductOrderInfo()
+			} catch (e) {}
+		},
 		methods: {
 			fetchProductOrderInfo() {
 				const buyNum = this.is_ys == 1 ? this.buy_num_count : this.buy_num
@@ -269,13 +327,27 @@
 					}
 				})
 			},
-			openCoupon(){
-				let that = this
+			handleSelectCoupon() {
+				const r = this.result
+				if (!r || typeof r !== 'object' || r.is_coupon != 1) {
+					this._A.toast('没有可用优惠卷')
+					return
+				}
+				this.openCoupon()
+			},
+			openCoupon() {
+				const that = this
 				uni.navigateTo({
-					url: '/pages/strangeMe/kajuan/kajuan?type=2',
+					url: '/packageMe/kajuan/kajuan?type=2&from=product_order_pay',
 					events: {
-						someEvent: data => {
-							that.coupon_id = data.id
+						someEvent: function (data) {
+							const cid =
+								data &&
+								(data.id != null && data.id !== ''
+									? data.id
+									: data.coupon_id)
+							if (cid == null || cid === '') return
+							that.coupon_id = cid
 							that.fetchProductOrderInfo()
 						}
 					}
@@ -325,14 +397,15 @@
 			this.agreeVisible = false
 			this.doPayment()
 		 },
-		 doPayment(){
+			doPayment(){
 			this.$request({
 				url: 'product_order_add',
 				data: {
 					product_id:this.id,
 					buy_num:this.is_ys == 1 ? this.buy_num_count : this.buy_num,
 					pay_type:this.payType == 10 ? 0 : this.payType,
-					is_yue:this.is_stone?1:0
+					is_yue:this.is_stone?1:0,
+					coupon_id:this.coupon_id
 				},
 				success: res => {			
 					uni.showToast({

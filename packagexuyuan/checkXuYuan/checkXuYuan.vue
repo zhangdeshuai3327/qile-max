@@ -83,7 +83,7 @@ export default {
       this.$request({
         url: "warehouse2",
         /* 与盒库「赏品-待发货」一致，避免 is_ys:3 导致 is_wish 全量拦截；预售仅针对商城商品 */
-        data: { type: 1, is_ys: 1, page: page.num },
+        data: { type: 1, is_ys: 3, page: page.num },
         success: (res) => {
           const raw = (res.list && res.list.data) ? res.list.data : [];
           const total =
@@ -155,15 +155,15 @@ export default {
       console.log('jia item ', item )
       const i = this.listIndex(item);
       if (i === -1) return;
-      if (this.isWishBlocked(item)) {
-        this._A.toast(
-          "不能添加\n此商品不可作为许愿材料",
-          "none",
-          null,
-          3000
-        );
-        return;
-      }
+      // if (this.isWishBlocked(item)) {
+      //   this._A.toast(
+      //     "不能添加\n此商品不可作为许愿材料",
+      //     "none",
+      //     null,
+      //     3000
+      //   );
+      //   return;
+      // }
       if (item.buy_num == item.count) {
         return;
       } else {

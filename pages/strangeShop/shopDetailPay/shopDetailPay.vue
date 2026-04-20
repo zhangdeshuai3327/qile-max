@@ -180,7 +180,7 @@
 			openCoupon(){
 				let that = this
 				uni.navigateTo({
-					url: '/pages/strangeMe/kajuan/kajuan?type=2',
+					url: '/packageMe/kajuan/kajuan?type=2',
 					events: {
 						someEvent: data => {
 							that.coupon_id = data.id

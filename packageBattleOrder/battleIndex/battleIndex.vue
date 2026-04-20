@@ -1,6 +1,6 @@
 <template>
 	<view class="container">
-		<Header backColor="#fff" titleColor='#fff' title="战令"></Header>
+		<Header backColor="#fff" titleColor='#fff' title=" "></Header>
 		<view style="height: 240rpx;"></view>
 		<view class="box1">
 			<view class="f-j-c box1-1">
@@ -76,7 +76,7 @@
 				<view class="right f-c">
 					<view v-if="yemianindex == 0" class="btn1 f-c-c" @click="changeYemianindex(1)">上期奖池</view>
 					<view v-if="yemianindex == 0" class="btn2 f-c-c ml15" @tap="$refs.jiangliPop.open()">奖励记录</view>
-					<view class="btn3 f-c-c ml15" @click="_A.go('packageRule/battle/battle?id=29&title=战令规则')">规则</view>
+					<view class="btn3 f-c-c ml15" @click="_A.go('packageRule/battle/battle?id=29&title=战令规则&isPage=true')">规则</view>
 				</view>
 			</view>
 		</view>

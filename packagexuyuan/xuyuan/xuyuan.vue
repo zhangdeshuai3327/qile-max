@@ -106,7 +106,7 @@
 		</view>
 	
 		<view class="fixed" style="top: 13vh;display: flex;flex-flow: column;right: 30rpx;z-index: 6; position: absolute;">
-			<view @click="$refs.rulePop.open()" class="fixed-item">
+			<view @click="$refs.rulePop.open(35)" class="fixed-item">
 				<image style="width: 90rpx;height: 44rpx;" src="/static/images/rule.png" mode=""></image>
 			</view>
 			<view @click="_A.go('packagexuyuan/xuyuanRecording/xuyuanRecording')" class="fixed-item">
