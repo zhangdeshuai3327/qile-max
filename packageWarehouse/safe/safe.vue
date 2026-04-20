@@ -63,7 +63,7 @@
 								<view>
 									<image class="image1" :src="item.imgurl" mode=""></image>
 								</view>
-								<view style="color: #000000;">{{item.title}}</view>
+								<view style="color: #000000;width: 180rpx;text-overflow: ellipsis;overflow: hidden;white-space: nowrap;">{{item.title}}</view>
 								<view class="price">¥{{Number(item.out_money).toFixed(2)}}</view>
 							</view>
 						</view>
@@ -204,7 +204,10 @@
 		
 		.fahuopop1{
 			.title{
-				width: 158rpx;
+				display: flex;
+				justify-content: center;
+				align-items: center;
+				width:280rpx;
 				height: 40rpx;
 				font-family: Alimama ShuHeiTi, Alimama ShuHeiTi;
 				font-weight: 700;
@@ -353,7 +356,7 @@
 				z-index: 10;
 				position: relative;
 				margin-bottom: 40rpx;
-		
+			
 				.back{
 					width: 56rpx;
 					height: 32rpx;
@@ -407,6 +410,9 @@
 					text-align: left;
 					font-style: normal;
 					text-transform: none;
+					text-overflow: ellipsis;
+					overflow: hidden;
+					white-space: nowrap;
 				}
 				
 			
