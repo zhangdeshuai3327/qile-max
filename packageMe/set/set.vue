@@ -65,9 +65,9 @@
 			// 账号注销：跳转到注销页面
 			handleCancelApply() {
 				this._A
-					? this._A.go('pages/strangeMe/cancelAccount/cancelAccount')
+					? this._A.go('packageMe/cancelAccount/cancelAccount')
 					: uni.navigateTo({
-							url: '/pages/strangeMe/cancelAccount/cancelAccount'
+							url: '/packageMe/cancelAccount/cancelAccount'
 						})
 			},
 
