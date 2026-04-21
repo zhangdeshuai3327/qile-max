@@ -189,6 +189,17 @@ export default {
 			ysTailText(item) {
 				return this.ysTail(item).toFixed(2)
 			},
+			/** 许愿仓与保险柜列表均用 out_money，弹窗内与列表一致 */
+			warehouseListUnitPriceText(item) {
+				if (item == null) return '0.00'
+				if (this.warehouseSourceType === WAREHOUSE_SOURCE_TYPE.WISH) {
+					const o = item.out_money
+					if (o != null && o !== '') return Number(o).toFixed(2)
+				}
+				const p = item.price
+				if (p != null && p !== '') return Number(p).toFixed(2)
+				return '0.00'
+			},
 			canPayTail(item) {
 				if (item.can_pay_weikuan === 0) return false
 				if (item.can_pay_weikuan === 1) return true
@@ -504,7 +515,8 @@ export default {
 				url: 'safe2',
 				data: {
 					recovery_info:JSON.stringify(arr),
-					is_lock:1
+					is_lock:1,
+					type: this.warehouseSourceType 
 				},
 				success: res => {
 					this.$refs.tishiPop.close()

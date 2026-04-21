@@ -45,7 +45,7 @@
         </view>
         <template v-if="warehouseKind == 1">
           <view class="omit price mt10">
-            ￥{{ Number(item.price).toFixed(2) }}
+            ￥{{ Number(warehouseUnitPrice(item)).toFixed(2) }}
           </view>
         </template>
         <template v-else>
@@ -134,6 +134,14 @@ export default {
       type: Number,
       default: 1,
     },
+    /**
+     * 与 `pages/strangeWarehouse/strangeWarehouse` 的 WAREHOUSE_SOURCE_TYPE 一致。
+     * 许愿(7) 待发货与保险柜 `safe.vue` 一致展示 out_money，避免与 price 混用。
+     */
+    warehouseSourceType: {
+      type: Number,
+      default: 0,
+    },
   },
   computed: {
     rowClass() {
@@ -198,6 +206,19 @@ export default {
     },
     ysDepositText(item) {
       return this.ysDeposit(item).toFixed(2);
+    },
+    /** 盒柜列表单价：许愿待发货与保险柜、send/safe 侧统一用 out_money */
+    warehouseUnitPrice(item) {
+      if (item == null) return 0;
+      if (
+        this.mode === "warehouse" &&
+        this.warehouseKind === 1 &&
+        this.warehouseSourceType === 7
+      ) {
+        const o = item.out_money;
+        if (o != null && o !== "") return Number(o);
+      }
+      return Number(item.price);
     },
   },
 };

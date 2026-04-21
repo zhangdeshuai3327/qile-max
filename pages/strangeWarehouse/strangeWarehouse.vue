@@ -43,6 +43,7 @@
 			<WarehouseCangList
 				:list="list"
 				mode="warehouse"
+				:warehouse-source-type="warehouseSourceType"
 				:warehouse-kind="warehouseSourceType === 1 && current1 === 2 ? 1 : current1"
 				@minus="jian"
 				@plus="jia"
@@ -82,7 +83,7 @@
 									<image class="image1" :src="item.imgurl" mode=""></image>
 								</view>
 								<view class="omit goods-card-title" style="color: #000000;">{{item.title}}</view>
-								<view class="price">¥{{Number(item.price).toFixed(2)}}</view>
+								<view class="price">¥{{warehouseListUnitPriceText(item)}}</view>
 							</view>
 						</view>
 					</scroll-view>
@@ -225,7 +226,7 @@
 									<view class="absolute number" style="">x{{item.number}}</view>
 								</view>
 								<view class="omit goods-card-title" style="color: #000000;">{{item.title}}</view>
-								<view class="price">¥{{item.price}}</view>
+								<view class="price">¥{{warehouseListUnitPriceText(item)}}</view>
 							</view>
 						</view>
 					</scroll-view>

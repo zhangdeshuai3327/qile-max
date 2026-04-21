@@ -25,7 +25,7 @@
 					{{item.title}}
 				</view>
 				<view class="omit price mt10">
-					￥{{item.out_money}}
+					￥{{Number(item.out_money).toFixed(2)}}
 				</view>
 				<view class="bottom-box">
 					<view @click="jian(item,index)" class="minus-btn">-</view>
@@ -174,7 +174,8 @@
 					url: 'safe2',
 					data: {
 						recovery_info:JSON.stringify(arr),
-						is_lock:2
+						is_lock:2,
+						type: this.type
 					},
 					success: res => {
 						this.$refs.tishiPop.close()

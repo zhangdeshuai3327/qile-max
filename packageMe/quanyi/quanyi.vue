@@ -16,7 +16,7 @@
 				</view>
 				<view class="ml20 mt20">
 					<view class="lv">LV.{{formatLevel(userinfo.level)}}</view>
-					<view class="f-c lv1 mt34" @click="_A.go('packageRule/battle/battle?id=1&title=vip规则')">vip规则 <image style="width: 22rpx;height: 22rpx;margin-top: 7rpx;" :src="$indexImg('img/k84.png')" mode=""></image> </view>
+					<view class="f-c lv1 mt34" @click="_A.go('packageRule/battle/battle?id=36&title=vip规则')">vip规则 <image style="width: 22rpx;height: 22rpx;margin-top: 7rpx;" :src="$indexImg('img/k84.png')" mode=""></image> </view>
 				</view>
 			</view>
 			<view>
