@@ -134,7 +134,7 @@ export default {
       type: Number,
       default: 1,
     },
-    /**
+    /*
      * 与 `pages/strangeWarehouse/strangeWarehouse` 的 WAREHOUSE_SOURCE_TYPE 一致。
      * 许愿(7) 待发货与保险柜 `safe.vue` 一致展示 out_money，避免与 price 混用。
      */
